@@ -1769,6 +1769,53 @@ body[data-page="home"] .nav__in{background:rgba(11,16,32,.82);border-color:rgba(
 
 /* Corporativo y Proveedores: bloque de guías del blog */
 
+/* ============ Wip Proveedores, formato Loaf (loafloafloaf.com, referente de Landingfolio) ============
+   Crema cálido, títulos de dos tonos (la segunda frase en azul Wip), producto sobre manchas pastel,
+   filas de colores suaves, pasos numerados y rejilla de funciones con ícono. Todo va dentro de .lf. */
+
+/* Tipografía */
+
+/* Manchas y adornos */
+
+/* Hero */
+
+/* Secciones alternadas */
+
+/* Tarjetas */
+
+/* Hoy (como "Today" de Loaf) */
+@keyframes lfIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes lfPop{from{opacity:0}to{opacity:1}}
+
+/* Escenario pastel con producto (teléfono o captura) */
+
+/* Evidencias */
+@keyframes lfSign{to{stroke-dashoffset:0}}
+
+/* Novedades: el escenario oscuro existente, sobre la sección crema */
+
+/* Cobro */
+
+/* Integraciones */
+
+/* Wip IA: franja lila como la nota del fundador de Loaf */
+
+/* Rejilla de funciones (como "What matters when you actually use it") */
+
+/* Guías, preguntas y contacto en crema */
+
+/* Cierre con Wipi y manchas */
+
+
+/* Proveedores en verde Wip: mismo diseño Loaf, solo cambia el color.
+   Hero y cierre en lima Wip, acentos verdes en lugar de azul y manchas en lima suave.
+   (Corporativos se queda blanco con azul oscuro / negro.) */
+
+/* Wipi en forma de triángulo muy redondeado que apunta a la derecha (como "play"/avanzar).
+   ::before es el aro de color (var(--wc) o lima), ::after el cuerpo oscuro; los ojos se corren al centro del triángulo. */
+/* El movimiento de mirar va en % del tamaño de Wipi, para que los ojos nunca se salgan del triángulo. */
+@keyframes orbLookTri{0%,8%{transform:translate(0,0)}16%,38%{transform:translate(-5%,3%)}46%,54%{transform:translate(0,0)}62%,84%{transform:translate(5%,3%)}92%,100%{transform:translate(0,0)}}
+
 /* Títulos en Roboto */
 .hero h1,.h2,.step b,.mode b{font-family:var(--display);letter-spacing:-.02em}
 .hero h1{font-weight:600;letter-spacing:-.025em}

@@ -158,7 +158,8 @@ const Q = {
 };
 const FAQ = {
   home: [Q.que, Q.software, Q.campo, Q.ia, Q.wipi, Q.tipos],
-  corp: [Q.llegan, Q.ans, Q.noAcepta, Q.propios, Q.asegurado, Q.eventos, Q.liquida, Q.fugas, Q.reportes, Q.tipos, Q.implementa, Q.costoCorp],
+  // Landing corporativa: solo las 5 más relevantes; la lista completa sigue en /preguntas-frecuentes.
+  corp: [Q.llegan, Q.ans, Q.fugas, Q.implementa, Q.costoCorp],
   prov: [Q.varias, Q.sinInteg, Q.particulares, Q.novedades, Q.costoProv],
 };
 const GROUPS = [

@@ -1,57 +1,102 @@
-<!-- ===================== WIP PROVEEDORES, formato de cleanshot.com adaptado a Wip ===================== -->
-<section class="cs-hero" id="inicio">
-  <div class="wrap cs-hero__grid">
-  <div class="cs-hero__in">
-    <span class="cs-pill rv in"><i aria-hidden="true"></i>Wip IA atiende tus novedades 24/7</span>
-    <h1 class="cs-h1 rv in" style="--rd:.05s">Gestiona tus servicios con un <span>call center inteligente.</span></h1>
-    <p class="cs-sub rv in" style="--rd:.1s">Wip es la herramienta creada para el proveedor de asistencia: recibe los servicios de todas tus aseguradoras, empresas de asistencia y demás clientes corporativos, los asigna a tus técnicos, atiende novedades 24/7 y deja cada servicio listo para cobrar.</p>
-    <div class="cs-ctas rv in" style="--rd:.15s">{{DEMO_CS}}<a href="#un-solo-lugar" class="cs-btn cs-btn--ghost">Cómo funciona</a></div>
-  </div>
-  <div class="cs-hero__vid rv in" style="--rd:.2s">
-    <div class="vid cs-vid" id="video-hero-proveedores"><video src="/video/wip-proveedores.mp4" poster="/video/wip-proveedores-portada.webp" controls playsinline preload="none" aria-label="Video de Wip Proveedores: todos tus servicios en un mismo lugar, con tu call center inteligente 24/7"></video></div>
-  </div>
+<!-- ===================== WIP PROVEEDORES, formato de loafloafloaf.com (referente Landingfolio) adaptado a Wip =====================
+     Fondo crema, títulos de dos tonos, secciones que alternan texto y producto sobre una mancha pastel,
+     filas de colores suaves, pasos numerados, rejilla de funciones con íconos y cierre con Wipi. -->
+<div class="lf">
+
+<section class="lf-hero" id="inicio">
+  <span class="lf-blob lf-blob--lav" aria-hidden="true"></span>
+  <div class="wrap lf-hero__grid">
+    <div class="lf-hero__in">
+      <span class="lf-tag rv in">Wip IA atiende tus novedades 24/7</span>
+      <h1 class="lf-h1 rv in" style="--rd:.05s">Gestiona tus servicios <span>con un call center inteligente.</span></h1>
+      <p class="lf-sub rv in" style="--rd:.1s">Wip es la herramienta creada para el proveedor de asistencia: recibe los servicios de todas tus aseguradoras, empresas de asistencia y demás clientes corporativos, los asigna a tus técnicos, atiende novedades 24/7 y deja cada servicio listo para cobrar.</p>
+      <div class="lf-ctas rv in" style="--rd:.15s">{{DEMO_CS}}</div>
+      <p class="lf-note rv in" style="--rd:.18s">+4 millones de asistencias gestionadas en LATAM</p>
+      <a href="#un-solo-lugar" class="lf-link rv in" style="--rd:.2s">Mira cómo funciona</a>
+    </div>
+    <div class="lf-hero__vid rv in" style="--rd:.2s">
+      <svg class="lf-deco lf-deco--spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg>
+      <svg class="lf-deco lf-deco--plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+      <div class="orb lf-hero__orb" aria-hidden="true"><div class="orb__eyes"><i></i><i></i></div></div>
+      <div class="vid lf-vid" id="video-hero-proveedores"><video src="/video/wip-proveedores.mp4" poster="/video/wip-proveedores-portada.webp" controls playsinline preload="none" aria-label="Video de Wip Proveedores: todos tus servicios en un mismo lugar, con tu call center inteligente 24/7"></video></div>
+    </div>
   </div>
 </section>
 
 {{CLIENTES}}
 
-<section class="cs-sec" id="un-solo-lugar">
-  <div class="wrap cs-row">
-    <div class="cs-row__copy rv">
-      <span class="cs-k">Monitoreo central</span>
-      <h2 class="cs-h2">Todos tus servicios en un mismo lugar</h2>
+<section class="lf-sec" id="un-solo-lugar">
+  <div class="wrap lf-row">
+    <div class="lf-copy rv">
+      <h2 class="lf-h2">Todos tus servicios. <span>En un mismo lugar.</span></h2>
       <p>Los servicios de todas tus aseguradoras, empresas de asistencia, otros corporativos y particulares llegan a Wip, con las reglas y la tarifa de cada convenio ya aplicadas.</p>
-      <ul class="cs-checks"><li>El estado de cada servicio, en vivo</li><li>Quién es el responsable en cada momento</li><li>Semáforo para cumplir el ANS de cada cliente</li></ul>
+      <ul class="lf-checks"><li>El estado de cada servicio, en vivo</li><li>Quién es el responsable en cada momento</li><li>Semáforo para cumplir el ANS de cada cliente</li></ul>
     </div>
-    <div class="cs-grad cs-grad--lime ul rv" style="--rd:.08s">
-      <div class="ul__src" aria-hidden="true"><span style="--i:0"><i></i>Aseguradora A</span><span style="--i:1"><i></i>Empresa de asistencia B</span><span style="--i:2"><i></i>Corporativo C</span><span style="--i:3"><i></i>Particulares</span></div>
-      <figure class="pv-ss ul__ss"><span class="pv-ss__bar"><i></i><i></i><i></i></span><img src="/img/plataforma/proveedores/monitoreo-servicios.webp" alt="Monitoreo central de Wip con los servicios del día y su estado" width="1788" height="579" loading="lazy" decoding="async"></figure>
-    </div>
-  </div>
-</section>
-
-<section class="cs-sec" id="tecnicos">
-  <div class="wrap">
-    <div class="cs-head rv">
-      <div><h2 class="cs-h2">Tus técnicos siempre conectados</h2><p>Una sola app para los servicios de todas tus aseguradoras, empresas de asistencia y particulares. Cada cierre llega con fotos, firma y horas, y tú lo sigues en tiempo real.</p></div>
-      {{HABLEMOS_CS}}
-    </div>
-    <div class="cs-bento">
-      <div class="cs-b cs-b--wipapp cs-b--wide rv"><div class="cs-b__t"><b>Una app para todos tus servicios</b><span>Tus técnicos ven y atienden los servicios de todas tus empresas y tus particulares, sin cambiar de app.</span></div><div class="cs-b__v cs-b__v--phone"><div class="ap-pops" aria-hidden="true"><span class="ap-pop ap-pop--l" style="--i:0"><i>A</i><b>Grúa liviana</b><small>Aseguradora A · nuevo</small></span><span class="ap-pop ap-pop--r" style="--i:1"><i>P</i><b>Cerrajería</b><small>Particular · nuevo</small></span><span class="ap-pop ap-pop--l ap-pop--low" style="--i:2"><i>C</i><b>Cambio de llanta</b><small>Asistencia C · nuevo</small></span><span class="ap-pop ap-pop--r ap-pop--low" style="--i:3"><i>B</i><b>Médico a domicilio</b><small>Aseguradora B · nuevo</small></span></div><div class="cs-phone"><img src="/img/plataforma/proveedores/app-tecnico.webp" alt="App de Wip para técnicos: servicio en curso con su estado" width="540" height="880" loading="lazy" decoding="async"></div></div></div>
-      <div class="cs-b cs-b--light cs-b--ev rv" style="--rd:.05s"><div class="cs-b__t"><b>Evidencias al instante</b><span>Fotos con fecha, hora y ubicación que quedan en el servicio, listas para el visado.</span></div><div class="cs-ev"><figure class="cs-ev__main"><img src="/img/plataforma/proveedores/evidencia-principal.webp" alt="Foto de evidencia de un vehículo con fecha y hora" width="572" height="430" loading="lazy" decoding="async"><figcaption>Llegada</figcaption></figure><figure><img src="/img/plataforma/proveedores/evidencia-frente.webp" alt="Foto de evidencia del frente del vehículo" width="340" height="210" loading="lazy" decoding="async"><figcaption>Frente</figcaption></figure><figure><img src="/img/plataforma/proveedores/evidencia-detalle.webp" alt="Foto de evidencia del detalle del daño" width="340" height="210" loading="lazy" decoding="async"><figcaption>Detalle</figcaption></figure><span class="cs-ev__note">Capturas reales, datos difuminados</span></div></div>
-      <div class="cs-b cs-b--light rv" style="--rd:.1s"><div class="cs-b__t"><b>Firma del usuario en la app</b><span>El servicio cierra con la firma del usuario, sin papeles.</span></div><div class="cs-b__v"><div class="cs-sign"><svg viewBox="0 0 220 70" aria-hidden="true"><path d="M10 50c18-30 30-38 36-30s-10 34 2 30 18-36 30-32-6 30 6 28 20-24 34-22 4 20 18 18 30-12 74-14"/></svg><span>Firma del cliente</span></div></div></div>
-      <div class="cs-b cs-b--navy rv"><div class="cs-b__t"><b>Novedades resueltas en el chat</b><span>Autorizaciones y novedades dentro de cada servicio, con quién autorizó qué y cuándo.</span></div></div>
-      <div class="cs-b cs-b--blue rv" style="--rd:.05s"><div class="cs-b__t"><b>Radar de técnicos</b><span>Mira quién está libre, en camino o en servicio, sin llamar a nadie.</span></div></div>
-      <div class="cs-b cs-b--lime cs-b--full rv" style="--rd:.1s"><div class="cs-b__t"><b>Asigna al técnico más cercano</b><span>Tus técnicos conectados en el mapa, con su estado en vivo, para mandar al que está más cerca. Nombres de ejemplo.</span></div><div class="cs-b__v cs-b__v--img cs-b__v--map"><div class="as"><img src="/img/plataforma/proveedores/radar-tecnicos.webp" alt="Radar de Wip con los técnicos conectados en el mapa y el más cercano al servicio" width="1120" height="550" loading="lazy" decoding="async"><svg class="as__fx" viewBox="0 0 1120 550" aria-hidden="true"><circle class="as__ping" cx="722" cy="290" r="30"/><circle class="as__ping as__ping--2" cx="722" cy="290" r="30"/><circle class="as__svc" cx="722" cy="290" r="34"/><path class="as__route" d="M722 290 Q 760 350 825 385" pathLength="100"/><circle class="as__ring" cx="825" cy="385" r="22"/><g class="as__chip"><rect x="740" y="412" width="170" height="32" rx="16"/><circle cx="758" cy="428" r="5"/><text x="770" y="432.5">Asignado · llega en 6 min</text></g></svg></div></div></div>
+    <div class="lf-card lf-today rv" style="--rd:.08s" aria-hidden="true">
+      <div class="lf-today__h"><b>Hoy</b><div class="lf-today__who"><span><i class="lf-av lf-av--a">A</i>Aseg. A</span><span><i class="lf-av lf-av--b">B</i>Asist. B</span><span><i class="lf-av lf-av--c">C</i>Corp. C</span><span><i class="lf-av lf-av--p">P</i>Particular</span></div></div>
+      <div class="lf-today__r lf-p--lav"><em>7:12 am</em><div><b>Grúa liviana</b><small>Aseguradora A · KTR418</small></div><span class="lf-chip">En servicio</span></div>
+      <div class="lf-today__r lf-p--yel"><em>8:40 am</em><div><b>Cerrajería</b><small>Particular · por WhatsApp</small></div><span class="lf-chip">Asignado</span></div>
+      <div class="lf-today__r lf-p--pea"><em>9:21 am</em><div><b>Cambio de llanta</b><small>Empresa de asistencia B</small></div><span class="lf-chip lf-chip--warn">ANS en 10 min</span></div>
+      <div class="lf-today__r lf-p--min"><em>10:05 am</em><div><b>Médico a domicilio</b><small>Corporativo C</small></div><span class="lf-chip lf-chip--ok">Cerrado</span></div>
+      <small class="lf-today__ft">Datos de ejemplo</small>
     </div>
   </div>
 </section>
 
-<section class="cs-sec nv" id="novedades">
+<section class="lf-sec" id="tecnicos">
+  <div class="wrap lf-row lf-row--flip">
+    <div class="lf-copy rv">
+      <h2 class="lf-h2">Tus técnicos, <span>siempre conectados.</span></h2>
+      <p>Una sola app para los servicios de todas tus aseguradoras, empresas de asistencia y particulares. Cada cierre llega con fotos, firma y horas, y tú lo sigues en tiempo real.</p>
+      <ul class="lf-checks"><li>Una app por técnico, no una app por empresa</li><li>Novedades resueltas en el chat del servicio</li><li>Radar: quién está libre, en camino o en servicio</li></ul>
+      <a href="#contacto" class="lf-link">Habla con nuestro equipo</a>
+    </div>
+    <div class="lf-stage lf-stage--lime rv" style="--rd:.08s">
+      <span class="lf-pop lf-pop--l" style="--i:0" aria-hidden="true"><i class="lf-av lf-av--a">A</i><span><b>Grúa liviana</b><small>Aseguradora A · nuevo</small></span></span>
+      <span class="lf-pop lf-pop--r" style="--i:1" aria-hidden="true"><i class="lf-av lf-av--p">P</i><span><b>Cerrajería</b><small>Particular · nuevo</small></span></span>
+      <span class="lf-pop lf-pop--l lf-pop--low" style="--i:2" aria-hidden="true"><i class="lf-av lf-av--c">C</i><span><b>Cambio de llanta</b><small>Asistencia C · nuevo</small></span></span>
+      <div class="lf-phone"><img src="/img/plataforma/proveedores/app-tecnico.webp" alt="App de Wip para técnicos: servicio en curso con su estado" width="540" height="880" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<section class="lf-sec" id="radar">
+  <div class="wrap lf-row">
+    <div class="lf-stage lf-stage--lav lf-stage--wide rv">
+      <svg class="lf-deco lf-deco--plus lf-deco--big" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+      <figure class="lf-shot"><div class="as"><img src="/img/plataforma/proveedores/radar-tecnicos.webp" alt="Radar de Wip con los técnicos conectados en el mapa y el más cercano al servicio" width="1120" height="550" loading="lazy" decoding="async"><svg class="as__fx" viewBox="0 0 1120 550" aria-hidden="true"><circle class="as__ping" cx="722" cy="290" r="30"/><circle class="as__ping as__ping--2" cx="722" cy="290" r="30"/><circle class="as__svc" cx="722" cy="290" r="34"/><path class="as__route" d="M722 290 Q 760 350 825 385" pathLength="100"/><circle class="as__ring" cx="825" cy="385" r="22"/><g class="as__chip"><rect x="740" y="412" width="170" height="32" rx="16"/><circle cx="758" cy="428" r="5"/><text x="770" y="432.5">Asignado · llega en 6 min</text></g></svg></div></figure>
+    </div>
+    <div class="lf-copy rv" style="--rd:.08s">
+      <h2 class="lf-h2">Asigna al más cercano. <span>Sin llamar a nadie.</span></h2>
+      <p>Tus técnicos conectados en el mapa, con su estado en vivo, para mandar al que está más cerca. Nombres de ejemplo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lf-sec" id="evidencias">
+  <div class="wrap lf-row lf-row--flip">
+    <div class="lf-copy rv">
+      <h2 class="lf-h2">Evidencias al instante. <span>Listas para el visado.</span></h2>
+      <p>Cada servicio cierra con lo que tu cliente te va a pedir, sin papeles y sin perseguir a nadie.</p>
+      <ol class="lf-steps"><li>Fotos con fecha, hora y ubicación</li><li>Firma del usuario en la app</li><li>Horas de llegada y cierre en el servicio</li></ol>
+    </div>
+    <div class="lf-card lf-ev rv" style="--rd:.08s">
+      <div class="lf-ev__grid">
+        <figure class="lf-ev__main"><img src="/img/plataforma/proveedores/evidencia-principal.webp" alt="Foto de evidencia de un vehículo con fecha y hora" width="572" height="430" loading="lazy" decoding="async"><figcaption>Llegada</figcaption></figure>
+        <figure><img src="/img/plataforma/proveedores/evidencia-frente.webp" alt="Foto de evidencia del frente del vehículo" width="340" height="210" loading="lazy" decoding="async"><figcaption>Frente</figcaption></figure>
+        <figure><img src="/img/plataforma/proveedores/evidencia-detalle.webp" alt="Foto de evidencia del detalle del daño" width="340" height="210" loading="lazy" decoding="async"><figcaption>Detalle</figcaption></figure>
+      </div>
+      <div class="lf-sign" aria-hidden="true"><svg viewBox="0 0 220 70"><path d="M10 50c18-30 30-38 36-30s-10 34 2 30 18-36 30-32-6 30 6 28 20-24 34-22 4 20 18 18 30-12 74-14"/></svg><span>Firma del cliente</span></div>
+      <small class="lf-ev__note">Capturas reales, datos difuminados</small>
+    </div>
+  </div>
+</section>
+
+<section class="lf-sec nv lf-nv" id="novedades">
   <div class="wrap">
-    <div class="cs-head rv">
-      <div><h2 class="cs-h2">Resuelve novedades, rápido</h2><p>Técnicos, aseguradoras, empresas de asistencia y clientes hablan en el chat de cada servicio. Las autorizaciones se piden y se aprueban ahí, el cliente responde por WhatsApp y todo queda organizado en el mismo servicio.</p></div>
-      {{HABLEMOS_CS}}
+    <div class="lf-head rv">
+      <h2 class="lf-h2">Resuelve novedades. <span>Rápido.</span></h2>
+      <p>Técnicos, aseguradoras, empresas de asistencia y clientes hablan en el chat de cada servicio. Las autorizaciones se piden y se aprueban ahí, el cliente responde por WhatsApp y todo queda organizado en el mismo servicio.</p>
     </div>
     <div class="nv__stage rv">
       <div class="nv__svc wc" aria-hidden="true">
@@ -81,85 +126,86 @@
         <div class="ph__in"><span>Mensaje</span><i></i></div><span class="ph__home"></span></div>
       </div>
     </div>
-    <ul class="nv__pts rv">
-      <li><b>Autorizaciones con registro</b><span>Quién pidió, quién aprobó y a qué hora, dentro del servicio.</span></li>
-      <li><b>WhatsApp con tu cliente</b><span>Ubicación, fotos y mensajes desde el número de tu empresa.</span></li>
-      <li><b>Todo en el mismo servicio</b><span>Chats, evidencias y novedades organizados, listos para el visado.</span></li>
+    <ul class="lf-feats lf-feats--3 rv">
+      <li><i class="lf-ic lf-p--lav"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></i><div><b>Autorizaciones con registro</b><span>Quién pidió, quién aprobó y a qué hora, dentro del servicio.</span></div></li>
+      <li><i class="lf-ic lf-p--min"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></i><div><b>WhatsApp con tu cliente</b><span>Ubicación, fotos y mensajes desde el número de tu empresa.</span></div></li>
+      <li><i class="lf-ic lf-p--yel"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></i><div><b>Todo en el mismo servicio</b><span>Chats, evidencias y novedades organizados, listos para el visado.</span></div></li>
     </ul>
   </div>
 </section>
 
-<section class="cs-sec" id="cobro">
-  <div class="wrap">
-    <div class="cs-head rv">
-      <div><h2 class="cs-h2">Del servicio al cobro</h2><p>Wip tiene todo lo que necesitas para facturar tus servicios: informes por cliente, tarifas con sus variables de costo, revisión de evidencias e integración con tu software contable.</p></div>
-      {{HABLEMOS_CS}}
-    </div>
-    <div class="cs-bento cb-grid">
-      <div class="cs-b cs-b--lime rv"><div class="cs-b__t"><b>Informes para facturar</b><span>Por cliente, con la tarifa ya aplicada.</span></div><div class="cb-sum" aria-hidden="true"><small>Aseguradora A · octubre · ejemplo</small><b data-cb="48620000">$48.620.000</b><span>263 servicios · cuenta de cobro lista</span></div></div>
-      <div class="cs-b cs-b--light rv" style="--rd:.05s"><div class="cs-b__t"><b>Tarifas y variables</b><span>Cambias una tarifa y se aplica sola.</span></div><div class="cb-tar" aria-hidden="true"><div><span>Tarifa base</span><b>$185.000</b></div><div><span>Km adicional</span><b>$4.500</b></div><div><span>Recargo nocturno</span><b>20 %</b></div></div></div>
-      <div class="cs-b cs-b--navy rv" style="--rd:.1s"><div class="cs-b__t"><b>Revisión de evidencias</b><span>Todo completo antes del visado.</span></div><ul class="cb-ev" aria-hidden="true"><li>Fotos</li><li>Firma</li><li>Horas</li></ul></div>
-      <div class="cs-b cs-b--light rv" style="--rd:.15s"><div class="cs-b__t"><b>Software contable</b><span>Tus servicios pasan sin digitarlos otra vez.</span></div><div class="cb-flow" aria-hidden="true"><span class="cb-flow__n cb-flow__n--wip"><img src="/img/wip-logo-lima-554349d3.png" alt="" width="54" height="30" loading="lazy"></span><i></i><span class="cb-flow__n cb-flow__n--acc">Contabilidad</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="cs-sec" id="integraciones">
-  <div class="wrap cs-row cs-row--flip">
-    <div class="cs-row__copy rv">
-      <span class="cs-k">Integraciones</span>
-      <h2 class="cs-h2">Con Wip, conéctate con tus clientes</h2>
-      <p>Wip se integra con las aseguradoras, empresas de asistencia y otros corporativos del mercado. Los servicios de todos tus clientes llegan a una sola plataforma, sin saltar de una a otra.</p>
-      <ul class="cs-checks"><li>Los servicios entran solos a Wip</li><li>Autorizaciones pedidas a la empresa desde Wip</li><li>Todos tus clientes centralizados en un solo lugar</li></ul>
-    </div>
-    <div class="cs-grad cs-grad--navy rv" style="--rd:.08s">
-      <div class="ig" aria-hidden="true">
-        <div class="ig__col">
-          <span class="ig__c" style="--i:0"><i></i>Aseguradora A</span>
-          <span class="ig__c" style="--i:1"><i></i>Empresa de asistencia B</span>
-          <span class="ig__c" style="--i:2"><i></i>Concesionario C</span>
-          <span class="ig__c" style="--i:3"><i></i>Empresa de flotas D</span>
-          <span class="ig__c ig__c--p" style="--i:4"><i></i>Particulares</span>
+<section class="lf-sec" id="cobro">
+  <div class="wrap lf-row">
+    <div class="lf-stage lf-stage--min rv">
+      <div class="lf-card lf-bill" aria-hidden="true">
+        <small class="lf-bill__k">Ejemplo</small>
+        <b class="lf-bill__t">Informe para facturar</b>
+        <div class="lf-bill__file"><i>A</i><div><b>Aseguradora A · octubre</b><small>263 servicios · tarifa aplicada</small></div></div>
+        <div class="lf-bill__tiles">
+          <div class="lf-p--lav"><small>Tarifa base</small><b>$185.000</b></div>
+          <div class="lf-p--yel"><small>Km adicional</small><b>$4.500</b></div>
+          <div class="lf-p--pea"><small>Recargo nocturno</small><b>20 %</b></div>
+          <div class="lf-p--min"><small>Evidencias</small><b>Completas</b></div>
         </div>
-        <div class="ig__lines"><b style="--i:0"></b><b style="--i:1"></b><b style="--i:2"></b><b style="--i:3"></b><b style="--i:4"></b></div>
-        <div class="ig__hub"><img src="/img/wip-logo-lima-554349d3.png" alt="" width="108" height="60" loading="lazy"><small>Una sola plataforma</small><em>En tiempo real</em></div>
+        <div class="lf-bill__tot"><span>Total a cobrar</span><b data-cb="48620000">$48.620.000</b></div>
+        <span class="lf-bill__btn">Cuenta de cobro lista · enviar a contabilidad</span>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="cs-sec" id="wip-ia">
-  <div class="wrap cs-row">
-    <div class="cs-row__copy rv">
-      <span class="cs-k">Wip IA</span>
-      <h2 class="cs-h2">Tu call, acompañado 24/7</h2>
-      <p>Wip IA trabaja con las reglas de tu operación, también de madrugada.</p>
-      <ul class="cs-checks"><li>Atiende la novedad</li><li>Te ayuda con la autorización</li><li>Asigna al técnico y avisa al cliente</li></ul>
-    </div>
-    <div class="cs-grad cs-grad--lime rv" style="--rd:.08s">
-      <ul class="pv-checks">
-      <li><i></i><span>Atiende la novedad<small>El cliente no está, cambia el destino o pide un servicio adicional</small></span></li>
-      <li><i></i><span>Te ayuda con la autorización<small>La pide a la empresa si hay integración; si no, la deja lista para tu equipo</small></span></li>
-      <li><i></i><span>Asigna al técnico<small>Según tus reglas: cercanía, turno y tipo de servicio</small></span></li>
-      <li><i></i><span>Avisa al cliente en vivo<small>Quién va, cuándo llega y el cierre</small></span></li>
-    </ul>
+    <div class="lf-copy rv" style="--rd:.08s">
+      <h2 class="lf-h2">Del servicio <span>al cobro.</span></h2>
+      <p>Wip tiene todo lo que necesitas para facturar tus servicios: informes por cliente, tarifas con sus variables de costo, revisión de evidencias e integración con tu software contable.</p>
+      <ol class="lf-steps"><li>Informes por cliente, con la tarifa ya aplicada</li><li>Cambias una tarifa y se aplica sola</li><li>Todo completo antes del visado</li><li>Tus servicios pasan a tu software contable sin digitarlos otra vez</li></ol>
+      <a href="#contacto" class="lf-link">Habla con nuestro equipo</a>
     </div>
   </div>
 </section>
 
-<section class="cs-sec dd" id="dia-a-dia">
+<section class="lf-sec" id="integraciones">
+  <div class="wrap lf-row lf-row--flip">
+    <div class="lf-copy rv">
+      <h2 class="lf-h2">Tus clientes, conectados. <span>En una sola plataforma.</span></h2>
+      <p>Wip se integra con las aseguradoras, empresas de asistencia y otros corporativos del mercado. Los servicios de todos tus clientes llegan a Wip, sin saltar de una plataforma a otra.</p>
+      <ul class="lf-checks"><li>Los servicios entran solos a Wip</li><li>Autorizaciones pedidas a la empresa desde Wip</li><li>Todos tus clientes centralizados en un solo lugar</li></ul>
+    </div>
+    <div class="lf-card lf-int rv" style="--rd:.08s" aria-hidden="true">
+      <div class="lf-int__h"><img src="/img/wip-logo-lima-554349d3.png" alt="" width="54" height="30" loading="lazy"><span>Una sola plataforma · en tiempo real</span></div>
+      <div class="lf-int__r lf-p--lav"><i class="lf-av lf-av--a">A</i><b>Aseguradora A</b><span class="lf-chip lf-chip--ok">Integrada</span></div>
+      <div class="lf-int__r lf-p--yel"><i class="lf-av lf-av--b">B</i><b>Empresa de asistencia B</b><span class="lf-chip lf-chip--ok">Integrada</span></div>
+      <div class="lf-int__r lf-p--pea"><i class="lf-av lf-av--c">C</i><b>Concesionario C</b><span class="lf-chip lf-chip--ok">Integrado</span></div>
+      <div class="lf-int__r lf-p--sky"><i class="lf-av lf-av--d">D</i><b>Empresa de flotas D</b><span class="lf-chip lf-chip--ok">Integrada</span></div>
+      <div class="lf-int__r lf-p--min"><i class="lf-av lf-av--p">P</i><b>Particulares</b><span class="lf-chip">Llamada o WhatsApp</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="lf-ia" id="wip-ia">
   <div class="wrap">
-    <span class="dd__k rv">Todo en Wip</span>
-    <h2 class="cs-h2 cs-h2--c rv">Hecho para el día a día de un proveedor</h2>
-    <p class="dd__sub rv">Lo que necesitas para operar tus servicios, en una sola plataforma.</p>
-    <div class="cs-mini-grid">
-      <div class="cs-m rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg><b>Particulares también</b><span>Los servicios que te llegan por llamada o WhatsApp, en el mismo lugar.</span></div>
-      <div class="cs-m rv" style="--rd:.05s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><b>Una app por técnico</b><span>No una app por empresa.</span></div>
-      <div class="cs-m rv" style="--rd:.1s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><b>Tarifado por cliente</b><span>Las reglas de cada convenio, aplicadas solas.</span></div>
-      <div class="cs-m rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Radar</b><span>Tus técnicos en el mapa, en tiempo real.</span></div>
-      <div class="cs-m rv" style="--rd:.05s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><b>Chat del servicio</b><span>Con tu técnico y con la empresa, en el servicio.</span></div>
-      <div class="cs-m rv" style="--rd:.1s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg><b>Wip IA</b><span>Novedades y autorizaciones, a cualquier hora.</span></div>
+    <div class="lf-ia__head rv">
+      <div class="orb lf-ia__orb" aria-hidden="true"><div class="orb__eyes"><i></i><i></i></div></div>
+      <h2 class="lf-h2 lf-h2--c">Tu call, <span>acompañado 24/7.</span></h2>
+      <svg class="lf-squig" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 8c20-8 38 6 58-1s38-7 58 1"/></svg>
+      <p>Wip IA trabaja con las reglas de tu operación, también de madrugada.</p>
     </div>
+    <div class="lf-card lf-ia__card rv" style="--rd:.08s">
+      <div class="lf-ia__r"><i class="lf-ic lf-p--lav"><svg viewBox="0 0 24 24"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></i><div><b>Atiende la novedad</b><span>El cliente no está, cambia el destino o pide un servicio adicional.</span></div></div>
+      <div class="lf-ia__r"><i class="lf-ic lf-p--yel"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></i><div><b>Te ayuda con la autorización</b><span>La pide a la empresa si hay integración; si no, la deja lista para tu equipo.</span></div></div>
+      <div class="lf-ia__r"><i class="lf-ic lf-p--pea"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><div><b>Asigna al técnico</b><span>Según tus reglas: cercanía, turno y tipo de servicio.</span></div></div>
+      <div class="lf-ia__r"><i class="lf-ic lf-p--min"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg></i><div><b>Avisa al cliente en vivo</b><span>Quién va, cuándo llega y el cierre.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="lf-sec" id="dia-a-dia">
+  <div class="wrap">
+    <h2 class="lf-h2 lf-h2--one rv">Hecho para el día a día de un proveedor</h2>
+    <ul class="lf-feats rv">
+      <li><i class="lf-ic lf-p--lav"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></i><div><b>Particulares también</b><span>Los servicios que te llegan por llamada o WhatsApp, en el mismo lugar.</span></div></li>
+      <li><i class="lf-ic lf-p--yel"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></i><div><b>Una app por técnico</b><span>No una app por empresa.</span></div></li>
+      <li><i class="lf-ic lf-p--pea"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i><div><b>Tarifado por cliente</b><span>Las reglas de cada convenio, aplicadas solas.</span></div></li>
+      <li><i class="lf-ic lf-p--min"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><div><b>Radar</b><span>Tus técnicos en el mapa, en tiempo real.</span></div></li>
+      <li><i class="lf-ic lf-p--sky"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></i><div><b>Chat del servicio</b><span>Con tu técnico y con la empresa, en el servicio.</span></div></li>
+      <li><i class="lf-ic lf-p--lime"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></i><div><b>Wip IA</b><span>Novedades y autorizaciones, a cualquier hora.</span></div></li>
+    </ul>
   </div>
 </section>
 
@@ -176,4 +222,16 @@
 
 {{FAQ}}
 
+<section class="lf-end" id="empieza">
+  <span class="lf-blob lf-blob--l" aria-hidden="true"></span><span class="lf-blob lf-blob--r" aria-hidden="true"></span>
+  <div class="wrap lf-end__in rv">
+    <div class="orb lf-end__orb" aria-hidden="true"><div class="orb__eyes"><i></i><i></i></div></div>
+    <h2 class="lf-end__h"><a href="#contacto">Opera tus servicios con Wip <span aria-hidden="true">→</span></a></h2>
+    <p>Todos tus clientes, tus técnicos y tus novedades en una sola plataforma.</p>
+    <div class="lf-ctas lf-ctas--c">{{DEMO_CS}}</div>
+  </div>
+</section>
+
 {{CONTACTO}}
+
+</div>

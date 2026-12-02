@@ -75,14 +75,14 @@ if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WIP">
 <meta property="og:locale" content="es_LA">
-<meta property="og:title" content="Software para servicios de asistencia en todas las verticales | Wip">
-<meta property="og:description" content="Crea, asigna, gestiona y monitorea tu operación en tiempo real.">
+<meta property="og:title" content="Software para proveedores de asistencia | Wip">
+<meta property="og:description" content="Grúas, hogar, médicos y veterinarios: las plataformas de tus aseguradoras y asistencias en un solo lugar, una sola app y la cuenta de cobro desde el reporte.">
 <meta property="og:url" content="https://www.wiptool.com/proveedores-de-asistencia">
 <meta property="og:image" content="https://www.wiptool.com/og-asistencias.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Wip, la plataforma para operar asistencias en LATAM: aseguradoras, empresas de asistencia y redes de proveedores">
+<meta property="og:image:alt" content="WIP: agentes IA para aseguradoras, empresas de asistencia y sus proveedores">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -215,6 +215,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero h1 .new{display:inline-block;color:var(--lime);text-shadow:0 0 70px rgba(219,255,87,.35);opacity:0;animation:newIn 1s var(--ease-out) 1.15s forwards}
 @keyframes newIn{from{opacity:0;transform:scale(1.3);filter:blur(18px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes blurIn{from{opacity:0;transform:translateY(14px) scale(.98);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+
+.orb{position:absolute;width:68px;height:68px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#2a3557,#0b1020 70%);box-shadow:0 0 0 2.5px rgba(219,255,87,.9),0 0 34px rgba(219,255,87,.4),0 0 80px rgba(47,123,255,.4)}
+.orb__eyes{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:9px}
+.orb__eyes i{width:7px;height:18px;border-radius:5px;background:#fff;animation:blink 4.5s infinite}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 
 /* ===== Secciones ===== */
@@ -522,6 +527,8 @@ body[data-page="corp"] .nav.is-menu .nav__burger span{background:transparent}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 
 /* Aseguradoras: el video va en el hero y la solución se cuenta paso a paso */
+.pasos{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:start}
+@media(max-width:900px){.pasos{grid-template-columns:1fr}}
 
 /* Cifras de la home: una cifra principal y tres de apoyo en un solo panel */
 .stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);margin-top:48px;border-radius:28px;overflow:hidden;border:1px solid var(--line);
@@ -542,6 +549,10 @@ body[data-page="corp"] .nav.is-menu .nav__burger span{background:transparent}
 /* Wip Corporativo en el lima de Wip: texto azul oscuro y acentos invertidos */
 
 /* ===== Wip Corporativo, estilo producto: frases grandes, mucho aire y un mosaico de funciones ===== */
+
+.radar{position:relative;height:150px;margin-top:22px}
+.radar i{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(76,107,0,.25);transform:translate(-50%,-50%)}
+.radar span{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(219,255,87,.35),0 0 20px rgba(219,255,87,.7)}
 
 .mon{margin-top:22px;border-radius:16px;background:#fff;border:1px solid var(--line);padding:6px 14px}
 .mon__r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;font-size:14px}
@@ -1266,20 +1277,10 @@ body[data-page="prov"] main .btn--lime{border-radius:10px;min-height:52px;displa
 /* Pantallazo */
 
 /* Wip IA: lista que se va marcando */
-.pv-checks{list-style:none;margin:0;padding:0;width:min(460px,100%);display:flex;flex-direction:column;gap:10px}
-.pv-checks li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:rgba(6,33,15,.9);border:1px solid rgba(255,255,255,.08);font-size:15px;font-weight:600;color:#fff;opacity:.35;transition:opacity .5s ease,border-color .5s ease}
-.pv-checks li small{display:block;margin-top:3px;font-size:13px;font-weight:400;color:#8fb59b}
-.pv-checks li i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid rgba(219,255,87,.4);margin-top:1px}
-.pv-checks li i::after{content:"✓";font-style:normal;font-size:13px;font-weight:800;color:var(--pv-deep);opacity:0}
-.rv.in .pv-checks li{opacity:1;border-color:rgba(219,255,87,.3)}
-.rv.in .pv-checks li i{background:var(--lime);border-color:var(--lime);transition:background .4s ease}
-.rv.in .pv-checks li i::after{opacity:1}
-.pv-checks li:nth-child(1),.pv-checks li:nth-child(1) i{transition-delay:.5s}.pv-checks li:nth-child(2),.pv-checks li:nth-child(2) i{transition-delay:1.1s}.pv-checks li:nth-child(3),.pv-checks li:nth-child(3) i{transition-delay:1.7s}.pv-checks li:nth-child(4),.pv-checks li:nth-child(4) i{transition-delay:2.3s}
 
 /* Fotos de servicios */
 
 /* Cierre verde */
-@media(prefers-reduced-motion:reduce){.pv-checks li{opacity:1}}
 
 /* Proveedores: hero y cierre en el verde de Wip (lima), sin fotos */
 body[data-page="prov"] .nav__in{background:rgba(11,16,32,.9);border-color:rgba(255,255,255,.08)}
@@ -1302,10 +1303,6 @@ body[data-page="prov"] .nav__in{background:rgba(11,16,32,.9);border-color:rgba(2
 
 /* Proveedores: capturas reales de la plataforma */
 .pv-panel__vis--ss{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:12px;padding:clamp(16px,2.4vw,30px)}
-.pv-ss{margin:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(219,255,87,.25)}
-.pv-ss__bar{display:flex;gap:6px;padding:9px 12px;background:#eef1ea;border-bottom:1px solid #dde2d6}
-.pv-ss__bar i{width:9px;height:9px;border-radius:50%;background:#c9cfc2}.pv-ss__bar i:first-child{background:#ff8a6b}.pv-ss__bar i:nth-child(2){background:#ffd84d}.pv-ss__bar i:last-child{background:#9be15d}
-.pv-ss img{display:block;width:100%;height:auto}
 .pv-panel__vis--ss{min-height:0}
 
 /* ===================== HOME: estilo de los referentes (carbón, líneas guía, producto en el PC) ===================== */
@@ -1358,67 +1355,13 @@ body[data-page="prov"] .footer{background:var(--navy)}
 body[data-page="prov"]{background:#fff}
 body[data-page="prov"] main{background:#fff}
 body[data-page="prov"] main #faq{background:#f6f8f0!important}
-.cs-hero{position:relative;padding:clamp(120px,15vh,160px) 0 clamp(50px,6vw,80px);background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(219,255,87,.35),transparent 70%),linear-gradient(180deg,#f7faec 0%,#fff 60%)}
-.cs-hero__in{display:flex;flex-direction:column;align-items:center;text-align:center}
-.cs-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:600}
-.cs-pill i{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:msLive 1.8s ease-out infinite}
-.cs-h1{margin-top:22px;font-weight:800;font-size:clamp(34px,4.8vw,62px);line-height:1.06;letter-spacing:-.035em;color:var(--navy);max-width:1000px}
-.cs-h1 span{color:#5f7d00}
-.cs-sub{margin-top:18px;max-width:640px;font-size:clamp(16px,1.3vw,18.5px);line-height:1.6;color:#4a5468}
-.cs-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
 .cs-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
 .cs-btn:hover{transform:translateY(-1px)}
 .cs-btn--main{background:var(--lime);color:var(--navy);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 8px 24px rgba(127,166,0,.3)}
-.cs-btn--ghost{background:#fff;color:var(--navy);border:1px solid #d9dde4;box-shadow:0 2px 6px rgba(11,16,32,.05)}
-.cs-btn--dark{background:var(--navy);color:#fff}
-.cs-vid{margin:0;max-width:none;width:100%;border-radius:20px;background:var(--navy);border:0;box-shadow:0 30px 70px rgba(11,16,32,.18)}
-
-.cs-sec{padding:clamp(80px,10vw,130px) 0}
-.cs-h2{font-weight:800;font-size:clamp(28px,3.4vw,44px);line-height:1.08;letter-spacing:-.03em;color:var(--navy)}
-.cs-h2--c{text-align:center}
-.cs-k{display:inline-block;margin-bottom:10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5f7d00}
-.cs-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,70px);align-items:center}
-.cs-row--flip .cs-row__copy{order:2}
-.cs-row__copy p,.cs-head p{margin-top:14px;max-width:520px;font-size:clamp(16px,1.25vw,18px);line-height:1.6;color:#4a5468}
-.cs-grad{display:grid;place-items:center;min-height:clamp(320px,34vw,460px);padding:clamp(20px,3vw,40px);border-radius:24px}
-.cs-grad--lime{background:radial-gradient(ellipse at 20% 0%,#f1ffb8,transparent 60%),linear-gradient(140deg,#dbff57 0%,#9be15d 55%,#1fb5a8 100%)}
-.cs-grad--navy{background:radial-gradient(ellipse at 80% 0%,rgba(47,123,255,.45),transparent 60%),linear-gradient(140deg,#16255a,#0b1020)}
-.cs-grad .pv-ss{width:100%;box-shadow:0 24px 60px rgba(11,16,32,.35)}
-.cs-checks{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
-.cs-checks li{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:var(--navy)}
-.cs-checks li::before{content:"✓";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--navy);font-size:12px;font-weight:900}
-.cs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(28px,3.5vw,44px)}
-.cs-head .cs-btn{flex:none}
-
-.cs-bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.cs-b{position:relative;display:flex;flex-direction:column;min-height:260px;padding:22px;border-radius:22px;overflow:hidden}
-.cs-b--wide{grid-column:span 2}
-.cs-b__t b{display:block;font-size:18px;font-weight:800;letter-spacing:-.01em}
-.cs-b__t span{display:block;margin-top:6px;font-size:14.5px;line-height:1.5;opacity:.8;max-width:420px}
-.cs-b__v{margin-top:auto;padding-top:18px;display:flex;justify-content:center}
-.cs-b__v--img img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 12px 30px rgba(11,16,32,.18)}
-.cs-b__v--map img{max-height:300px;object-fit:cover;object-position:60% 50%}
-.cs-b--light{background:#f4f6f0;border:1px solid #e6eadb;color:var(--navy)}
-.cs-b--navy{background:var(--navy);color:#fff}
-.cs-b--blue{background:linear-gradient(150deg,#2f7bff,#16255a);color:#fff}
-.cs-b--lime{background:linear-gradient(140deg,#e9ff9a,#dbff57 60%,#b8e84a);color:var(--navy)}
-.cs-sign{width:100%;max-width:260px;padding:14px 16px 10px;border-radius:14px;background:#fff;border:1px solid #e3e7d6}
-.cs-sign svg{width:100%;height:60px;fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.cs-sign span{display:block;margin-top:4px;padding-top:6px;border-top:1px dashed #cfd5df;font-size:12px;color:#6b7385}
 .cs-m svg{width:20px;height:20px;fill:none;stroke:#5f7d00;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-
-.cs-grad .pv-checks li{background:rgba(11,16,32,.92)}
-
-.cs-mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(30px,4vw,48px)}
 .cs-m{padding:22px;border-radius:18px;background:#f4f6f0;border:1px solid #e6eadb}
 .cs-m b{display:block;margin-top:12px;font-size:16.5px;color:var(--navy)}
 .cs-m span{display:block;margin-top:6px;font-size:14.5px;line-height:1.5;color:#5b6272}
-
-@media(max-width:900px){.cs-row{grid-template-columns:1fr}.cs-row--flip .cs-row__copy{order:0}.cs-head{flex-direction:column;align-items:flex-start}.cs-bento,.cs-mini-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.cs-bento,.cs-mini-grid{grid-template-columns:1fr}.cs-b--wide{grid-column:auto}}
-.cs-b--full{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px;align-items:center}
-.cs-b--full .cs-b__v{margin-top:0;padding-top:0}
-@media(max-width:900px){.cs-b--full{grid-template-columns:1fr}}
 
 /* ===================== HOME: azul oscuro de Wip y botones lima con efecto ===================== */
 body[data-page="home"]{background:#0b1020;--bg:#0b1020;--card:#121a33;--line:rgba(255,255,255,.09);--muted:#8a93a8;--soft:#c1c9d6}
@@ -1436,26 +1379,11 @@ body[data-page="home"] main .vid{background:#121a33!important;border-color:rgba(
 /* Corporativo: cuadrícula de puntos muy tenue solo en el hero */
 
 /* Proveedores: hero en el verde de Wip con cuadrícula de puntos muy tenue */
-.cs-hero{background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(255,255,255,.45),transparent 70%),var(--lime)}
-.cs-hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,rgba(11,16,32,.13) 1px,transparent 1.5px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 80% 75% at 50% 35%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 80% 75% at 50% 35%,#000 30%,transparent 100%)}
-.cs-hero > .wrap{position:relative;z-index:1}
-.cs-hero .cs-h1 span{color:#3d5200}
-.cs-hero .cs-sub{color:#2a3246}
-.cs-hero .cs-btn--main{background:var(--navy);color:var(--lime);box-shadow:0 10px 26px rgba(11,16,32,.25)}
-.cs-hero .cs-btn--ghost{border-color:rgba(11,16,32,.15)}
 body[data-page="prov"] .nav__in{background:rgba(255,255,255,.92)}
-.cs-hero .cs-sub{max-width:720px}
 
 /* Home: puertas del hero un poco más pequeñas */
 
 /* Proveedores: video al lado del título en el hero */
-.cs-hero__grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,60px);align-items:center}
-.cs-hero__grid .cs-hero__in{align-items:flex-start;text-align:left}
-.cs-hero__grid .cs-h1{font-size:clamp(32px,3.9vw,54px)}
-.cs-hero__grid .cs-sub{max-width:560px}
-.cs-hero__grid .cs-ctas{justify-content:flex-start}
-.cs-hero__vid .cs-vid{box-shadow:0 30px 70px rgba(11,16,32,.28)}
-@media(max-width:900px){.cs-hero__grid{grid-template-columns:1fr}.cs-hero__grid .cs-hero__in{align-items:center;text-align:center}.cs-hero__grid .cs-ctas{justify-content:center}}
 
 /* ===================== HOME · Soluciones: Corporativo premium y Proveedores lima ===================== */
 @property --wca{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -1693,54 +1621,19 @@ body[data-page="prov"] .nav__in{background:rgba(255,255,255,.92)}
 @media(prefers-reduced-motion:reduce){.wn__c::before,.wn__c--live b::after{animation:none}.wn__c i::before{transition:none}}
 
 /* Proveedores: la app real de Wip en un teléfono */
-.cs-b__v--phone{display:flex;justify-content:center;align-items:flex-end;overflow:hidden;padding-top:10px}
-.cs-phone{width:min(270px,72%);border-radius:38px 38px 0 0;padding:10px 10px 0;background:#0b1020;box-shadow:0 30px 60px rgba(11,16,32,.25),inset 0 0 0 2px #2a3146;transform:translateY(6px);transition:transform .4s ease}
-.cs-phone img{display:block;width:100%;height:auto;border-radius:28px 28px 0 0}
-.cs-b:hover .cs-phone{transform:translateY(-4px)}
 
 /* Proveedores: integraciones, todos tus clientes conectados a Wip */
-.ig{position:relative;width:100%;max-width:520px;display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);align-items:center}
-.ig__col{display:flex;flex-direction:column;gap:12px}
-.ig__c{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:600;animation:igOn 6s ease-in-out infinite;animation-delay:calc(var(--i) * .5s)}
-.ig__c i{width:9px;height:9px;border-radius:50%;background:#dbff57;box-shadow:0 0 10px #dbff57}
-.ig__c--p i{background:#25d366;box-shadow:0 0 10px #25d366}
-.ig__lines{position:relative;align-self:stretch}
-.ig__lines b{position:absolute;left:0;right:0;height:2px;top:calc(10% + var(--i) * 20%);background:linear-gradient(90deg,rgba(219,255,87,.15),rgba(219,255,87,.5));overflow:hidden}
-.ig__lines b::after{content:"";position:absolute;top:-2px;left:-30%;width:30%;height:6px;border-radius:6px;background:#dbff57;box-shadow:0 0 12px #dbff57;animation:igFlow 2.4s linear infinite;animation-delay:calc(var(--i) * .45s)}
-.ig__hub{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 16px;border-radius:22px;background:rgba(11,16,32,.95);border:1.5px solid rgba(219,255,87,.55);box-shadow:0 0 0 8px rgba(219,255,87,.06),0 0 50px rgba(219,255,87,.25);text-align:center;animation:igHub 2.4s ease-in-out infinite}
-.ig__hub img{width:92px;height:auto}
-.ig__hub small{font-size:14px;font-weight:700;color:#fff}
-.ig__hub em{font-style:normal;font-size:12px;color:#dbff57;display:inline-flex;align-items:center;gap:6px}
-.ig__hub em::before{content:"";width:7px;height:7px;border-radius:50%;background:#dbff57;animation:msLive 1.8s ease-out infinite}
 @keyframes igFlow{to{left:100%}}
 @keyframes igOn{0%,100%{border-color:rgba(255,255,255,.12)}50%{border-color:rgba(219,255,87,.45)}}
 @keyframes igHub{0%,100%{box-shadow:0 0 0 8px rgba(219,255,87,.06),0 0 40px rgba(219,255,87,.2)}50%{box-shadow:0 0 0 14px rgba(219,255,87,.08),0 0 60px rgba(219,255,87,.35)}}
-@media(max-width:600px){.ig{grid-template-columns:minmax(0,1.1fr) 34px minmax(0,1fr)}.ig__c{font-size:12px;padding:9px 10px}.ig__hub{padding:18px 10px}.ig__hub img{width:70px}}
-@media(prefers-reduced-motion:reduce){.ig__c,.ig__lines b::after,.ig__hub{animation:none}}
-.ig{grid-template-columns:auto minmax(40px,1fr) auto}.ig__c{white-space:nowrap}
-@media(max-width:600px){.ig{grid-template-columns:auto minmax(20px,1fr) auto}}
 
 /* Corporativo: verticales, clientes y siguiente paso en fondo blanco */
 
 /* Corporativo: al ir al video, que el menú no lo tape */
 
 /* Proveedores: galería de evidencias reales */
-.cs-ev{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:16px}
-.cs-ev figure{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#dfe3ea;aspect-ratio:16/10}
-.cs-ev__main{grid-column:1/-1;aspect-ratio:4/3!important}
-.cs-ev img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.cs-b--ev:hover .cs-ev img{transform:scale(1.04)}
-.cs-ev figcaption{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:rgba(11,16,32,.82);color:#fff;font-size:11px;font-weight:700}
-.cs-ev figcaption::before{content:"✓";display:grid;place-items:center;width:14px;height:14px;border-radius:50%;background:var(--lime);color:var(--navy);font-size:9px;font-weight:900}
-.cs-ev__note{grid-column:1/-1;font-size:11px;color:#6b7385}
-.cs-b--ev{display:flex;flex-direction:column}
 
 /* Proveedores: tarjeta de la app con fondo en tonos Wip */
-.cs-b--wipapp{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 110%,rgba(219,255,87,.45),transparent 55%),radial-gradient(ellipse at 10% -10%,rgba(47,123,255,.35),transparent 55%),linear-gradient(150deg,#16255a 0%,#0b1020 70%);color:#fff;border:0}
-.cs-b--wipapp::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(219,255,87,.18) 1px,transparent 1.6px);background-size:24px 24px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%)}
-.cs-b--wipapp .cs-b__t,.cs-b--wipapp .cs-b__v{position:relative}
-.cs-b--wipapp .cs-b__t b{color:#fff}.cs-b--wipapp .cs-b__t span{color:#c1c9d6}
-.cs-b--wipapp .cs-phone{box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 2px rgba(219,255,87,.35),0 0 60px rgba(219,255,87,.18)}
 
 /* Proveedores: novedades, chat del servicio + WhatsApp del cliente */
 .nv__stage{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(16px,2.4vw,30px);align-items:center;margin-top:clamp(28px,4vw,48px);padding:clamp(18px,3vw,40px);border-radius:28px;background:radial-gradient(ellipse at 90% 110%,rgba(219,255,87,.4),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(47,123,255,.35),transparent 55%),linear-gradient(150deg,#16255a,#0b1020 70%);overflow:hidden}
@@ -1759,12 +1652,7 @@ body[data-page="prov"] .nav__in{background:rgba(255,255,255,.92)}
 .nv__b--me{align-self:flex-end;background:#d9fdd3;border-top-left-radius:10px;border-top-right-radius:2px}
 .nv__b--loc{display:flex;align-items:center;gap:8px;font-weight:600}
 .nv__pin{flex:none;width:30px;height:30px;border-radius:8px;background:radial-gradient(circle at 50% 45%,#e53935 0 5px,transparent 6px),linear-gradient(135deg,#cfe8c8,#a8d5f2)}
-.nv__pts{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 0;padding:0}
-.nv__pts li{padding:18px 20px;border-radius:18px;background:#f4f6ee;border:1px solid #e3e8d4}
-.nv__pts b{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--navy)}
-.nv__pts b::before{content:"✓";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--lime);font-size:12px;font-weight:900}
-.nv__pts span{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:#4a5468}
-@media(max-width:900px){.nv__stage{grid-template-columns:1fr}.nv__pts{grid-template-columns:1fr}.nv__list{min-height:0}}
+@media(max-width:900px){.nv__stage{grid-template-columns:1fr}.nv__list{min-height:0}}
 @media(prefers-reduced-motion:reduce){.nv .cht__list > *{animation:none;opacity:1}}
 
 /* Proveedores: del servicio al cobro */
@@ -1894,10 +1782,6 @@ body[data-page="prov"] main #contacto .field input::placeholder,body[data-page="
 body[data-page="prov"] main #contacto .btn{text-transform:none!important;letter-spacing:0!important;border-radius:12px!important}
 
 /* Proveedores: animación en la tarjeta de la app (teléfono flotando y servicios que llegan) */
-.cs-b--wipapp .cs-b__v--phone{position:relative}
-.cs-b--wipapp .cs-phone{animation:apFloat 6s ease-in-out infinite}
-.cs-b--wipapp .cs-phone::after{content:"";position:absolute;left:10px;right:10px;top:10px;height:60px;border-radius:28px 28px 0 0;background:linear-gradient(180deg,rgba(219,255,87,.25),transparent);animation:apScan 4s ease-in-out infinite;pointer-events:none}
-.cs-b--wipapp .cs-phone{position:relative}
 .ap-pops{position:absolute;inset:0;pointer-events:none;z-index:2}
 .ap-pop{position:absolute;top:22%;display:grid;grid-template-columns:30px auto;column-gap:10px;align-items:center;padding:10px 14px 10px 10px;border-radius:14px;background:rgba(255,255,255,.96);box-shadow:0 14px 30px rgba(0,0,0,.3);opacity:0;animation:apPop 12s ease infinite;animation-delay:calc(var(--i) * 3s)}
 .ap-pop i{grid-row:1/3;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#dbff57;color:#0b1020;font-style:normal;font-weight:900;font-size:13px}
@@ -1907,27 +1791,17 @@ body[data-page="prov"] main #contacto .btn{text-transform:none!important;letter-
 @keyframes apScan{0%{transform:translateY(0);opacity:0}15%{opacity:1}70%{transform:translateY(420px);opacity:.6}100%{transform:translateY(480px);opacity:0}}
 @keyframes apPop{0%{opacity:0;transform:translateY(14px) scale(.92)}4%,22%{opacity:1;transform:none}27%,100%{opacity:0;transform:translateY(-10px) scale(.96)}}
 @media(max-width:700px){.ap-pop{transform-origin:center}.ap-pop--l{left:2%}.ap-pop--r{right:2%}.ap-pop b{font-size:11.5px}}
-@media(prefers-reduced-motion:reduce){.cs-b--wipapp .cs-phone,.cs-b--wipapp .cs-phone::after,.ap-pop{animation:none}}
+@media(prefers-reduced-motion:reduce){.ap-pop{animation:none}}
 body[data-page="prov"] main #contacto .iti__selected-dial-code{color:var(--navy)!important}
 
 /* Proveedores: hero más alto */
-.cs-hero{min-height:100vh;min-height:100svh;display:flex;align-items:center}
-.cs-hero > .wrap{width:100%}
 
 /* Proveedores: Todos tus servicios con más potencia */
 .ul{position:relative;flex-direction:column;gap:18px;perspective:1200px;overflow:hidden}
 .ul::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(11,16,32,.14) 1px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 50%,#000,transparent 75%)}
-.ul__src{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.ul__src span{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:#0b1020;color:#fff;font-size:12.5px;font-weight:700;box-shadow:0 10px 24px rgba(11,16,32,.25);animation:ulIn 8s ease infinite;animation-delay:calc(var(--i) * .5s)}
-.ul__src i{width:8px;height:8px;border-radius:50%;background:#dbff57;box-shadow:0 0 0 0 rgba(219,255,87,.7);animation:msLive 1.8s ease-out infinite}
-.ul__src span:last-child i{background:#25d366}
-.ul__ss{position:relative;transform:rotateX(8deg) rotateY(-6deg);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);animation:ulFloat 7s ease-in-out infinite}
-.ul:hover .ul__ss{transform:none;animation-play-state:paused}
-.ul__ss::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:ulShine 6s ease-in-out infinite;pointer-events:none}
 @keyframes ulIn{0%{transform:translateY(-8px);opacity:0}6%,85%{transform:none;opacity:1}95%,100%{transform:translateY(10px);opacity:0}}
 @keyframes ulFloat{0%,100%{translate:0 4px}50%{translate:0 -6px}}
 @keyframes ulShine{0%,55%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
-@media(prefers-reduced-motion:reduce){.ul__src span,.ul__src i,.ul__ss,.ul__ss::after{animation:none}.ul__ss{transform:none}}
 
 /* Proveedores: novedades más compacta, fondo más oscuro y WhatsApp en un celular real */
 .nv__stage{max-width:1040px;margin-left:auto;margin-right:auto;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);padding:clamp(16px,2.4vw,30px);background:radial-gradient(ellipse at 90% 110%,rgba(219,255,87,.18),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(47,123,255,.18),transparent 55%),linear-gradient(150deg,#0a1226,#05070e 75%)}
@@ -2029,6 +1903,235 @@ body[data-page="prov"] main #contacto .iti__selected-dial-code{color:var(--navy)
 .gx__more{margin-top:auto;padding-top:6px;font-size:14px;font-weight:700;color:#4c6b00}
 @media(max-width:900px){.gx__grid{grid-template-columns:1fr}}
 
+/* ============ Wip Proveedores, formato Loaf (loafloafloaf.com, referente de Landingfolio) ============
+   Crema cálido, títulos de dos tonos (la segunda frase en azul Wip), producto sobre manchas pastel,
+   filas de colores suaves, pasos numerados y rejilla de funciones con ícono. Todo va dentro de .lf. */
+.lf{--lf-bg:#fffdf8;--lf-bg2:#f5f0e6;--lf-ink:#141a2e;--lf-mut:#5d6273;--lf-acc:#2a5bd7;--lf-line:#e9e3d6;
+  --lf-lav:#ece7fb;--lf-yel:#fbf1c9;--lf-pea:#fde3d6;--lf-min:#dff2e4;--lf-sky:#e2ecfe;--lf-lime:#effbc4;
+  background:var(--lf-bg);color:var(--lf-ink);overflow:hidden}
+.lf .lf-p--lav{background:var(--lf-lav)}.lf .lf-p--yel{background:var(--lf-yel)}.lf .lf-p--pea{background:var(--lf-pea)}
+.lf .lf-p--min{background:var(--lf-min)}.lf .lf-p--sky{background:var(--lf-sky)}.lf .lf-p--lime{background:var(--lf-lime)}
+
+/* Tipografía */
+.lf-h1,.lf-h2{font-family:var(--display);font-weight:700;letter-spacing:-.035em;color:var(--lf-ink);margin:0}
+.lf-h1{font-size:clamp(40px,5.2vw,68px);line-height:1.02;margin-top:22px}
+.lf-h2{font-size:clamp(32px,3.9vw,52px);line-height:1.04}
+.lf-h1 span,.lf-h2 span{display:block;color:var(--lf-acc)}
+.lf-h2--c{text-align:center}
+.lf-h2--one{max-width:24ch}
+.lf-sub{margin:22px 0 0;max-width:520px;font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:var(--lf-mut)}
+.lf-copy p,.lf-head p{margin:18px 0 0;max-width:480px;font-size:17px;line-height:1.6;color:var(--lf-mut)}
+.lf-head{display:grid;grid-template-columns:1fr 1fr;gap:24px 60px;align-items:end}
+.lf-head p{margin:0}
+.lf-tag{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:var(--lf-lime);border:1px solid #c9e05a;font-size:13px;font-weight:700;color:var(--lf-ink)}
+.lf-link{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-size:15px;font-weight:700;color:var(--lf-ink);text-decoration:underline;text-decoration-color:rgba(20,26,46,.3);text-underline-offset:4px;transition:text-decoration-color .2s}
+.lf-link::after{content:"›";font-size:18px;line-height:1;transition:transform .2s}
+.lf-link:hover{text-decoration-color:var(--lf-acc)}.lf-link:hover::after{transform:translateX(3px)}
+.lf-note{margin:14px 0 0;font-size:13px;color:var(--lf-mut)}
+.lf-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.lf-ctas--c{justify-content:center}
+.lf .cs-btn--main{background:var(--lf-ink);color:#fff;border-radius:14px;min-height:54px;padding:0 26px;font-size:16px;box-shadow:0 10px 24px rgba(20,26,46,.18)}
+.lf .cs-btn--main:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(20,26,46,.24)}
+
+/* Manchas y adornos */
+.lf-blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.lf-deco{position:absolute;width:34px;height:34px;fill:none;stroke:var(--lf-acc);stroke-width:2.4;stroke-linecap:round;z-index:3}
+.lf-deco--big{width:54px;height:54px;stroke-width:3}
+
+/* Hero */
+.lf-hero{position:relative;padding:clamp(130px,15vw,170px) 0 clamp(70px,8vw,110px)}
+.lf-hero .lf-blob--lav{right:-8vw;top:60px;width:min(56vw,760px);aspect-ratio:1;background:radial-gradient(circle at 40% 40%,var(--lf-lav),#f3effc 60%,transparent 71%)}
+.lf-hero__grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(30px,5vw,70px);align-items:center}
+.lf-hero__vid{position:relative}
+.lf .lf-vid{margin:0;max-width:none;border-radius:26px;border:6px solid #fff;background:#0b1020;box-shadow:0 30px 70px rgba(42,37,80,.18),0 0 0 1px var(--lf-line)}
+.lf-hero__vid .lf-deco--spark{left:-26px;top:-30px}
+.lf-hero__vid .lf-deco--plus{right:-14px;bottom:-34px}
+.lf .lf-hero__orb{position:absolute;right:-22px;top:-44px;width:70px;height:70px;z-index:4;animation:bob 3s ease-in-out infinite}
+
+/* Secciones alternadas */
+.lf-sec{position:relative;padding:clamp(70px,9vw,120px) 0;border-top:1px solid var(--lf-line)}
+.lf-sec:first-of-type{border-top:0}
+.lf-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.lf-row--flip > .lf-copy{order:2}
+.lf-checks{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.lf-checks li{position:relative;padding-left:32px;font-size:16px;font-weight:600;color:var(--lf-ink)}
+.lf-checks li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--lf-lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141a2e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:inset 0 0 0 1px #c9e05a}
+.lf-steps{list-style:none;counter-reset:s;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.lf-steps li{counter-increment:s;display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600}
+.lf-steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--lf-acc);color:#fff;font-size:13px;font-weight:800}
+
+/* Tarjetas */
+.lf-card{position:relative;background:#fff;border:1px solid var(--lf-line);border-radius:26px;box-shadow:0 24px 60px rgba(42,37,80,.09)}
+.lf-chip{flex:none;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.75);font-size:12px;font-weight:700;color:var(--lf-ink);white-space:nowrap}
+.lf-chip--ok{background:#fff;color:#1d7a46}
+.lf-chip--warn{background:#fff;color:#c2410c}
+.lf-av{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-size:12px;font-weight:800;color:var(--lf-ink);box-shadow:0 0 0 2px #fff}
+.lf-av--a{background:#c9bcf6}.lf-av--b{background:#f5dc7a}.lf-av--c{background:#f8bfa6}.lf-av--d{background:#a9c6fb}.lf-av--p{background:#a8deb9}
+
+/* Hoy (como "Today" de Loaf) */
+.lf-today{padding:26px}
+.lf-today__h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.lf-today__h > b{font-family:var(--display);font-size:28px;letter-spacing:-.03em}
+.lf-today__who{display:flex;gap:10px}
+.lf-today__who span{display:grid;justify-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--lf-mut)}
+.lf-today__r{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px;padding:16px 16px;border-radius:16px;margin-top:10px}
+.lf-today__r em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--lf-mut)}
+.lf-today__r b{display:block;font-size:15px}
+.lf-today__r small{font-size:12.5px;color:var(--lf-mut)}
+.lf-today__ft,.lf-ev__note{display:block;margin-top:14px;font-size:11.5px;color:#9a9daa;text-align:right}
+.rv.in .lf-today__r{animation:lfIn .6s var(--ease-out) both}
+.rv.in .lf-today__r:nth-child(3){animation-delay:.12s}.rv.in .lf-today__r:nth-child(4){animation-delay:.24s}.rv.in .lf-today__r:nth-child(5){animation-delay:.36s}
+@keyframes lfIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes lfPop{from{opacity:0}to{opacity:1}}
+
+/* Escenario pastel con producto (teléfono o captura) */
+.lf-stage{position:relative;display:grid;place-items:center;min-height:520px}
+.lf-stage::before{content:"";position:absolute;left:50%;top:50%;width:min(100%,500px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:0}
+.lf-stage--lime::before{background:var(--lf-lime)}
+.lf-stage--lav::before{background:var(--lf-lav)}
+.lf-stage--min::before{background:var(--lf-min)}
+.lf-stage--wide{min-height:0;padding:50px 0}
+.lf-stage--wide::before{width:78%}
+.lf-stage > *{position:relative;z-index:1}
+.lf-stage .lf-deco{position:absolute;z-index:2}
+.lf-stage--wide .lf-deco--big{right:2%;top:4%}
+.lf-phone{width:min(270px,64%);padding:9px;border-radius:44px;background:#141a2e;box-shadow:0 40px 80px rgba(20,26,46,.28)}
+.lf-phone img{display:block;width:100%;height:auto;border-radius:36px}
+.lf-pop{position:absolute!important;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:16px;background:#fff;border:1px solid var(--lf-line);box-shadow:0 14px 34px rgba(42,37,80,.14);z-index:3!important;opacity:0}
+.lf-pop b{display:block;font-size:13.5px}.lf-pop small{font-size:11.5px;color:var(--lf-mut)}
+.lf-pop--l{left:0;top:22%}.lf-pop--r{right:0;top:40%}.lf-pop--low{top:auto;bottom:16%}
+.rv.in .lf-pop{animation:lfPop .6s var(--ease-out) forwards,bob 4s ease-in-out infinite;animation-delay:calc(.3s + var(--i)*.25s),calc(1s + var(--i)*.4s)}
+.lf-shot{margin:0;width:100%;border-radius:22px;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 70px rgba(42,37,80,.16)}
+
+/* Evidencias */
+.lf-ev{padding:18px}
+.lf-ev__grid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.lf-ev__grid figure{position:relative;margin:0;border-radius:14px;overflow:hidden}
+.lf-ev__main{grid-row:span 2}
+.lf-ev__grid img{display:block;width:100%;height:100%;object-fit:cover}
+.lf-ev__grid figcaption{position:absolute;left:8px;bottom:8px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.92);font-size:11.5px;font-weight:700}
+.lf-sign{display:flex;align-items:center;gap:16px;margin-top:12px;padding:12px 16px;border-radius:14px;background:var(--lf-yel)}
+.lf-sign svg{width:150px;height:46px;fill:none;stroke:var(--lf-ink);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420}
+.rv.in .lf-sign svg{animation:lfSign 2.2s .5s ease forwards}
+@keyframes lfSign{to{stroke-dashoffset:0}}
+.lf-sign span{font-size:13px;font-weight:700;color:var(--lf-mut)}
+
+/* Novedades: el escenario oscuro existente, sobre la sección crema */
+.lf-nv .nv__stage{margin-top:clamp(36px,5vw,56px);box-shadow:0 30px 70px rgba(20,26,46,.18)}
+
+/* Cobro */
+.lf-bill{width:min(400px,92%);padding:24px}
+.lf-bill__k{font-size:12px;font-weight:600;color:var(--lf-mut)}
+.lf-bill__t{display:block;margin-top:4px;font-family:var(--display);font-size:24px;letter-spacing:-.03em}
+.lf-bill__file{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px;border-radius:14px;border:1px solid var(--lf-line)}
+.lf-bill__file i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--lf-lav);font-style:normal;font-weight:800}
+.lf-bill__file b{display:block;font-size:14px}.lf-bill__file small{font-size:12px;color:var(--lf-mut)}
+.lf-bill__tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.lf-bill__tiles div{padding:12px 14px;border-radius:14px}
+.lf-bill__tiles small{display:block;font-size:12px;font-weight:600;color:var(--lf-mut)}
+.lf-bill__tiles b{font-size:19px;letter-spacing:-.02em}
+.lf-bill__tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:14px;border-top:1px dashed var(--lf-line)}
+.lf-bill__tot span{font-size:13px;font-weight:600;color:var(--lf-mut)}
+.lf-bill__tot b{font-family:var(--display);font-size:26px;letter-spacing:-.03em}
+.lf-bill__btn{display:block;margin-top:14px;padding:13px;border-radius:12px;background:var(--lf-ink);color:#fff;text-align:center;font-size:13.5px;font-weight:700}
+
+/* Integraciones */
+.lf-int{padding:12px 12px 16px;overflow:hidden}
+.lf-int__h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-12px -12px 6px;padding:16px 22px;background:var(--lf-ink);color:#fff}
+.lf-int__h span{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.75)}
+.lf-int__r{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;margin-top:8px}
+.lf-int__r b{flex:1;font-size:15px}
+.rv.in .lf-int__r{animation:lfIn .6s var(--ease-out) both}
+.rv.in .lf-int__r:nth-child(3){animation-delay:.1s}.rv.in .lf-int__r:nth-child(4){animation-delay:.2s}.rv.in .lf-int__r:nth-child(5){animation-delay:.3s}.rv.in .lf-int__r:nth-child(6){animation-delay:.4s}
+
+/* Wip IA: franja lila como la nota del fundador de Loaf */
+.lf-ia{padding:clamp(80px,10vw,130px) 0;background:linear-gradient(180deg,var(--lf-lav),#f7f4fd 70%,var(--lf-bg))}
+.lf-ia__head{display:grid;justify-items:center;text-align:center}
+.lf-ia__head p{margin:16px 0 0;font-size:17px;color:var(--lf-mut)}
+.lf .lf-ia__orb{position:relative;width:84px;height:84px;margin-bottom:34px;animation:bob 3s ease-in-out infinite}
+.lf-squig{width:120px;height:12px;margin-top:14px;fill:none;stroke:var(--lf-acc);stroke-width:3;stroke-linecap:round;opacity:.5}
+.lf-ia__card{max-width:720px;margin:44px auto 0;padding:14px 30px}
+.lf-ia__r{display:flex;gap:18px;align-items:flex-start;padding:20px 0;border-top:1px solid var(--lf-line)}
+.lf-ia__r:first-child{border-top:0}
+.lf-ia__r b{display:block;font-size:17px}.lf-ia__r span{font-size:15px;color:var(--lf-mut)}
+
+/* Rejilla de funciones (como "What matters when you actually use it") */
+.lf-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px}
+.lf-ic svg{width:22px;height:22px;fill:none;stroke:var(--lf-ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lf-feats{list-style:none;margin:clamp(30px,4vw,50px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(30px,5vw,70px)}
+.lf-feats li{display:flex;gap:16px;align-items:flex-start;padding:24px 0;border-top:1px solid var(--lf-line)}
+.lf-feats b{display:block;font-size:16.5px}.lf-feats span{font-size:15px;line-height:1.5;color:var(--lf-mut)}
+.lf-feats--3{grid-template-columns:repeat(3,1fr)}
+
+/* Guías, preguntas y contacto en crema */
+.lf .gx{background:var(--lf-bg);border-top:1px solid var(--lf-line)}
+.lf .gx__c{background:#fff;border:1px solid var(--lf-line);border-radius:22px}
+.lf #faq{background:var(--lf-bg2)!important}
+.lf #contacto{background:var(--lf-bg)}
+.lf #clientes{background:var(--lf-bg)}
+
+/* Cierre con Wipi y manchas */
+.lf-end{position:relative;padding:clamp(90px,11vw,140px) 0;text-align:center;overflow:hidden}
+.lf-end .lf-blob--l{left:-8vw;top:20%;width:min(34vw,420px);aspect-ratio:1.3;background:var(--lf-lav)}
+.lf-end .lf-blob--r{right:-6vw;top:34%;width:min(28vw,360px);aspect-ratio:1;background:var(--lf-pea)}
+.lf-end__in{position:relative;z-index:1;display:grid;justify-items:center}
+.lf .lf-end__orb{position:relative;width:78px;height:78px;margin-bottom:34px;animation:bob 3s ease-in-out infinite}
+.lf-end__h{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,64px);letter-spacing:-.04em;line-height:1.05}
+.lf-end__h a{color:var(--lf-ink);text-decoration:none}
+.lf-end__h a span{display:inline-block;font-weight:400;transition:transform .25s}
+.lf-end__h a:hover span{transform:translateX(8px)}
+.lf-end p{margin:16px 0 0;font-size:17px;color:var(--lf-mut)}
+
+@media(max-width:900px){
+  .lf-hero__grid,.lf-row,.lf-head{grid-template-columns:1fr}
+  .lf-row--flip > .lf-copy{order:0}
+  .lf-stage{min-height:440px}
+  .lf-feats,.lf-feats--3{grid-template-columns:1fr}
+  .lf .lf-hero__orb{right:6px}
+}
+@media(max-width:560px){
+  .lf-today__who span{font-size:0;gap:0}
+  .lf-today__r{grid-template-columns:1fr auto}.lf-today__r em{grid-column:1/-1}
+  .lf-pop{transform:scale(.85)}
+}
+@media(prefers-reduced-motion:reduce){.lf .orb,.rv.in .lf-pop{animation:none;opacity:1}}
+
+
+/* Proveedores en verde Wip: mismo diseño Loaf, solo cambia el color.
+   Hero y cierre en lima Wip, acentos verdes en lugar de azul y manchas en lima suave.
+   (Corporativos se queda blanco con azul oscuro / negro.) */
+.lf{--lf-acc:#4a7d00;--lf-lav:#eef9c8}
+.lf .lf-hero{background:var(--lime)}
+.lf .lf-hero .lf-blob--lav{background:radial-gradient(circle at 40% 40%,#f1ffb8,rgba(241,255,184,.55) 55%,transparent 71%)}
+.lf .lf-hero .lf-h1 span{color:#2f5a00}
+.lf .lf-hero .lf-sub,.lf .lf-hero .lf-note{color:#2b3313}
+.lf .lf-hero .lf-tag{background:var(--lf-ink);border-color:var(--lf-ink);color:var(--lime)}
+.lf .lf-hero .lf-link{text-decoration-color:rgba(20,26,46,.45)}
+.lf .lf-hero .lf-deco{stroke:var(--lf-ink)}
+.lf .lf-hero .lf-vid{box-shadow:0 30px 70px rgba(47,70,0,.28),0 0 0 1px rgba(20,26,46,.08)}
+.lf .lf-hero + section,.lf #clientes{border-top:0}
+.lf-steps li::before{background:var(--lime);color:var(--lf-ink);box-shadow:inset 0 0 0 1px #b9d43d}
+.lf .lf-stage--lav::before{background:#eef9c8}
+.lf .lf-squig{stroke:#4a7d00}
+.lf .lf-ia{background:linear-gradient(180deg,#e9fb9e,#f4fcd6 65%,var(--lf-bg))}
+.lf .lf-end{background:var(--lime)}
+.lf .lf-end .lf-blob--l{background:#f1ffb8}
+.lf .lf-end .lf-blob--r{background:#c9ef3c}
+.lf .lf-end p{color:#2b3313}
+.lf .gx__k{background:var(--lf-lime)}
+
+/* Wipi en forma de triángulo muy redondeado que apunta a la derecha (como "play"/avanzar).
+   ::before es el aro de color (var(--wc) o lima), ::after el cuerpo oscuro; los ojos se corren al centro del triángulo. */
+.orb{isolation:isolate;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;
+  filter:drop-shadow(0 0 16px color-mix(in srgb,var(--wc,#dbff57) 35%,transparent)) drop-shadow(0 8px 18px rgba(0,0,0,.3))}
+.orb::before,.orb::after{content:"";position:absolute;inset:0;z-index:-1;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M12%2022Q12%204%2028%2012.6L80%2041.4Q96%2050%2080%2058.6L28%2087.4Q12%2096%2012%2078Z%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M12%2022Q12%204%2028%2012.6L80%2041.4Q96%2050%2080%2058.6L28%2087.4Q12%2096%2012%2078Z%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat}
+.orb::before{background:var(--wc,#dbff57)}
+.orb::after{background:radial-gradient(circle at 34% 34%,#2a3557,#0b1020 70%);transform:scale(.86);transform-origin:44% 50%}
+.orb .orb__eyes{padding:0 22% 0 0!important;gap:9%!important}
+.orb .orb__eyes i{width:9%!important;height:auto!important;aspect-ratio:7/18;border-radius:99px!important}
+/* El movimiento de mirar va en % del tamaño de Wipi, para que los ojos nunca se salgan del triángulo. */
+@keyframes orbLookTri{0%,8%{transform:translate(0,0)}16%,38%{transform:translate(-5%,3%)}46%,54%{transform:translate(0,0)}62%,84%{transform:translate(5%,3%)}92%,100%{transform:translate(0,0)}}
+
 /* Títulos en Roboto */
 .paste h3,.hero h1,.h2,.auto h3,.data h3,.step b,.mode b{font-family:var(--display);letter-spacing:-.02em}
 .hero h1{font-weight:600;letter-spacing:-.025em}
@@ -2094,18 +2197,28 @@ window.addEventListener('message',function(e){
 </header>
 
 <main>
-<!-- ===================== WIP PROVEEDORES, formato de cleanshot.com adaptado a Wip ===================== -->
-<section class="cs-hero" id="inicio">
-  <div class="wrap cs-hero__grid">
-  <div class="cs-hero__in">
-    <span class="cs-pill rv in"><i aria-hidden="true"></i>Wip IA atiende tus novedades 24/7</span>
-    <h1 class="cs-h1 rv in" style="--rd:.05s">Gestiona tus servicios con un <span>call center inteligente.</span></h1>
-    <p class="cs-sub rv in" style="--rd:.1s">Wip es la herramienta creada para el proveedor de asistencia: recibe los servicios de todas tus aseguradoras, empresas de asistencia y demás clientes corporativos, los asigna a tus técnicos, atiende novedades 24/7 y deja cada servicio listo para cobrar.</p>
-    <div class="cs-ctas rv in" style="--rd:.15s"><a href="https://calendly.com/comercial-wiptool/acercamiento-wip" class="cs-btn cs-btn--main" target="_blank" rel="noopener" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/comercial-wiptool/acercamiento-wip'});return false;}">Pide una demo de Wip</a><a href="#un-solo-lugar" class="cs-btn cs-btn--ghost">Cómo funciona</a></div>
-  </div>
-  <div class="cs-hero__vid rv in" style="--rd:.2s">
-    <div class="vid cs-vid" id="video-hero-proveedores"><video src="/video/wip-proveedores.mp4" poster="/video/wip-proveedores-portada.webp" controls playsinline preload="none" aria-label="Video de Wip Proveedores: todos tus servicios en un mismo lugar, con tu call center inteligente 24/7"></video></div>
-  </div>
+<!-- ===================== WIP PROVEEDORES, formato de loafloafloaf.com (referente Landingfolio) adaptado a Wip =====================
+     Fondo crema, títulos de dos tonos, secciones que alternan texto y producto sobre una mancha pastel,
+     filas de colores suaves, pasos numerados, rejilla de funciones con íconos y cierre con Wipi. -->
+<div class="lf">
+
+<section class="lf-hero" id="inicio">
+  <span class="lf-blob lf-blob--lav" aria-hidden="true"></span>
+  <div class="wrap lf-hero__grid">
+    <div class="lf-hero__in">
+      <span class="lf-tag rv in">Wip IA atiende tus novedades 24/7</span>
+      <h1 class="lf-h1 rv in" style="--rd:.05s">Gestiona tus servicios <span>con un call center inteligente.</span></h1>
+      <p class="lf-sub rv in" style="--rd:.1s">Wip es la herramienta creada para el proveedor de asistencia: recibe los servicios de todas tus aseguradoras, empresas de asistencia y demás clientes corporativos, los asigna a tus técnicos, atiende novedades 24/7 y deja cada servicio listo para cobrar.</p>
+      <div class="lf-ctas rv in" style="--rd:.15s"><a href="https://calendly.com/comercial-wiptool/acercamiento-wip" class="cs-btn cs-btn--main" target="_blank" rel="noopener" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/comercial-wiptool/acercamiento-wip'});return false;}">Pide una demo de Wip</a></div>
+      <p class="lf-note rv in" style="--rd:.18s">+4 millones de asistencias gestionadas en LATAM</p>
+      <a href="#un-solo-lugar" class="lf-link rv in" style="--rd:.2s">Mira cómo funciona</a>
+    </div>
+    <div class="lf-hero__vid rv in" style="--rd:.2s">
+      <svg class="lf-deco lf-deco--spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg>
+      <svg class="lf-deco lf-deco--plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+      <div class="orb lf-hero__orb" aria-hidden="true"><div class="orb__eyes"><i></i><i></i></div></div>
+      <div class="vid lf-vid" id="video-hero-proveedores"><video src="/video/wip-proveedores.mp4" poster="/video/wip-proveedores-portada.webp" controls playsinline preload="none" aria-label="Video de Wip Proveedores: todos tus servicios en un mismo lugar, con tu call center inteligente 24/7"></video></div>
+    </div>
   </div>
 </section>
 
@@ -2148,43 +2261,78 @@ window.addEventListener('message',function(e){
   </div>
 </section>
 
-<section class="cs-sec" id="un-solo-lugar">
-  <div class="wrap cs-row">
-    <div class="cs-row__copy rv">
-      <span class="cs-k">Monitoreo central</span>
-      <h2 class="cs-h2">Todos tus servicios en un mismo lugar</h2>
+<section class="lf-sec" id="un-solo-lugar">
+  <div class="wrap lf-row">
+    <div class="lf-copy rv">
+      <h2 class="lf-h2">Todos tus servicios. <span>En un mismo lugar.</span></h2>
       <p>Los servicios de todas tus aseguradoras, empresas de asistencia, otros corporativos y particulares llegan a Wip, con las reglas y la tarifa de cada convenio ya aplicadas.</p>
-      <ul class="cs-checks"><li>El estado de cada servicio, en vivo</li><li>Quién es el responsable en cada momento</li><li>Semáforo para cumplir el ANS de cada cliente</li></ul>
+      <ul class="lf-checks"><li>El estado de cada servicio, en vivo</li><li>Quién es el responsable en cada momento</li><li>Semáforo para cumplir el ANS de cada cliente</li></ul>
     </div>
-    <div class="cs-grad cs-grad--lime ul rv" style="--rd:.08s">
-      <div class="ul__src" aria-hidden="true"><span style="--i:0"><i></i>Aseguradora A</span><span style="--i:1"><i></i>Empresa de asistencia B</span><span style="--i:2"><i></i>Corporativo C</span><span style="--i:3"><i></i>Particulares</span></div>
-      <figure class="pv-ss ul__ss"><span class="pv-ss__bar"><i></i><i></i><i></i></span><img srcset="/img/plataforma/proveedores/monitoreo-servicios-700.webp 700w, /img/plataforma/proveedores/monitoreo-servicios-1100.webp 1100w, /img/plataforma/proveedores/monitoreo-servicios.webp 1788w" sizes="(max-width: 900px) 92vw, 50vw" src="/img/plataforma/proveedores/monitoreo-servicios.webp" alt="Monitoreo central de Wip con los servicios del día y su estado" width="1788" height="579" loading="lazy" decoding="async"></figure>
-    </div>
-  </div>
-</section>
-
-<section class="cs-sec" id="tecnicos">
-  <div class="wrap">
-    <div class="cs-head rv">
-      <div><h2 class="cs-h2">Tus técnicos siempre conectados</h2><p>Una sola app para los servicios de todas tus aseguradoras, empresas de asistencia y particulares. Cada cierre llega con fotos, firma y horas, y tú lo sigues en tiempo real.</p></div>
-      <a href="#contacto" class="cs-btn cs-btn--dark">Hablemos</a>
-    </div>
-    <div class="cs-bento">
-      <div class="cs-b cs-b--wipapp cs-b--wide rv"><div class="cs-b__t"><b>Una app para todos tus servicios</b><span>Tus técnicos ven y atienden los servicios de todas tus empresas y tus particulares, sin cambiar de app.</span></div><div class="cs-b__v cs-b__v--phone"><div class="ap-pops" aria-hidden="true"><span class="ap-pop ap-pop--l" style="--i:0"><i>A</i><b>Grúa liviana</b><small>Aseguradora A · nuevo</small></span><span class="ap-pop ap-pop--r" style="--i:1"><i>P</i><b>Cerrajería</b><small>Particular · nuevo</small></span><span class="ap-pop ap-pop--l ap-pop--low" style="--i:2"><i>C</i><b>Cambio de llanta</b><small>Asistencia C · nuevo</small></span><span class="ap-pop ap-pop--r ap-pop--low" style="--i:3"><i>B</i><b>Médico a domicilio</b><small>Aseguradora B · nuevo</small></span></div><div class="cs-phone"><img srcset="/img/plataforma/proveedores/app-tecnico-320.webp 320w, /img/plataforma/proveedores/app-tecnico.webp 540w" sizes="(max-width: 700px) 60vw, 270px" src="/img/plataforma/proveedores/app-tecnico.webp" alt="App de Wip para técnicos: servicio en curso con su estado" width="540" height="880" loading="lazy" decoding="async"></div></div></div>
-      <div class="cs-b cs-b--light cs-b--ev rv" style="--rd:.05s"><div class="cs-b__t"><b>Evidencias al instante</b><span>Fotos con fecha, hora y ubicación que quedan en el servicio, listas para el visado.</span></div><div class="cs-ev"><figure class="cs-ev__main"><img srcset="/img/plataforma/proveedores/evidencia-principal-400.webp 400w, /img/plataforma/proveedores/evidencia-principal.webp 572w" sizes="(max-width: 900px) 92vw, 30vw" src="/img/plataforma/proveedores/evidencia-principal.webp" alt="Foto de evidencia de un vehículo con fecha y hora" width="572" height="430" loading="lazy" decoding="async"><figcaption>Llegada</figcaption></figure><figure><img src="/img/plataforma/proveedores/evidencia-frente.webp" alt="Foto de evidencia del frente del vehículo" width="340" height="210" loading="lazy" decoding="async"><figcaption>Frente</figcaption></figure><figure><img src="/img/plataforma/proveedores/evidencia-detalle.webp" alt="Foto de evidencia del detalle del daño" width="340" height="210" loading="lazy" decoding="async"><figcaption>Detalle</figcaption></figure><span class="cs-ev__note">Capturas reales, datos difuminados</span></div></div>
-      <div class="cs-b cs-b--light rv" style="--rd:.1s"><div class="cs-b__t"><b>Firma del usuario en la app</b><span>El servicio cierra con la firma del usuario, sin papeles.</span></div><div class="cs-b__v"><div class="cs-sign"><svg viewBox="0 0 220 70" aria-hidden="true"><path d="M10 50c18-30 30-38 36-30s-10 34 2 30 18-36 30-32-6 30 6 28 20-24 34-22 4 20 18 18 30-12 74-14"/></svg><span>Firma del cliente</span></div></div></div>
-      <div class="cs-b cs-b--navy rv"><div class="cs-b__t"><b>Novedades resueltas en el chat</b><span>Autorizaciones y novedades dentro de cada servicio, con quién autorizó qué y cuándo.</span></div></div>
-      <div class="cs-b cs-b--blue rv" style="--rd:.05s"><div class="cs-b__t"><b>Radar de técnicos</b><span>Mira quién está libre, en camino o en servicio, sin llamar a nadie.</span></div></div>
-      <div class="cs-b cs-b--lime cs-b--full rv" style="--rd:.1s"><div class="cs-b__t"><b>Asigna al técnico más cercano</b><span>Tus técnicos conectados en el mapa, con su estado en vivo, para mandar al que está más cerca. Nombres de ejemplo.</span></div><div class="cs-b__v cs-b__v--img cs-b__v--map"><div class="as"><img srcset="/img/plataforma/proveedores/radar-tecnicos-700.webp 700w, /img/plataforma/proveedores/radar-tecnicos.webp 1120w" sizes="(max-width: 900px) 92vw, 60vw" src="/img/plataforma/proveedores/radar-tecnicos.webp" alt="Radar de Wip con los técnicos conectados en el mapa y el más cercano al servicio" width="1120" height="550" loading="lazy" decoding="async"><svg class="as__fx" viewBox="0 0 1120 550" aria-hidden="true"><circle class="as__ping" cx="722" cy="290" r="30"/><circle class="as__ping as__ping--2" cx="722" cy="290" r="30"/><circle class="as__svc" cx="722" cy="290" r="34"/><path class="as__route" d="M722 290 Q 760 350 825 385" pathLength="100"/><circle class="as__ring" cx="825" cy="385" r="22"/><g class="as__chip"><rect x="740" y="412" width="170" height="32" rx="16"/><circle cx="758" cy="428" r="5"/><text x="770" y="432.5">Asignado · llega en 6 min</text></g></svg></div></div></div>
+    <div class="lf-card lf-today rv" style="--rd:.08s" aria-hidden="true">
+      <div class="lf-today__h"><b>Hoy</b><div class="lf-today__who"><span><i class="lf-av lf-av--a">A</i>Aseg. A</span><span><i class="lf-av lf-av--b">B</i>Asist. B</span><span><i class="lf-av lf-av--c">C</i>Corp. C</span><span><i class="lf-av lf-av--p">P</i>Particular</span></div></div>
+      <div class="lf-today__r lf-p--lav"><em>7:12 am</em><div><b>Grúa liviana</b><small>Aseguradora A · KTR418</small></div><span class="lf-chip">En servicio</span></div>
+      <div class="lf-today__r lf-p--yel"><em>8:40 am</em><div><b>Cerrajería</b><small>Particular · por WhatsApp</small></div><span class="lf-chip">Asignado</span></div>
+      <div class="lf-today__r lf-p--pea"><em>9:21 am</em><div><b>Cambio de llanta</b><small>Empresa de asistencia B</small></div><span class="lf-chip lf-chip--warn">ANS en 10 min</span></div>
+      <div class="lf-today__r lf-p--min"><em>10:05 am</em><div><b>Médico a domicilio</b><small>Corporativo C</small></div><span class="lf-chip lf-chip--ok">Cerrado</span></div>
+      <small class="lf-today__ft">Datos de ejemplo</small>
     </div>
   </div>
 </section>
 
-<section class="cs-sec nv" id="novedades">
+<section class="lf-sec" id="tecnicos">
+  <div class="wrap lf-row lf-row--flip">
+    <div class="lf-copy rv">
+      <h2 class="lf-h2">Tus técnicos, <span>siempre conectados.</span></h2>
+      <p>Una sola app para los servicios de todas tus aseguradoras, empresas de asistencia y particulares. Cada cierre llega con fotos, firma y horas, y tú lo sigues en tiempo real.</p>
+      <ul class="lf-checks"><li>Una app por técnico, no una app por empresa</li><li>Novedades resueltas en el chat del servicio</li><li>Radar: quién está libre, en camino o en servicio</li></ul>
+      <a href="#contacto" class="lf-link">Habla con nuestro equipo</a>
+    </div>
+    <div class="lf-stage lf-stage--lime rv" style="--rd:.08s">
+      <span class="lf-pop lf-pop--l" style="--i:0" aria-hidden="true"><i class="lf-av lf-av--a">A</i><span><b>Grúa liviana</b><small>Aseguradora A · nuevo</small></span></span>
+      <span class="lf-pop lf-pop--r" style="--i:1" aria-hidden="true"><i class="lf-av lf-av--p">P</i><span><b>Cerrajería</b><small>Particular · nuevo</small></span></span>
+      <span class="lf-pop lf-pop--l lf-pop--low" style="--i:2" aria-hidden="true"><i class="lf-av lf-av--c">C</i><span><b>Cambio de llanta</b><small>Asistencia C · nuevo</small></span></span>
+      <div class="lf-phone"><img srcset="/img/plataforma/proveedores/app-tecnico-320.webp 320w, /img/plataforma/proveedores/app-tecnico.webp 540w" sizes="(max-width: 700px) 60vw, 270px" src="/img/plataforma/proveedores/app-tecnico.webp" alt="App de Wip para técnicos: servicio en curso con su estado" width="540" height="880" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<section class="lf-sec" id="radar">
+  <div class="wrap lf-row">
+    <div class="lf-stage lf-stage--lav lf-stage--wide rv">
+      <svg class="lf-deco lf-deco--plus lf-deco--big" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+      <figure class="lf-shot"><div class="as"><img srcset="/img/plataforma/proveedores/radar-tecnicos-700.webp 700w, /img/plataforma/proveedores/radar-tecnicos.webp 1120w" sizes="(max-width: 900px) 92vw, 60vw" src="/img/plataforma/proveedores/radar-tecnicos.webp" alt="Radar de Wip con los técnicos conectados en el mapa y el más cercano al servicio" width="1120" height="550" loading="lazy" decoding="async"><svg class="as__fx" viewBox="0 0 1120 550" aria-hidden="true"><circle class="as__ping" cx="722" cy="290" r="30"/><circle class="as__ping as__ping--2" cx="722" cy="290" r="30"/><circle class="as__svc" cx="722" cy="290" r="34"/><path class="as__route" d="M722 290 Q 760 350 825 385" pathLength="100"/><circle class="as__ring" cx="825" cy="385" r="22"/><g class="as__chip"><rect x="740" y="412" width="170" height="32" rx="16"/><circle cx="758" cy="428" r="5"/><text x="770" y="432.5">Asignado · llega en 6 min</text></g></svg></div></figure>
+    </div>
+    <div class="lf-copy rv" style="--rd:.08s">
+      <h2 class="lf-h2">Asigna al más cercano. <span>Sin llamar a nadie.</span></h2>
+      <p>Tus técnicos conectados en el mapa, con su estado en vivo, para mandar al que está más cerca. Nombres de ejemplo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lf-sec" id="evidencias">
+  <div class="wrap lf-row lf-row--flip">
+    <div class="lf-copy rv">
+      <h2 class="lf-h2">Evidencias al instante. <span>Listas para el visado.</span></h2>
+      <p>Cada servicio cierra con lo que tu cliente te va a pedir, sin papeles y sin perseguir a nadie.</p>
+      <ol class="lf-steps"><li>Fotos con fecha, hora y ubicación</li><li>Firma del usuario en la app</li><li>Horas de llegada y cierre en el servicio</li></ol>
+    </div>
+    <div class="lf-card lf-ev rv" style="--rd:.08s">
+      <div class="lf-ev__grid">
+        <figure class="lf-ev__main"><img srcset="/img/plataforma/proveedores/evidencia-principal-400.webp 400w, /img/plataforma/proveedores/evidencia-principal.webp 572w" sizes="(max-width: 900px) 92vw, 30vw" src="/img/plataforma/proveedores/evidencia-principal.webp" alt="Foto de evidencia de un vehículo con fecha y hora" width="572" height="430" loading="lazy" decoding="async"><figcaption>Llegada</figcaption></figure>
+        <figure><img src="/img/plataforma/proveedores/evidencia-frente.webp" alt="Foto de evidencia del frente del vehículo" width="340" height="210" loading="lazy" decoding="async"><figcaption>Frente</figcaption></figure>
+        <figure><img src="/img/plataforma/proveedores/evidencia-detalle.webp" alt="Foto de evidencia del detalle del daño" width="340" height="210" loading="lazy" decoding="async"><figcaption>Detalle</figcaption></figure>
+      </div>
+      <div class="lf-sign" aria-hidden="true"><svg viewBox="0 0 220 70"><path d="M10 50c18-30 30-38 36-30s-10 34 2 30 18-36 30-32-6 30 6 28 20-24 34-22 4 20 18 18 30-12 74-14"/></svg><span>Firma del cliente</span></div>
+      <small class="lf-ev__note">Capturas reales, datos difuminados</small>
+    </div>
+  </div>
+</section>
+
+<section class="lf-sec nv lf-nv" id="novedades">
   <div class="wrap">
-    <div class="cs-head rv">
-      <div><h2 class="cs-h2">Resuelve novedades, rápido</h2><p>Técnicos, aseguradoras, empresas de asistencia y clientes hablan en el chat de cada servicio. Las autorizaciones se piden y se aprueban ahí, el cliente responde por WhatsApp y todo queda organizado en el mismo servicio.</p></div>
-      <a href="#contacto" class="cs-btn cs-btn--dark">Hablemos</a>
+    <div class="lf-head rv">
+      <h2 class="lf-h2">Resuelve novedades. <span>Rápido.</span></h2>
+      <p>Técnicos, aseguradoras, empresas de asistencia y clientes hablan en el chat de cada servicio. Las autorizaciones se piden y se aprueban ahí, el cliente responde por WhatsApp y todo queda organizado en el mismo servicio.</p>
     </div>
     <div class="nv__stage rv">
       <div class="nv__svc wc" aria-hidden="true">
@@ -2214,85 +2362,86 @@ window.addEventListener('message',function(e){
         <div class="ph__in"><span>Mensaje</span><i></i></div><span class="ph__home"></span></div>
       </div>
     </div>
-    <ul class="nv__pts rv">
-      <li><b>Autorizaciones con registro</b><span>Quién pidió, quién aprobó y a qué hora, dentro del servicio.</span></li>
-      <li><b>WhatsApp con tu cliente</b><span>Ubicación, fotos y mensajes desde el número de tu empresa.</span></li>
-      <li><b>Todo en el mismo servicio</b><span>Chats, evidencias y novedades organizados, listos para el visado.</span></li>
+    <ul class="lf-feats lf-feats--3 rv">
+      <li><i class="lf-ic lf-p--lav"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></i><div><b>Autorizaciones con registro</b><span>Quién pidió, quién aprobó y a qué hora, dentro del servicio.</span></div></li>
+      <li><i class="lf-ic lf-p--min"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></i><div><b>WhatsApp con tu cliente</b><span>Ubicación, fotos y mensajes desde el número de tu empresa.</span></div></li>
+      <li><i class="lf-ic lf-p--yel"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></i><div><b>Todo en el mismo servicio</b><span>Chats, evidencias y novedades organizados, listos para el visado.</span></div></li>
     </ul>
   </div>
 </section>
 
-<section class="cs-sec" id="cobro">
-  <div class="wrap">
-    <div class="cs-head rv">
-      <div><h2 class="cs-h2">Del servicio al cobro</h2><p>Wip tiene todo lo que necesitas para facturar tus servicios: informes por cliente, tarifas con sus variables de costo, revisión de evidencias e integración con tu software contable.</p></div>
-      <a href="#contacto" class="cs-btn cs-btn--dark">Hablemos</a>
-    </div>
-    <div class="cs-bento cb-grid">
-      <div class="cs-b cs-b--lime rv"><div class="cs-b__t"><b>Informes para facturar</b><span>Por cliente, con la tarifa ya aplicada.</span></div><div class="cb-sum" aria-hidden="true"><small>Aseguradora A · octubre · ejemplo</small><b data-cb="48620000">$48.620.000</b><span>263 servicios · cuenta de cobro lista</span></div></div>
-      <div class="cs-b cs-b--light rv" style="--rd:.05s"><div class="cs-b__t"><b>Tarifas y variables</b><span>Cambias una tarifa y se aplica sola.</span></div><div class="cb-tar" aria-hidden="true"><div><span>Tarifa base</span><b>$185.000</b></div><div><span>Km adicional</span><b>$4.500</b></div><div><span>Recargo nocturno</span><b>20 %</b></div></div></div>
-      <div class="cs-b cs-b--navy rv" style="--rd:.1s"><div class="cs-b__t"><b>Revisión de evidencias</b><span>Todo completo antes del visado.</span></div><ul class="cb-ev" aria-hidden="true"><li>Fotos</li><li>Firma</li><li>Horas</li></ul></div>
-      <div class="cs-b cs-b--light rv" style="--rd:.15s"><div class="cs-b__t"><b>Software contable</b><span>Tus servicios pasan sin digitarlos otra vez.</span></div><div class="cb-flow" aria-hidden="true"><span class="cb-flow__n cb-flow__n--wip"><img src="/img/wip-logo-lima-554349d3.png" alt="" width="54" height="30" loading="lazy"></span><i></i><span class="cb-flow__n cb-flow__n--acc">Contabilidad</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="cs-sec" id="integraciones">
-  <div class="wrap cs-row cs-row--flip">
-    <div class="cs-row__copy rv">
-      <span class="cs-k">Integraciones</span>
-      <h2 class="cs-h2">Con Wip, conéctate con tus clientes</h2>
-      <p>Wip se integra con las aseguradoras, empresas de asistencia y otros corporativos del mercado. Los servicios de todos tus clientes llegan a una sola plataforma, sin saltar de una a otra.</p>
-      <ul class="cs-checks"><li>Los servicios entran solos a Wip</li><li>Autorizaciones pedidas a la empresa desde Wip</li><li>Todos tus clientes centralizados en un solo lugar</li></ul>
-    </div>
-    <div class="cs-grad cs-grad--navy rv" style="--rd:.08s">
-      <div class="ig" aria-hidden="true">
-        <div class="ig__col">
-          <span class="ig__c" style="--i:0"><i></i>Aseguradora A</span>
-          <span class="ig__c" style="--i:1"><i></i>Empresa de asistencia B</span>
-          <span class="ig__c" style="--i:2"><i></i>Concesionario C</span>
-          <span class="ig__c" style="--i:3"><i></i>Empresa de flotas D</span>
-          <span class="ig__c ig__c--p" style="--i:4"><i></i>Particulares</span>
+<section class="lf-sec" id="cobro">
+  <div class="wrap lf-row">
+    <div class="lf-stage lf-stage--min rv">
+      <div class="lf-card lf-bill" aria-hidden="true">
+        <small class="lf-bill__k">Ejemplo</small>
+        <b class="lf-bill__t">Informe para facturar</b>
+        <div class="lf-bill__file"><i>A</i><div><b>Aseguradora A · octubre</b><small>263 servicios · tarifa aplicada</small></div></div>
+        <div class="lf-bill__tiles">
+          <div class="lf-p--lav"><small>Tarifa base</small><b>$185.000</b></div>
+          <div class="lf-p--yel"><small>Km adicional</small><b>$4.500</b></div>
+          <div class="lf-p--pea"><small>Recargo nocturno</small><b>20 %</b></div>
+          <div class="lf-p--min"><small>Evidencias</small><b>Completas</b></div>
         </div>
-        <div class="ig__lines"><b style="--i:0"></b><b style="--i:1"></b><b style="--i:2"></b><b style="--i:3"></b><b style="--i:4"></b></div>
-        <div class="ig__hub"><img src="/img/wip-logo-lima-554349d3.png" alt="" width="108" height="60" loading="lazy"><small>Una sola plataforma</small><em>En tiempo real</em></div>
+        <div class="lf-bill__tot"><span>Total a cobrar</span><b data-cb="48620000">$48.620.000</b></div>
+        <span class="lf-bill__btn">Cuenta de cobro lista · enviar a contabilidad</span>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="cs-sec" id="wip-ia">
-  <div class="wrap cs-row">
-    <div class="cs-row__copy rv">
-      <span class="cs-k">Wip IA</span>
-      <h2 class="cs-h2">Tu call, acompañado 24/7</h2>
-      <p>Wip IA trabaja con las reglas de tu operación, también de madrugada.</p>
-      <ul class="cs-checks"><li>Atiende la novedad</li><li>Te ayuda con la autorización</li><li>Asigna al técnico y avisa al cliente</li></ul>
-    </div>
-    <div class="cs-grad cs-grad--lime rv" style="--rd:.08s">
-      <ul class="pv-checks">
-      <li><i></i><span>Atiende la novedad<small>El cliente no está, cambia el destino o pide un servicio adicional</small></span></li>
-      <li><i></i><span>Te ayuda con la autorización<small>La pide a la empresa si hay integración; si no, la deja lista para tu equipo</small></span></li>
-      <li><i></i><span>Asigna al técnico<small>Según tus reglas: cercanía, turno y tipo de servicio</small></span></li>
-      <li><i></i><span>Avisa al cliente en vivo<small>Quién va, cuándo llega y el cierre</small></span></li>
-    </ul>
+    <div class="lf-copy rv" style="--rd:.08s">
+      <h2 class="lf-h2">Del servicio <span>al cobro.</span></h2>
+      <p>Wip tiene todo lo que necesitas para facturar tus servicios: informes por cliente, tarifas con sus variables de costo, revisión de evidencias e integración con tu software contable.</p>
+      <ol class="lf-steps"><li>Informes por cliente, con la tarifa ya aplicada</li><li>Cambias una tarifa y se aplica sola</li><li>Todo completo antes del visado</li><li>Tus servicios pasan a tu software contable sin digitarlos otra vez</li></ol>
+      <a href="#contacto" class="lf-link">Habla con nuestro equipo</a>
     </div>
   </div>
 </section>
 
-<section class="cs-sec dd" id="dia-a-dia">
+<section class="lf-sec" id="integraciones">
+  <div class="wrap lf-row lf-row--flip">
+    <div class="lf-copy rv">
+      <h2 class="lf-h2">Tus clientes, conectados. <span>En una sola plataforma.</span></h2>
+      <p>Wip se integra con las aseguradoras, empresas de asistencia y otros corporativos del mercado. Los servicios de todos tus clientes llegan a Wip, sin saltar de una plataforma a otra.</p>
+      <ul class="lf-checks"><li>Los servicios entran solos a Wip</li><li>Autorizaciones pedidas a la empresa desde Wip</li><li>Todos tus clientes centralizados en un solo lugar</li></ul>
+    </div>
+    <div class="lf-card lf-int rv" style="--rd:.08s" aria-hidden="true">
+      <div class="lf-int__h"><img src="/img/wip-logo-lima-554349d3.png" alt="" width="54" height="30" loading="lazy"><span>Una sola plataforma · en tiempo real</span></div>
+      <div class="lf-int__r lf-p--lav"><i class="lf-av lf-av--a">A</i><b>Aseguradora A</b><span class="lf-chip lf-chip--ok">Integrada</span></div>
+      <div class="lf-int__r lf-p--yel"><i class="lf-av lf-av--b">B</i><b>Empresa de asistencia B</b><span class="lf-chip lf-chip--ok">Integrada</span></div>
+      <div class="lf-int__r lf-p--pea"><i class="lf-av lf-av--c">C</i><b>Concesionario C</b><span class="lf-chip lf-chip--ok">Integrado</span></div>
+      <div class="lf-int__r lf-p--sky"><i class="lf-av lf-av--d">D</i><b>Empresa de flotas D</b><span class="lf-chip lf-chip--ok">Integrada</span></div>
+      <div class="lf-int__r lf-p--min"><i class="lf-av lf-av--p">P</i><b>Particulares</b><span class="lf-chip">Llamada o WhatsApp</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="lf-ia" id="wip-ia">
   <div class="wrap">
-    <span class="dd__k rv">Todo en Wip</span>
-    <h2 class="cs-h2 cs-h2--c rv">Hecho para el día a día de un proveedor</h2>
-    <p class="dd__sub rv">Lo que necesitas para operar tus servicios, en una sola plataforma.</p>
-    <div class="cs-mini-grid">
-      <div class="cs-m rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg><b>Particulares también</b><span>Los servicios que te llegan por llamada o WhatsApp, en el mismo lugar.</span></div>
-      <div class="cs-m rv" style="--rd:.05s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><b>Una app por técnico</b><span>No una app por empresa.</span></div>
-      <div class="cs-m rv" style="--rd:.1s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><b>Tarifado por cliente</b><span>Las reglas de cada convenio, aplicadas solas.</span></div>
-      <div class="cs-m rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Radar</b><span>Tus técnicos en el mapa, en tiempo real.</span></div>
-      <div class="cs-m rv" style="--rd:.05s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><b>Chat del servicio</b><span>Con tu técnico y con la empresa, en el servicio.</span></div>
-      <div class="cs-m rv" style="--rd:.1s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg><b>Wip IA</b><span>Novedades y autorizaciones, a cualquier hora.</span></div>
+    <div class="lf-ia__head rv">
+      <div class="orb lf-ia__orb" aria-hidden="true"><div class="orb__eyes"><i></i><i></i></div></div>
+      <h2 class="lf-h2 lf-h2--c">Tu call, <span>acompañado 24/7.</span></h2>
+      <svg class="lf-squig" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 8c20-8 38 6 58-1s38-7 58 1"/></svg>
+      <p>Wip IA trabaja con las reglas de tu operación, también de madrugada.</p>
     </div>
+    <div class="lf-card lf-ia__card rv" style="--rd:.08s">
+      <div class="lf-ia__r"><i class="lf-ic lf-p--lav"><svg viewBox="0 0 24 24"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></i><div><b>Atiende la novedad</b><span>El cliente no está, cambia el destino o pide un servicio adicional.</span></div></div>
+      <div class="lf-ia__r"><i class="lf-ic lf-p--yel"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></i><div><b>Te ayuda con la autorización</b><span>La pide a la empresa si hay integración; si no, la deja lista para tu equipo.</span></div></div>
+      <div class="lf-ia__r"><i class="lf-ic lf-p--pea"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><div><b>Asigna al técnico</b><span>Según tus reglas: cercanía, turno y tipo de servicio.</span></div></div>
+      <div class="lf-ia__r"><i class="lf-ic lf-p--min"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg></i><div><b>Avisa al cliente en vivo</b><span>Quién va, cuándo llega y el cierre.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="lf-sec" id="dia-a-dia">
+  <div class="wrap">
+    <h2 class="lf-h2 lf-h2--one rv">Hecho para el día a día de un proveedor</h2>
+    <ul class="lf-feats rv">
+      <li><i class="lf-ic lf-p--lav"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></i><div><b>Particulares también</b><span>Los servicios que te llegan por llamada o WhatsApp, en el mismo lugar.</span></div></li>
+      <li><i class="lf-ic lf-p--yel"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></i><div><b>Una app por técnico</b><span>No una app por empresa.</span></div></li>
+      <li><i class="lf-ic lf-p--pea"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i><div><b>Tarifado por cliente</b><span>Las reglas de cada convenio, aplicadas solas.</span></div></li>
+      <li><i class="lf-ic lf-p--min"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><div><b>Radar</b><span>Tus técnicos en el mapa, en tiempo real.</span></div></li>
+      <li><i class="lf-ic lf-p--sky"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></i><div><b>Chat del servicio</b><span>Con tu técnico y con la empresa, en el servicio.</span></div></li>
+      <li><i class="lf-ic lf-p--lime"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></i><div><b>Wip IA</b><span>Novedades y autorizaciones, a cualquier hora.</span></div></li>
+    </ul>
   </div>
 </section>
 
@@ -2318,6 +2467,16 @@ window.addEventListener('message',function(e){
       <details name="faq"><summary>¿Qué hace Wip IA con las novedades y autorizaciones?</summary><p>Atiende las novedades del servicio, como un cliente que no está o un cambio de destino, y te ayuda con las autorizaciones: las pide a la empresa si hay integración o las deja listas para tu equipo.</p></details>
       <details name="faq"><summary>¿Cuánto cuesta Wip para un proveedor?</summary><p>Hay planes mensuales según tu volumen de servicios, desde $195.000 COP al mes. En una demo te mostramos el plan que se ajusta a tu operación.</p></details>
     </div>
+  </div>
+</section>
+
+<section class="lf-end" id="empieza">
+  <span class="lf-blob lf-blob--l" aria-hidden="true"></span><span class="lf-blob lf-blob--r" aria-hidden="true"></span>
+  <div class="wrap lf-end__in rv">
+    <div class="orb lf-end__orb" aria-hidden="true"><div class="orb__eyes"><i></i><i></i></div></div>
+    <h2 class="lf-end__h"><a href="#contacto">Opera tus servicios con Wip <span aria-hidden="true">→</span></a></h2>
+    <p>Todos tus clientes, tus técnicos y tus novedades en una sola plataforma.</p>
+    <div class="lf-ctas lf-ctas--c"><a href="https://calendly.com/comercial-wiptool/acercamiento-wip" class="cs-btn cs-btn--main" target="_blank" rel="noopener" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/comercial-wiptool/acercamiento-wip'});return false;}">Pide una demo de Wip</a></div>
   </div>
 </section>
 
@@ -2359,6 +2518,8 @@ window.addEventListener('message',function(e){
     </div>
   </div>
 </section>
+
+</div>
 
 </main>
 
