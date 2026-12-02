@@ -187,7 +187,7 @@ const corpCheck = (c, prov) => prov
   : c;
 const pages = [
   { key: 'home', out: 'index.html', path: '/', body: 'home.html',
-    title: 'Software de asistencias con IA para Latam | Wip',
+    title: 'Infraestructura tecnológica para asistencias en Latam | Wip',
     desc: 'Wip es el software de asistencias con IA: aseguradoras, empresas de asistencia y proveedores reciben, asignan, siguen y facturan cada servicio en Latam.',
     bar: '',
     navCta: demoBtn('btn btn--lime nav__cta', 'Conversemos'), xp: '' },
