@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wip · Propuesta comercial PorSalud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#171A24;
+    --ink-2:#232838;
+    --bg:#F4F5F7;
+    --grid:rgba(23,26,36,0.02);
+    --lime:#C6F84B;
+    --green:#1FA85B;
+    --green-bg:#E7F8ED;
+    --muted:#6B7280;
+    --muted-2:#9BA1AE;
+    --line:#E8EAEF;
+    --card:#FFFFFF;
+    --red:#F0664E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#E4E6EB;font-family:'Archivo',-apple-system,'Helvetica Neue',Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .deck{max-width:980px;margin:0 auto;padding:30px 20px 56px}
+  .slide{
+    position:relative;width:100%;aspect-ratio:16/9;background:var(--bg);
+    border-radius:18px;overflow:hidden;margin-bottom:28px;
+    box-shadow:0 18px 50px -20px rgba(23,26,36,.28);
+    container-type:inline-size;
+  }
+  .gridbg{position:absolute;inset:0;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:4.6cqw 4.6cqw;pointer-events:none}
+  .pad{position:relative;height:100%;padding:5.2cqw 5.6cqw;display:flex;flex-direction:column}
+  .hdr{position:absolute;top:3.2cqw;right:5.6cqw;font-size:1.23cqw;color:var(--muted-2);font-weight:500;letter-spacing:.01em;z-index:3}
+  .hdr b{color:var(--ink);font-weight:800}
+  .asist{display:inline-block;background:var(--lime);color:var(--ink);font-weight:800;font-size:1.15cqw;letter-spacing:.02em;padding:.28cqw 1cqw;border-radius:100px;margin-left:.4cqw;vertical-align:middle}
+  .wlogo{display:inline-block;height:1.9cqw;width:3.21cqw;vertical-align:-0.4cqw;margin-right:.25cqw;background:url("/img/img-0af97668.png") no-repeat left center;background-size:contain}
+  .pg{position:absolute;bottom:3.2cqw;right:5.6cqw;font-size:1.1cqw;color:var(--muted-2);font-weight:600;z-index:3}
+
+  .badge{display:inline-flex;align-items:center;background:var(--lime);color:var(--ink);
+    font-size:1.01cqw;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    padding:.75cqw 1.5cqw;border-radius:100px;align-self:flex-start}
+  .badge.dark{background:var(--ink);color:var(--lime)}
+
+  h1.d{font-weight:900;line-height:.9;letter-spacing:-.032em;color:var(--ink)}
+  .d-xl{font-size:6.16cqw}
+  .d-lg{font-size:4.75cqw}
+  .sub{font-size:1.67cqw;line-height:1.42;color:var(--muted);font-weight:400;max-width:42cqw}
+  .lead{font-size:1.8cqw;line-height:1.4;color:var(--muted);font-weight:400}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;align-items:center;flex:1;min-height:0}
+  .split.wide-l{grid-template-columns:1.05fr .95fr}
+  .col{min-width:0}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:1.6cqw;
+    box-shadow:0 10cqw 22cqw -14cqw rgba(23,26,36,.35)}
+  .soft-card{background:var(--card);border:1px solid var(--line);border-radius:1.4cqw;padding:2.4cqw}
+
+  .pills{display:flex;flex-wrap:wrap;gap:1cqw}
+  .pill{display:inline-flex;align-items:center;gap:.7cqw;background:var(--card);border:1px solid var(--line);
+    border-radius:100px;padding:.85cqw 1.5cqw;font-size:1.28cqw;font-weight:600;color:var(--ink)}
+  .dot{width:.9cqw;height:.9cqw;border-radius:100px;background:var(--green);flex:none}
+  .dot.lime{background:var(--lime)} .dot.red{background:var(--red)} .dot.ink{background:var(--ink)}
+
+  .chk{display:flex;gap:1.2cqw;align-items:flex-start;margin-top:1.6cqw}
+  .chk .ic{flex:none;width:2.1cqw;height:2.1cqw;border-radius:100px;background:var(--green-bg);color:var(--green);
+    display:flex;align-items:center;justify-content:center;font-size:1.1cqw;font-weight:900;margin-top:.15cqw}
+  .chk .tx{font-size:1.41cqw;line-height:1.32}
+  .chk .tx b{font-weight:800}
+  .chk .tx span{color:var(--muted);font-weight:400}
+
+  .stat-num{font-size:4.05cqw;font-weight:900;letter-spacing:-.03em;line-height:1}
+  .stat-lb{font-size:1.19cqw;color:var(--muted);font-weight:500;margin-top:.5cqw;line-height:1.3}
+
+  .btag{display:inline-flex;align-items:center;gap:.7cqw;font-size:1.32cqw;font-weight:700;padding:1cqw 2cqw;border-radius:100px}
+  .btag.lime{background:var(--lime);color:var(--ink)}
+  .btag.line{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+
+  /* browser mockup */
+  .browser{background:var(--card);border:1px solid var(--line);border-radius:1.5cqw;overflow:hidden;
+    box-shadow:0 12cqw 26cqw -14cqw rgba(23,26,36,.4)}
+  .bbar{display:flex;align-items:center;gap:1cqw;padding:1.4cqw 1.6cqw;border-bottom:1px solid var(--line)}
+  .tl{display:flex;gap:.6cqw}.tl i{width:1cqw;height:1cqw;border-radius:100px;display:block}
+  .tl i:nth-child(1){background:#F0664E}.tl i:nth-child(2){background:#F4B740}.tl i:nth-child(3){background:#2BC24A}
+  .url{flex:1;background:var(--bg);border-radius:100px;padding:.8cqw 1.4cqw;font-size:1.1cqw;color:var(--muted);display:flex;align-items:center;gap:.6cqw}
+  .live{display:inline-flex;align-items:center;gap:.6cqw;background:var(--ink);color:#fff;font-size:1.06cqw;font-weight:700;padding:.65cqw 1.2cqw;border-radius:100px}
+  .live::before{content:"";width:.8cqw;height:.8cqw;border-radius:100px;background:var(--lime)}
+
+  .eyebrow{font-size:1.14cqw;font-weight:700;letter-spacing:.06em;color:var(--muted-2);text-transform:uppercase}
+
+  .prow{display:flex;align-items:center;gap:1.3cqw;padding:1.5cqw 0;border-top:1px solid var(--line)}
+  .av{width:3.2cqw;height:3.2cqw;border-radius:100px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1cqw;font-weight:800;flex:none}
+  .pname{font-size:1.41cqw;font-weight:800;line-height:1.1}
+  .pcity{font-size:1.1cqw;color:var(--muted-2);font-weight:500}
+  .pct{color:var(--green);font-weight:800;font-size:1.5cqw}
+
+  .barrow{display:flex;align-items:center;gap:1.4cqw;padding:1.35cqw 0;border-top:1px solid var(--line)}
+  .barrow .nm{width:11cqw;font-size:1.36cqw;font-weight:700}
+  .track{flex:1;height:1.1cqw;background:var(--bg);border-radius:100px;overflow:hidden}
+  .fill{height:100%;background:var(--ink);border-radius:100px}
+  .barrow .vl{width:5cqw;text-align:right;font-size:1.36cqw;font-weight:800}
+
+  .unit-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4cqw;margin-top:auto}
+  .unit{background:var(--card);border:1px solid var(--line);border-radius:1.3cqw;padding:1.8cqw 1.5cqw}
+  .unit .un{font-size:1.5cqw;font-weight:800;margin-bottom:.6cqw}
+  .unit .ud{font-size:1.06cqw;color:var(--muted);line-height:1.35}
+  .unit .uc{margin-top:1.3cqw;font-size:1.19cqw;font-weight:800;color:var(--ink)}
+  .unit.plus{background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center}
+  .unit.plus .un{color:var(--lime);font-size:1.36cqw;margin:0}
+  .unit.known{background:var(--lime);border-color:transparent}
+  .unit.known .ud{color:rgba(23,26,36,.72)}
+
+  .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;flex:1;align-content:center}
+  .tri .soft-card{padding:2.6cqw 2.2cqw;display:flex;flex-direction:column}
+  .tag{display:inline-flex;align-self:flex-start;font-size:0.968cqw;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.5cqw 1.1cqw;border-radius:100px;margin-bottom:1.4cqw}
+  .tag.ok{background:var(--green-bg);color:var(--green)}
+  .tag.dev{background:#FFF3E0;color:#C97A16}
+  .tag.route{background:#EEF0FF;color:#5560D6}
+  .tag.now{background:var(--lime);color:var(--ink)}
+  .icard-t{font-size:1.76cqw;font-weight:800;line-height:1.1;margin-bottom:.9cqw}
+  .icard-d{font-size:1.28cqw;color:var(--muted);line-height:1.4}
+
+  .flow{display:flex;align-items:stretch;gap:1cqw;margin-top:2cqw}
+  .fstep{flex:1;background:var(--card);border:1px solid var(--line);border-radius:1.2cqw;padding:1.8cqw 1.4cqw}
+  .fstep .fn{width:2.6cqw;height:2.6cqw;border-radius:100px;background:var(--ink);color:var(--lime);display:flex;align-items:center;justify-content:center;font-size:1.23cqw;font-weight:900;margin-bottom:1.1cqw}
+  .fstep .ft{font-size:1.36cqw;font-weight:800;margin-bottom:.4cqw}
+  .fstep .fd{font-size:1.06cqw;color:var(--muted);line-height:1.35}
+  .arrow{align-self:center;color:var(--muted-2);font-size:1.58cqw;font-weight:900}
+
+  .note{font-size:1.14cqw;color:var(--muted);line-height:1.45;margin-top:2cqw;padding-top:1.6cqw;border-top:1px solid var(--line)}
+  .note b{color:var(--ink);font-weight:800}
+
+  /* radar */
+  .radar{position:relative;height:100%;background:var(--card) url("/img/radar-map-2d4a9e02.jpg") center/cover no-repeat;border:1px solid var(--line);border-radius:1.6cqw;overflow:hidden}
+  .radar .rgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(23,26,36,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(23,26,36,.05) 1px,transparent 1px);background-size:6cqw 6cqw}
+  .rpin{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%)}
+  .rpin i{width:3cqw;height:3cqw;border-radius:100px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.06cqw;font-weight:800;box-shadow:0 3cqw 8cqw -3cqw rgba(0,0,0,.5)}
+  .rpin.g i{background:var(--green)} .rpin.r i{background:var(--red)} .rpin.k i{background:var(--ink)} .rpin.l i{background:var(--lime);color:var(--ink)}
+  .rchip{position:absolute;top:2.4cqw;right:2.4cqw;background:var(--card);border:1px solid var(--line);border-radius:1cqw;display:flex;gap:1.8cqw;padding:1.2cqw 1.8cqw;box-shadow:0 6cqw 16cqw -8cqw rgba(0,0,0,.3)}
+  .rchip div{text-align:center}
+  .rchip .n{font-size:1.76cqw;font-weight:900;line-height:1}
+  .rchip .n.r{color:var(--red)} .rchip .l{font-size:0.88cqw;color:var(--muted);font-weight:700;letter-spacing:.05em;margin-top:.3cqw}
+  .rlive{position:absolute;top:2.4cqw;left:2.4cqw}
+
+  /* whatsapp */
+  .wa{background:#EDE4DB;border-radius:1.8cqw;overflow:hidden;box-shadow:0 12cqw 26cqw -14cqw rgba(23,26,36,.4)}
+  .wa-h{background:#0E5A45;color:#fff;padding:1.8cqw;display:flex;align-items:center;gap:1.2cqw}
+  .wa-h .wl{width:3cqw;height:3cqw;border-radius:100px;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.32cqw}
+  .wa-h b{font-size:1.41cqw;font-weight:800}.wa-h small{display:block;font-size:1.01cqw;opacity:.8;font-weight:400}
+  .wa-b{padding:1.8cqw;display:flex;flex-direction:column;gap:1.3cqw}
+  .bub{background:#fff;border-radius:1.2cqw;padding:1.3cqw 1.5cqw;font-size:1.23cqw;line-height:1.35;max-width:82%;box-shadow:0 2cqw 6cqw -4cqw rgba(0,0,0,.2)}
+  .bub.me{background:#DCF8C6;align-self:flex-end}
+  .bub b{font-weight:800}
+  .bub .eta{margin-top:.9cqw;padding-top:.9cqw;border-top:1px solid #eee;font-size:1.1cqw;color:var(--muted)}
+  .bub .eta b{color:var(--ink)}
+  .stars{color:#F4B740}
+
+  /* timeline */
+  .steps{display:flex;gap:1.2cqw;flex:1;align-items:stretch;margin-top:1cqw}
+  .step{flex:1;background:var(--card);border:1px solid var(--line);border-radius:1.3cqw;padding:2cqw 1.6cqw;display:flex;flex-direction:column}
+  .step .sn{width:2.8cqw;height:2.8cqw;border-radius:100px;background:var(--ink);color:var(--lime);display:flex;align-items:center;justify-content:center;font-size:1.32cqw;font-weight:900;margin-bottom:1.3cqw}
+  .step .sw{font-size:1.01cqw;font-weight:800;color:var(--green);letter-spacing:.04em;text-transform:uppercase;margin-bottom:.5cqw}
+  .step .st{font-size:1.54cqw;font-weight:800;line-height:1.05;margin-bottom:.7cqw}
+  .step .sd{font-size:1.1cqw;color:var(--muted);line-height:1.35}
+
+  /* cronograma con fechas: una columna por día hábil, con un respiro entre semanas */
+  .gantt{display:grid;grid-template-columns:25cqw repeat(5,1fr) .8cqw repeat(5,1fr) .8cqw repeat(5,1fr) .8cqw repeat(5,1fr) .8cqw repeat(3,1fr) .8cqw 5cqw;column-gap:.3cqw;row-gap:.75cqw;align-items:center;margin-top:1.1cqw}
+  .gantt .gw{font-size:.86cqw;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-2);padding-bottom:.4cqw;border-bottom:1px solid var(--line);white-space:nowrap}
+  .gantt .gw.go{color:var(--ink);border-bottom-color:var(--ink)}
+  .gantt .gm{font-size:1.08cqw;font-weight:800;letter-spacing:.06em;color:var(--muted-2);text-transform:uppercase}
+  .gantt .gd{position:relative;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:.6cqw;padding:.45cqw 0}
+  .gantt .gd span{display:block;font-size:.72cqw;font-weight:700;color:var(--muted-2);text-transform:uppercase}
+  .gantt .gd b{display:block;font-size:1.22cqw;font-weight:900;line-height:1.05}
+  .gantt .gd.go{background:var(--ink);border-color:var(--ink);color:#fff}
+  .gantt .gd.go span{color:var(--lime)}
+  .gantt .gd i{position:absolute;top:-1.25cqw;right:-.9cqw;font-size:1.35cqw;font-style:normal;line-height:1}
+  .gantt .gl,.gantt .gm{grid-column:1}
+  .gantt .gl .t{font-size:1.3cqw;font-weight:800;line-height:1.1}
+  .gantt .gl .d{font-size:.98cqw;color:var(--muted);line-height:1.3;margin-top:.25cqw}
+  .gantt .gb{height:2.9cqw;border-radius:100px;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:.6cqw;padding:0 1cqw;font-size:1cqw;font-weight:800;white-space:nowrap}
+  .gantt .gb small{font-size:.86cqw;font-weight:700;color:rgba(23,26,36,.62)}
+  .gantt .gb.pr{background:var(--card);box-shadow:inset 0 0 0 2px var(--ink)}
+  .gantt .gb.vv{justify-content:center;padding:0}
+  .gantt .gd.nx{border-style:dashed}
+  .gantt .gb.go{background:none;justify-content:center;padding:0;font-size:1.9cqw;overflow:visible}
+  .gantt .gf{font-size:1.2cqw;font-weight:900;white-space:nowrap;padding-left:.5cqw}
+
+  /* investment */
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:1.6cqw;padding:2.6cqw;display:flex;flex-direction:column}
+  .plan.hi{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .plan .pe{font-size:1.06cqw;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2)}
+  .plan.hi .pe{color:var(--lime)}
+  .plan .pv{font-size:3.17cqw;font-weight:900;letter-spacing:-.03em;line-height:1;margin:.8cqw 0 .3cqw}
+  .plan .pp{font-size:1.32cqw;font-weight:700;color:var(--muted)}
+  .plan.hi .pp{color:#B9BECC}
+  .plan .pl{list-style:none;margin-top:1.8cqw;display:flex;flex-direction:column;gap:1cqw}
+  .plan .pl li{font-size:1.23cqw;display:flex;gap:.9cqw;align-items:flex-start;line-height:1.3}
+  .plan .pl li::before{content:"✓";color:var(--green);font-weight:900;font-size:1.23cqw}
+  .plan.hi .pl li::before{color:var(--lime)}
+
+  .ptbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:1.3cqw;overflow:hidden;margin-top:.4cqw}
+  .ptbl th{font-size:0.9cqw;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-2);text-align:right;padding:0.85cqw 1.8cqw}
+  .ptbl th:first-child{text-align:left}
+  .ptbl td{font-size:1.5cqw;font-weight:800;text-align:right;padding:0.78cqw 1.8cqw;border-top:1px solid var(--line)}
+  .ptbl td:first-child{text-align:left}
+  .ptbl td.u{color:var(--muted);font-weight:700}
+  .ptbl tr.au td{background:#F3FBDB}
+  .ptbl .pmark{display:inline-block;font-size:0.85cqw;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:.35cqw 1cqw;border-radius:100px;background:var(--ink);color:var(--lime)}
+  .ptbl td.mk{text-align:right;padding-right:1.6cqw}
+  .grow-strip{margin-top:1.2cqw;background:var(--ink);color:#fff;border-radius:1.2cqw;padding:1.2cqw 1.8cqw;display:flex;align-items:center;gap:1.4cqw}
+  .grow-strip .k{flex:none;background:var(--lime);color:var(--ink);font-weight:800;font-size:1cqw;letter-spacing:.04em;text-transform:uppercase;padding:.5cqw 1.1cqw;border-radius:100px}
+  .grow-strip .t{font-size:1.2cqw;color:#E4E7EE;line-height:1.35}
+  .grow-strip .t b{color:#fff}
+  .setup-card{margin-top:1.2cqw;display:flex;align-items:center;gap:1.6cqw;background:var(--card);border:1px solid var(--line);border-left:0.4cqw solid var(--lime);border-radius:1.2cqw;padding:1.3cqw 1.9cqw}
+  .setup-card .l{flex:1}
+  .setup-card .opt{display:inline-block;font-size:0.82cqw;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:.32cqw 1cqw;border-radius:100px;margin-bottom:.55cqw}
+  .setup-card .st{font-size:1.55cqw;font-weight:800;line-height:1.1}
+  .setup-card .sd{font-size:1.12cqw;color:var(--muted);line-height:1.35;margin-top:.3cqw}
+  .setup-card .sp{flex:none;font-size:2.5cqw;font-weight:900;letter-spacing:-.02em;text-align:right;line-height:1}
+  .setup-card .sp small{display:block;font-size:0.9cqw;font-weight:700;color:var(--muted-2);letter-spacing:.04em;text-transform:uppercase;margin-top:.4cqw}
+  .tbl-cap{font-size:1.12cqw;color:var(--muted);line-height:1.4;margin-top:.9cqw}
+  .tbl-cap b{color:var(--ink);font-weight:800}
+  .inv-row{display:flex;gap:1.6cqw;margin-top:1.4cqw}
+  .inv-card{flex:1;background:var(--card);border:1px solid var(--line);border-radius:1.3cqw;padding:1.0cqw 1.7cqw;display:flex;flex-direction:column}
+  .inv-card.dark{background:var(--ink);border-color:var(--ink)}
+  .inv-card .e{font-size:0.92cqw;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-2)}
+  .inv-card.dark .e{color:var(--lime)}
+  .inv-card .big{font-size:2.15cqw;font-weight:900;letter-spacing:-.02em;margin:.3cqw 0;line-height:1}
+  .inv-card.dark .big{color:var(--lime)}
+  .inv-card .d{font-size:1.12cqw;color:var(--muted);line-height:1.38}
+  .inv-card.dark .d{color:#C7CCD6}
+
+  .nums-inline{display:flex;gap:4cqw}
+  .clients{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;margin-top:auto}
+  .clogo{background:var(--card);border:1px solid var(--line);border-radius:1.3cqw;height:8.6cqw;display:flex;align-items:center;justify-content:center;font-size:1.76cqw;font-weight:800;color:#B4B9C4;letter-spacing:.02em}
+  .clogo.mk{background:#0B7A3B;color:#fff}
+  .clogo img{max-width:78%;max-height:60%;object-fit:contain;display:block}
+  .flags-wrap{margin:.2cqw 0 1.4cqw;text-align:center}
+  .flags{display:flex;gap:.9cqw;align-items:center;justify-content:center;flex-wrap:nowrap}
+  .flags img{width:3cqw;height:3cqw;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(23,26,36,.10);display:block}
+  .flags-cap{font-size:.98cqw;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);margin-top:.85cqw}
+  .contact{margin-top:1.3cqw;background:var(--ink);border-radius:1.2cqw;padding:1.1cqw 2cqw;display:flex;align-items:center;justify-content:space-between;gap:1.2cqw}
+  .contact .ci{display:flex;flex-direction:column;min-width:0}
+  .contact .ci .cl{font-size:.76cqw;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--lime);margin-bottom:.18cqw}
+  .contact .ci .cv{font-size:1.26cqw;font-weight:700;color:#fff;white-space:nowrap}
+  .contact .sep{width:1px;height:2.6cqw;background:rgba(255,255,255,.14);flex:none}
+
+  .darkcard{background:var(--ink);color:#fff;border-radius:1.8cqw;padding:3cqw}
+  .darkcard .badge{margin-bottom:1.6cqw}
+  .darkcard h2{font-size:3.17cqw;font-weight:900;line-height:.98;letter-spacing:-.02em;margin-bottom:1.2cqw}
+  .darkcard p{font-size:1.36cqw;color:#B9BECC;line-height:1.4}
+
+  @media print{
+    @page{size:landscape;margin:0}
+    html,body{background:#fff}
+    .deck{max-width:none;margin:0;padding:0}
+    .slide{border-radius:0;box-shadow:none;margin:0;page-break-after:always;break-after:page;width:100vw;height:100vh;aspect-ratio:auto}
+  }
+
+  /* core: arquitectura conectada */
+  .core-map{display:grid;grid-template-columns:1fr auto 1.25fr auto 1fr;align-items:center;gap:1.4cqw;margin-top:2.2cqw}
+  .cbox{background:var(--card);border:1px solid var(--line);border-radius:1.4cqw;padding:2cqw 1.8cqw}
+  .cbox.mid{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .cbox .ce{font-size:.95cqw;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);margin-bottom:.6cqw}
+  .cbox.mid .ce{color:var(--lime)}
+  .cbox .ct{font-size:1.7cqw;font-weight:900;line-height:1.05;margin-bottom:1cqw}
+  .cbox ul{list-style:none;display:flex;flex-direction:column;gap:.55cqw}
+  .cbox li{font-size:1.1cqw;line-height:1.3;color:var(--muted)}
+  .cbox.mid li{color:#C7CCD6}
+  .cbox li::before{content:"· "}
+  .carrow{display:flex;flex-direction:column;align-items:center;gap:.4cqw;color:var(--muted-2);font-size:.85cqw;font-weight:800;letter-spacing:.05em;text-transform:uppercase;text-align:center}
+  .carrow b{font-size:2cqw;color:var(--ink);line-height:1}
+
+  /* wipi chat */
+  .wipi{background:var(--card);border:1px solid var(--line);border-radius:1.6cqw;overflow:hidden;box-shadow:0 12cqw 26cqw -14cqw rgba(23,26,36,.4)}
+  .wipi-h{display:flex;align-items:center;gap:1.1cqw;padding:1.5cqw 1.8cqw;border-bottom:1px solid var(--line)}
+  .wipi-h .wa-av{width:3cqw;height:3cqw;border-radius:100px;background:var(--lime);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3cqw}
+  .wipi-h b{font-size:1.4cqw;font-weight:900}.wipi-h small{display:block;font-size:1cqw;color:var(--muted);font-weight:500}
+  .wipi-b{padding:1.8cqw;display:flex;flex-direction:column;gap:1.1cqw;background:var(--bg)}
+  .wq{align-self:flex-end;background:var(--ink);color:#fff;border-radius:1.2cqw 1.2cqw .3cqw 1.2cqw;padding:1.1cqw 1.4cqw;font-size:1.18cqw;line-height:1.35;max-width:80%}
+  .wr{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:1.2cqw 1.2cqw 1.2cqw .3cqw;padding:1.1cqw 1.4cqw;font-size:1.18cqw;line-height:1.35;max-width:86%}
+  .wr b{font-weight:800}
+  .wr .mini{margin-top:.8cqw;display:flex;gap:.7cqw;flex-wrap:wrap}
+  .wr .mini span{background:var(--green-bg);color:var(--green);font-weight:800;font-size:.95cqw;padding:.35cqw .9cqw;border-radius:100px}
+
+  h1,h2,.d,.sub,.lead,.icard-t,.ct,.ft,.st,.un{font-family:'Roboto',-apple-system,'Helvetica Neue',Arial,sans-serif}
+  .wk-note{font-size:1.1cqw;color:var(--muted);font-weight:600;margin-top:.4cqw}
+
+  /* ===== Estilo del correo "Lo nuevo de Wip" ===== */
+  :root{--ink:#0b1020;--lime:#dbff57;--muted:#4a5468;--muted-2:#6b7385;--line:#e3e6ec;--bg:#ffffff;--soft:#f2f4ee;--mono:Consolas,'Roboto Mono','Courier New',monospace}
+  html,body{background:#ffffff}
+  .deck{counter-reset:sl}
+  .slide{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(11,16,32,.04);counter-increment:sl}
+  .gridbg{display:none}
+  .hdr,.pg,.eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.16em;font-weight:700;color:var(--muted)}
+  .hdr{font-size:1cqw}.hdr b{color:var(--ink)}
+  .asist{font-family:var(--mono);border-radius:0;letter-spacing:.14em;font-size:.95cqw}
+  .pg{font-size:.95cqw}
+  .eyebrow{font-size:.95cqw;color:var(--ink)}
+  .badge,.badge.dark{background:none;color:var(--ink);padding:0;border-radius:0;font-family:var(--mono);font-size:1.05cqw;font-weight:700;letter-spacing:.17em;gap:.9cqw}
+  .badge::before{content:counter(sl,decimal-leading-zero);background:var(--lime);color:var(--ink);padding:.3cqw .55cqw}
+  .slide:first-child .badge::before{content:"●";background:none;color:#9fbf1f;padding:0}
+  h1.d{text-transform:uppercase;font-weight:900;line-height:1.08;letter-spacing:-.02em;color:var(--ink)}
+  .d-xl{font-size:5.1cqw}.d-lg{font-size:3.9cqw}
+  .hl{background:var(--lime);padding:0 .9cqw;white-space:nowrap;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .sub,.lead{color:var(--muted);line-height:1.6}
+  .sub b,.lead b,.sub strong{color:var(--ink)}
+  .card,.soft-card,.unit,.step,.fstep,.cbox,.plan,.inv-card,.setup-card,.clogo{background:var(--soft);border:0;border-radius:0;box-shadow:none}
+  .unit.known{background:var(--lime)}
+  .unit.plus,.cbox.mid,.darkcard,.grow-strip,.contact{background:var(--ink);border-radius:0}
+  .icard-t,.ct,.ft,.un,.step .st,.setup-card .st{text-transform:uppercase;font-weight:900;letter-spacing:-.005em}
+  .icard-t{font-size:1.5cqw}
+  .ce,.sw,.cbox .ce,.step .sw,.gk{font-family:var(--mono);letter-spacing:.14em}
+  .step .sn,.fstep .fn{border-radius:0;background:var(--lime);color:var(--ink);font-family:var(--mono)}
+  .step[style*="--ink"] .sn{background:var(--lime)}
+  .fstep[style*="--ink"] .fn{background:var(--lime)}
+  .chk .ic{border-radius:0;background:var(--lime);color:var(--ink)}
+  .tag{border-radius:0;font-family:var(--mono);letter-spacing:.12em;font-size:.85cqw}
+  .tag.now{background:var(--lime)}
+  .btag{border-radius:0;font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:1cqw}
+  .btag.line{border:1px solid var(--line);background:#fff}
+  .pill{border-radius:0;background:#fff;border:1px solid var(--line)}
+  .dot{border-radius:0}
+  .note{border-top:1px solid var(--line);color:var(--muted)}
+  .nums-inline .stat-num{display:inline-block}
+  .nums-inline>div:first-child .stat-num{background:var(--lime);padding:0 .6cqw}
+  .stat-num{font-weight:900}
+  .stat-lb{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:.9cqw}
+  .browser,.wa,.wipi,.radar{border-radius:.6cqw;border:1px solid var(--line);box-shadow:0 8cqw 18cqw -12cqw rgba(11,16,32,.25)}
+  .live{border-radius:0;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;font-size:.85cqw}
+  .url{border-radius:0}
+  .ptbl{border:0;border-top:.2cqw solid var(--ink);border-radius:0}
+  .ptbl th{font-family:var(--mono);letter-spacing:.12em}
+  .ptbl td{font-weight:900}
+  .grow-strip .k,.setup-card .opt{border-radius:0;font-family:var(--mono);letter-spacing:.1em}
+  .setup-card{border-left:.5cqw solid var(--lime)}
+  .contact .ci .cl{font-family:var(--mono)}
+  .dotbg{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(11,16,32,.08) .11cqw,transparent .14cqw);background-size:2.2cqw 2.2cqw;-webkit-mask-image:radial-gradient(ellipse 80% 90% at 75% 50%,#000 0%,rgba(0,0,0,.45) 55%,transparent 100%);mask-image:radial-gradient(ellipse 80% 90% at 75% 50%,#000 0%,rgba(0,0,0,.45) 55%,transparent 100%)}
+  .hero .sub{max-width:none;font-size:1.5cqw}
+  .hero .d-xl{font-size:4.6cqw}
+  .hvid{position:relative;background:var(--ink);border-radius:.6cqw;overflow:hidden;box-shadow:0 8cqw 18cqw -12cqw rgba(11,16,32,.35)}
+  .hvid video{display:block;width:100%;height:auto}
+  .hvid-snd{position:absolute;left:1.2cqw;bottom:1.2cqw;border:0;cursor:pointer;background:var(--lime);color:var(--ink);font-family:var(--mono);font-size:.85cqw;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.6cqw 1.1cqw}
+  @media print{.hvid-snd{display:none}}
+  /* cuadrícula de puntos en todas las diapositivas */
+  .slide .gridbg{display:block;position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(11,16,32,.08) .11cqw,transparent .14cqw);background-size:2.2cqw 2.2cqw;-webkit-mask-image:radial-gradient(ellipse 85% 90% at 60% 50%,#000 0%,rgba(0,0,0,.45) 55%,transparent 100%);mask-image:radial-gradient(ellipse 85% 90% at 60% 50%,#000 0%,rgba(0,0,0,.45) 55%,transparent 100%)}
+  /* resaltados en lima y botones redondeados */
+  .hl{border-radius:.9cqw}
+  .badge::before{border-radius:.4cqw}
+  .nums-inline>div:first-child .stat-num{border-radius:.7cqw}
+  .chk .ic,.step .sn,.fstep .fn{border-radius:.5cqw}
+  .tag,.asist,.live,.grow-strip .k,.setup-card .opt{border-radius:100px}
+  .btag,.pill,.hvid-snd,.cta .btn{border-radius:100px}
+  .btag{padding:1cqw 2.2cqw}
+  /* WhatsApp: usuario y proveedor */
+  .wa-duo{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw;align-items:start}
+  .wa-lb{font-family:var(--mono);font-size:.9cqw;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:.7cqw}
+  .wa-lb::before{content:"● ";color:#9fbf1f}
+  .wa-duo .wa{border-radius:1.2cqw}
+  .wa-duo .wa-h{padding:1.2cqw}
+  .wa-duo .wa-h .wl{width:2.4cqw;height:2.4cqw;font-size:1.05cqw}
+  .wa-duo .wa-h b{font-size:1.15cqw}.wa-duo .wa-h small{font-size:.85cqw}
+  .wa-duo .wa-b{padding:1.2cqw;gap:.9cqw}
+  .wa-duo .bub{font-size:1.02cqw;padding:.9cqw 1.1cqw;max-width:92%}
+  .wa-duo .bub .eta{font-size:.95cqw;margin-top:.6cqw;padding-top:.6cqw}
+  .wa-btn{margin-top:.8cqw;padding-top:.7cqw;border-top:1px solid #eee;text-align:center;color:#0a7cff;font-weight:700}
+  /* implementación en 5 pasos */
+  .steps.impl{gap:1cqw;flex:none}
+  .steps.impl~.grow-strip{margin-top:auto}
+  .steps.impl .step{padding:1.6cqw 1.3cqw}
+  .steps.impl .st{font-size:1.55cqw}
+  .steps.impl .sd{font-size:1.2cqw;line-height:1.42}
+  .steps.impl .sw{font-size:.9cqw}
+  /* captura real de gráficas */
+  .dash-shot{margin-top:1.6cqw;background:#fff;border:1px solid var(--line);border-radius:1.2cqw;overflow:hidden;box-shadow:0 8cqw 18cqw -12cqw rgba(11,16,32,.25)}
+  .dash-shot .bbar{padding:1cqw 1.4cqw}
+  .dash-shot img{display:block;width:100%;height:auto}
+  /* banderas de presencia */
+  .pflags{display:flex;gap:.8cqw;margin-top:1.3cqw;flex-wrap:wrap}
+  .pflags img{width:2.6cqw;height:2.6cqw;border-radius:50%;object-fit:cover;box-shadow:0 0 0 .15cqw rgba(255,255,255,.85);display:block}
+  /* cierre */
+  .nx-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw;margin:2.2cqw 0 1.6cqw;border-top:.2cqw solid var(--ink);padding-top:1.8cqw}
+  .nx{position:relative;background:var(--soft);border-radius:1.2cqw;padding:1.8cqw 1.8cqw 2cqw;display:flex;flex-direction:column}
+  .nx-n{margin-bottom:0!important}
+  .nx-t{margin-top:1.2cqw}
+  .nx-n{font-family:'Roboto',Arial,sans-serif;font-size:3.2cqw;font-weight:900;line-height:1;color:var(--ink);letter-spacing:-.02em;margin-bottom:1.2cqw}
+  .nx.hi{background:var(--ink)}
+  .nx.hi .nx-n{color:var(--lime)}
+  .nx.hi .nx-t{color:#fff}.nx.hi .nx-d{color:#C7CCD6}
+  .nx-t{font-family:'Roboto',Arial,sans-serif;font-size:1.5cqw;font-weight:900;text-transform:uppercase;color:var(--ink);margin-bottom:.6cqw}
+  .nx-d{font-size:1.12cqw;line-height:1.45;color:var(--muted)}
+  .cta2{margin-top:auto;background:var(--lime);border-radius:1.2cqw;padding:2cqw 2.6cqw;display:flex;align-items:center;justify-content:space-between;gap:2.4cqw}
+  .cta2-e{font-family:var(--mono);font-size:.9cqw;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:.6cqw}
+  .cta2 p{font-family:'Roboto',Arial,sans-serif;font-size:2cqw;font-weight:500;line-height:1.15;text-transform:none;color:var(--ink);max-width:48cqw}
+  .cta2-btn{flex:none;display:inline-flex;align-items:center;gap:.8cqw;background:var(--ink);color:var(--lime);font-family:var(--mono);font-size:1cqw;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:1.3cqw 2.2cqw;border-radius:100px}
+  .cta2-btn b{font-size:1.3cqw}
+  .cta2-s{font-size:1.2cqw;line-height:1.45;color:var(--ink);margin-top:.5cqw;max-width:50cqw}
+  /* títulos un poco más pequeños */
+  .d-lg{font-size:3.4cqw}
+  .hero .d-xl{font-size:4.1cqw}
+  /* nosotros */
+  .ab-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.2cqw;border-top:.2cqw solid var(--ink)}
+  .ab{padding:1.8cqw 2cqw 0;border-left:1px solid var(--line)}
+  .ab:first-child{padding-left:0;border-left:0}
+  .ab-n{white-space:nowrap;font-family:'Roboto',Arial,sans-serif;font-size:2.6cqw;font-weight:900;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+  .ab-n span{background:var(--lime);border-radius:.7cqw;padding:0 .6cqw}
+  .ab-l{font-size:1.15cqw;line-height:1.4;color:var(--muted);margin-top:.8cqw}
+  .ab .pflags{margin-top:1cqw;gap:.5cqw}
+  .ab-l a.fb{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:.25cqw;text-underline-offset:.3cqw}
+  .ab .pflags img{width:2cqw;height:2cqw;box-shadow:0 0 0 1px var(--line)}
+  .ab-logos{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw}
+  .ab-logos div{height:6.4cqw;background:#fff;border:1px solid var(--line);border-radius:1.2cqw;display:flex;align-items:center;justify-content:center}
+  .ab-logos div.bol{background:#028036;border-color:#028036}
+  .ab-logos img{max-width:62%;max-height:52%;object-fit:contain;display:block}
+  .ab-logos div.bol img{max-width:80%;max-height:92%}
+  .ab-contact{display:flex;align-items:center;gap:3cqw;margin-top:auto;padding-top:1.4cqw;border-top:1px solid var(--line);font-size:1.12cqw;font-weight:700;color:var(--ink)}
+  .ab-contact span{display:block;font-family:var(--mono);font-size:.78cqw;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-bottom:.25cqw}
+  .ab-contact .ab-logo{height:2cqw;width:3.4cqw;margin:0}
+  /* funcionalidades */
+  .fx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3cqw;margin-top:2.2cqw;border-top:.2cqw solid var(--ink);padding-top:1.8cqw}
+  .fx{background:var(--soft);border-radius:1.2cqw;padding:1.6cqw 1.8cqw 1.8cqw}
+  .fx-i{display:inline-block;background:var(--lime);color:var(--ink);font-family:var(--mono);font-size:.95cqw;font-weight:700;letter-spacing:.1em;padding:.3cqw .6cqw;border-radius:.4cqw;margin-bottom:1cqw}
+  .fx-t{font-family:'Roboto',Arial,sans-serif;font-size:1.45cqw;font-weight:900;text-transform:uppercase;line-height:1.15;color:var(--ink);margin-bottom:.6cqw}
+  .fx-d{font-size:1.12cqw;line-height:1.45;color:var(--muted)}
+  /* cuadros redondeados */
+  .card,.soft-card,.unit,.step,.fstep,.cbox,.plan,.inv-card,.setup-card,.clogo,.darkcard,.grow-strip,.contact,.cta,.unit.plus,.unit.known,.cbox.mid{border-radius:1.2cqw}
+  .ptbl{border-radius:0 0 1.2cqw 1.2cqw}
+  .darkcard .badge{color:var(--lime)}
+  .darkcard .badge::before{content:"●";background:none;color:var(--lime);padding:0}
+  .cta{background:var(--lime);padding:2.6cqw 3cqw;text-align:center}
+  .cta .ce{font-family:var(--mono);font-size:1cqw;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:.9cqw}
+  .cta p{font-family:'Roboto',Arial,sans-serif;font-size:2.3cqw;font-weight:900;line-height:1.12;text-transform:uppercase;color:var(--ink);letter-spacing:-.01em}
+  .cta .btn{display:inline-block;margin-top:1.6cqw;background:var(--ink);color:var(--lime);font-family:var(--mono);font-size:1cqw;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:1cqw 2.4cqw;border-radius:100px}
+</style>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<div class="deck">
+
+<!-- 1 · PORTADA -->
+<section class="slide hero">
+  <div class="dotbg"></div>
+  <div class="hdr"><span class="wlogo"></span> <span class="asist">Software para servicios de asistencia</span></div>
+  <div class="pad">
+    <div class="split" style="grid-template-columns:1fr 1fr;gap:3.4cqw">
+      <div class="col">
+        <span class="badge">Propuesta comercial · Wip × PorSalud</span>
+        <h1 class="d d-xl" style="margin:2.4cqw 0 2cqw">Tecnología<br>que opera<br><span class="hl">asistencias</span><br>contigo</h1>
+        <p class="sub">Tu call center, tu red de proveedores y tus usuarios conectados, con asignación inteligente de servicios, trazabilidad, evidencias y todo lo que necesitas en tu operación de asistencias.</p>
+        <div style="display:flex;gap:1.2cqw;margin-top:3cqw">
+          <span class="btag lime">Propuesta comercial</span>
+          <span class="btag line">PorSalud · Asistencia vial</span>
+        </div>
+      </div>
+      <div class="col">
+        <div class="hvid">
+          <video id="hero-video" src="/video/wip-corporativo.mp4" poster="/video/wip-corporativo-portada.webp" autoplay muted loop playsinline preload="auto" aria-label="Video de Wip Corporativo"></video>
+          <button type="button" class="hvid-snd" onclick="var v=document.getElementById('hero-video');v.muted=!v.muted;if(!v.muted){v.play()}this.textContent=v.muted?'🔇 Activar sonido':'🔊 Silenciar'">🔇 Activar sonido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">01</div>
+</section>
+
+<!-- 2 · CONTEXTO -->
+<section class="slide">
+  <div class="gridbg"></div>
+  <div class="hdr"><span class="wlogo"></span> · Contexto</div>
+  <div class="pad">
+    <span class="badge">Contexto de PorSalud</span>
+    <div class="split" style="margin-top:2cqw">
+      <div class="col">
+        <h1 class="d d-lg">Muchas unidades,<br>una sola<br>experiencia para<br><span class="hl">el usuario</span></h1>
+      </div>
+      <div class="col">
+        <div class="chk"><div class="ic">✓</div><div class="tx"><b>Varias unidades de negocio.</b> <span>Clínicas institucionales, urgencias, laboratorio, farmacia, rescate médico y más, en Honduras y Guatemala.</span></div></div>
+        <div class="chk"><div class="ic">✓</div><div class="tx"><b>Asistencia vial, la primera en Wip.</b> <span>Grúa, paso de corriente, cambio de llanta, cerrajería y más, con sus reglas, tarifas y ANS.</span></div></div>
+        <div class="chk"><div class="ic">✓</div><div class="tx"><b>Las coberturas, en el core del negocio.</b> <span>Pólizas y planes viven en un sistema; la operación de servicios, en otro.</span></div></div>
+        <div class="chk"><div class="ic">✓</div><div class="tx"><b>Una red de proveedores que coordinar.</b> <span>Tomar, asignar, hacer seguimiento, recibir novedades y validar cada servicio para pagarlo.</span></div></div>
+      </div>
+    </div>
+    <div class="note"><b>Wip une todo en un mismo flujo:</b> del core al servicio, del servicio al proveedor y del proveedor al usuario, con toda la trazabilidad. Tegucigalpa, San Pedro Sula, La Ceiba y Ciudad de Guatemala en un mismo panel.</div>
+  </div>
+  <div class="pg">02</div>
+</section>
+
+<!-- 2b · UNIDADES DE NEGOCIO -->
+<section class="slide">
+  <div class="gridbg"></div>
+  <div class="hdr"><span class="wlogo"></span> · Unidades de negocio</div>
+  <div class="pad">
+    <span class="badge">Multiunidad · Una plataforma, todas tus unidades</span>
+    <h1 class="d d-lg" style="margin:2cqw 0 1.4cqw">Hoy asistencia vial,<br><span class="hl">mañana las que quieras</span></h1>
+    <p class="sub" style="max-width:66cqw">Wip permite manejar varias unidades de negocio en una misma cuenta. Cada una opera con sus tipos de servicio, proveedores, formularios, tarifas y permisos, bajo un mismo panel de control.</p>
+    <div class="unit-grid">
+      <div class="unit known"><div class="un">Asistencia vial</div><div class="ud">Grúa · Paso de corriente · Llanta · Cerrajería</div><div class="uc">Arranca en Wip</div></div>
+      <div class="unit"><div class="un">Rescate médico</div><div class="ud">Asistencia médica domiciliar · Zona protegida</div><div class="uc">Cuando la sumes</div></div>
+      <div class="unit"><div class="un">Laboratorio</div><div class="ud">Toma de muestras a domicilio y en empresas</div><div class="uc">Cuando la sumes</div></div>
+      <div class="unit"><div class="un">Farmacia</div><div class="ud">Entregas a domicilio para empresas y afiliados</div><div class="uc">Cuando la sumes</div></div>
+      <div class="unit plus"><div class="un">+ las que<br>necesites</div></div>
+    </div>
+    <div class="note"><b>Por ahora PorSalud operará en Wip su unidad de asistencia vial.</b> Cuando quiera, suma otras unidades a la misma plataforma, cada una con sus reglas: quién ve qué, qué edita cada perfil y cómo fluye cada servicio, sin cambiar de herramienta.</div>
+  </div>
+  <div class="pg">03</div>
+</section>
+
+<!-- 2c · FUNCIONALIDADES -->
+<section class="slide">
+  <div class="gridbg"></div>
+  <div class="hdr"><span class="wlogo"></span> · Funcionalidades</div>
+  <div class="pad">
+    <span class="badge">Lo que tiene Wip</span>
+    <h1 class="d d-lg" style="margin:1.6cqw 0 0">Todo tu ecosistema, <span class="hl">en una plataforma</span></h1>
+    <div class="fx-grid">
+      <div class="fx"><div class="fx-i">01</div><div class="fx-t">Asignación inteligente de servicios</div><div class="fx-d">Cada servicio llega al proveedor más cercano y disponible, por rondas y con reglas por unidad y zona.</div></div>
+      <div class="fx"><div class="fx-i">02</div><div class="fx-t">Tarifas automáticas</div><div class="fx-d">El valor de cada servicio se calcula solo, con el convenio de cada proveedor.</div></div>
+      <div class="fx"><div class="fx-i">03</div><div class="fx-t">Radar de proveedores</div><div class="fx-d">La ubicación de cada proveedor en tiempo real y la vista de toda tu red en el mapa.</div></div>
+      <div class="fx"><div class="fx-i">04</div><div class="fx-t">Central de monitoreo</div><div class="fx-d">Cada servicio en vivo, con su estado, sus tiempos y la trazabilidad completa.</div></div>
+      <div class="fx"><div class="fx-i">05</div><div class="fx-t">Evidencias multimedia</div><div class="fx-d">Fotos, firmas y documentos de cada etapa, guardados en el servicio.</div></div>
+      <div class="fx"><div class="fx-i">06</div><div class="fx-t">Chats en vivo</div><div class="fx-d">Call center, proveedores y usuarios conectados en el chat de cada servicio.</div></div>
+    </div>
+  </div>
+  <div class="pg">04</div>
+</section>
+
+<!-- 3 · CONEXIÓN AL CORE -->
+<section class="slide">
+  <div class="gridbg"></div>
+  <div class="hdr"><span class="wlogo"></span> · Conexión al core</div>
+  <div class="pad">
+    <span class="badge dark">Nuevo · Wip conectado al core</span>
+    <h1 class="d d-lg" style="margin:2cqw 0 1.2cqw">Conecta Wip al core<br><span class="hl">del negocio</span></h1>
+    <p class="sub" style="max-width:70cqw">Las pólizas y coberturas viven en el core del negocio; los servicios se operan en Wip. Conectados, la información fluye en ambos sentidos y tu equipo deja de copiar datos de un sistema a otro.</p>
+    <div class="core-map">
+      <div class="cbox">
+        <div class="ce">Core del negocio</div>
+        <div class="ct">Pólizas y coberturas</div>
+        <ul><li>Asegurados y vigencias</li><li>Planes y topes</li><li>Siniestros y reclamos</li></ul>
+      </div>
+      <div class="carrow"><b>⇄</b>API / SFTP</div>
+      <div class="cbox mid">
+        <div class="ce">Wip</div>
+        <div class="ct">Operación de servicios</div>
+        <ul><li>Valida la cobertura antes de crear el servicio</li><li>Asigna al proveedor y hace seguimiento</li><li>Devuelve estados, evidencias y costos al core</li></ul>
+      </div>
+      <div class="carrow"><b>⇄</b>Tiempo real</div>
+      <div class="cbox">
+        <div class="ce">En campo</div>
+        <div class="ct">Proveedores y usuario</div>
+        <ul><li>App del proveedor</li><li>WhatsApp del usuario</li><li>Cierre y calificación</li></ul>
+      </div>
+    </div>
+    <div class="note"><span class="tag dev" style="margin:0 1cqw 0 0">Análisis técnico</span> <b>Definimos juntos el alcance de la conexión</b> con PorSalud, según los servicios que expone su core, y la trabajamos en paralelo a la implementación.</div>
+  </div>
+  <div class="pg">05</div>
+</section>
+
+<!-- 4 · COBERTURAS -->
+<section class="slide">
+  <div class="gridbg"></div>
+  <div class="hdr"><span class="wlogo"></span> · Coberturas</div>
+  <div class="pad">
+    <span class="badge">Planes y coberturas</span>
+    <div class="split" style="margin-top:2cqw">
+      <div class="col">
+        <h1 class="d d-lg">Cada póliza<br>y cobertura,<br><span class="hl">antes del servicio</span></h1>
+        <div style="margin-top:1.4cqw">
+          <div class="chk"><div class="ic">✓</div><div class="tx"><b>Consulta por placa, documento o póliza:</b> <span>qué cubre antes de asignar.</span></div></div>
+          <div class="chk"><div class="ic">✓</div><div class="tx"><b>Topes y límites por plan, servicio y periodo,</b> <span>controlados en cada servicio.</span></div></div>
+          <div class="chk"><div class="ic">✓</div><div class="tx"><b>Formularios que se autocompletan</b> <span>con los datos del usuario.</span></div></div>
+          <div class="chk"><div class="ic">✓</div><div class="tx"><b>Desde el core o cargadas en Wip,</b> <span>según lo que PorSalud prefiera.</span></div></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card" style="padding:2.4cqw">
+          <div class="eyebrow">Consulta de cobertura</div>
+          <div style="display:flex;align-items:center;gap:1.2cqw;margin:1.2cqw 0 1.6cqw">
+            <div style="background:var(--ink);color:var(--lime);border-radius:1cqw;padding:1cqw 1.6cqw;font-size:1.76cqw;font-weight:900;letter-spacing:.05em">HAB·4521</div>
+            <div><div style="font-size:1.41cqw;font-weight:800">Plan Auto Total</div><div style="font-size:1.1cqw;color:var(--muted-2);font-weight:600">Póliza vigente · Vehicular</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:1cqw">
+            <div style="display:flex;justify-content:space-between;font-size:1.28cqw;padding:1cqw 0;border-top:1px solid var(--line)"><span style="font-weight:700">Grúa</span><span style="color:var(--green);font-weight:800">Cubre · 3/año</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:1.28cqw;padding:1cqw 0;border-top:1px solid var(--line)"><span style="font-weight:700">Paso de corriente</span><span style="color:var(--green);font-weight:800">Cubre · ilimitado</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:1.28cqw;padding:1cqw 0;border-top:1px solid var(--line)"><span style="font-weight:700">Cerrajería</span><span style="color:var(--muted-2);font-weight:800">Tope alcanzado</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">06</div>
+</section>
+
+<!-- 5 · WHATSAPP INTEGRADO -->
+<section class="slide">
+  <div class="gridbg"></div>
+  <div class="hdr"><span class="wlogo"></span> · WhatsApp integrado</div>
+  <div class="pad">
+    <div class="split" style="grid-template-columns:1fr 1.05fr;gap:3cqw">
+      <div class="col">
+        <span class="badge">WhatsApp integrado</span>
+        <h1 class="d d-lg" style="margin:1.6cqw 0 1cqw;font-size:3cqw">WhatsApp integrado en<br><span class="hl">toda la experiencia</span></h1>
+        <p class="sub" style="max-width:none;font-size:1.35cqw">Wip se adapta a cómo ya se comunican tus usuarios y tu red: todo pasa por WhatsApp y todo queda registrado en Wip, sin apps extra ni llamadas de más.</p>
+        <div class="chk" style="margin-top:1.4cqw"><div class="ic">✓</div><div class="tx"><b>Para el usuario:</b> <span>comparte su ubicación, sigue al proveedor en vivo, envía fotos, chatea y califica al cierre.</span></div></div>
+        <div class="chk"><div class="ic">✓</div><div class="tx"><b>Para la red de proveedores:</b> <span>recibe por WhatsApp las notificaciones de sus servicios y Wip se actualiza.</span></div></div>
+        <div class="chk"><div class="ic">✓</div><div class="tx"><b>Para tu operación:</b> <span>responde desde el chat de cada servicio, con el número y el nombre de PorSalud.</span></div></div>
+      </div>
+      <div class="col">
+        <div class="wa-duo">
+          <div>
+            <div class="wa-lb">Usuario</div>
+            <div class="wa">
+              <div class="wa-h"><div class="wl">P</div><div><b>PorSalud</b><small>en línea</small></div></div>
+              <div class="wa-b">
+                <div class="bub">Hola Ana 👋 Comparte tu ubicación para enviarte la grúa 📍</div>
+                <div class="bub me">📍 Ubicación compartida</div>
+                <div class="bub">Tu grúa ya va en camino.<div class="eta">🕒 Llega en <b>18 min</b></div></div>
+                <div class="bub">Califica tu servicio <span class="stars">★★★★★</span></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="wa-lb">Proveedor</div>
+            <div class="wa">
+              <div class="wa-h"><div class="wl">P</div><div><b>PorSalud</b><small>en línea</small></div></div>
+              <div class="wa-b">
+                <div class="bub">🚨 <b>Nuevo servicio</b><br>Grúa · Tegucigalpa<br>A 4,2 km de ti<div class="wa-btn">Aceptar servicio</div></div>
+                <div class="bub me">Aceptar servicio</div>
+                <div class="bub">✅ Asignado a <b>Grúas Reyes</b>. Wip ya está actualizado.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">07</div>
+</section>
+
+<!-- 6 · ASIGNACIÓN INTELIGENTE -->
+<section class="slide">
+  <div class="gridbg"></div>
+  <div class="hdr"><span class="wlogo"></span> · Asignación inteligente</div>
+  <div class="pad">
+    <div class="split" style="align-items:stretch">
+      <div class="col" style="display:flex;flex-direction:column;justify-content:center">
+        <span class="badge">Asignación inteligente</span>
+        <h1 class="d d-lg" style="margin:1.8cqw 0 1.4cqw">El proveedor<br>correcto, en<br><span class="hl">segundos</span></h1>
+        <p class="sub">Wip ofrece cada servicio al proveedor más cercano y disponible. Si no responde, avanza en rondas con notificaciones hasta que alguien lo acepta. Las reglas se configuran por unidad, zona y tipo de servicio.</p>
+        <div class="pills" style="margin-top:1.8cqw">
+          <span class="pill"><span class="dot lime"></span>Disponible</span>
+          <span class="pill"><span class="dot red"></span>En camino</span>
+          <span class="pill"><span class="dot ink"></span>Con usuario</span>
+        </div>
+        <div class="nums-inline" style="margin-top:2.4cqw">
+          <div><div class="stat-num">45s</div><div class="stat-lb">Asignación promedio</div></div>
+          <div><div class="stat-num">78%</div><div class="stat-lb">Aceptación 1ª ronda</div></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="radar">
+          <div class="rgrid"></div>
+          <div class="rlive"><span class="live">En vivo</span></div>
+          <div class="rchip"><div><div class="n">4</div><div class="l">DISP.</div></div><div><div class="n r">3</div><div class="l">CAMINO</div></div><div><div class="n">2</div><div class="l">CLIENTE</div></div></div>
+          <div class="rpin l" style="left:24%;top:30%"><i>GR</i></div>
+          <div class="rpin k" style="left:64%;top:20%"><i>RP</i></div>
+          <div class="rpin r" style="left:80%;top:34%"><i>CM</i></div>
+          <div class="rpin r" style="left:40%;top:56%"><i>DH</i></div>
+          <div class="rpin l" style="left:55%;top:70%"><i>LC</i></div>
+          <div class="rpin k" style="left:74%;top:78%"><i>EQ</i></div>
+          <div class="rpin r" style="left:86%;top:60%"><i>AT</i></div>
+          <div class="rpin l" style="left:30%;top:82%"><i>AL</i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">08</div>
+</section>
+
+<!-- 7 · EVENTOS / MULTISERVICIOS -->
+<section class="slide">
+  <div class="gridbg"></div>
+  <div class="hdr"><span class="wlogo"></span> · Eventos</div>
+  <div class="pad">
+    <span class="badge">Eventos · Varios servicios a la vez</span>
+    <h1 class="d d-lg" style="margin:2cqw 0 1.4cqw">Un siniestro,<br><span class="hl">todos sus servicios</span></h1>
+    <p class="sub" style="max-width:66cqw">Con Crear evento, el call center abre en un solo paso todos los servicios que necesita el usuario. Wip asigna cada uno a su proveedor y todos comparten el mismo evento y el mismo usuario.</p>
+    <div class="flow" style="margin-top:2.4cqw">
+      <div class="fstep"><div class="fn">1</div><div class="ft">Grúa</div><div class="fd">Asignada al proveedor de grúas más cercano.</div></div>
+      <div class="arrow">+</div>
+      <div class="fstep"><div class="fn">2</div><div class="ft">Desplazamiento</div><div class="fd">Para que el usuario siga su camino.</div></div>
+      <div class="arrow">+</div>
+      <div class="fstep"><div class="fn">3</div><div class="ft">Custodia</div><div class="fd">Del vehículo mientras se resuelve el caso.</div></div>
+      <div class="arrow">=</div>
+      <div class="fstep" style="background:var(--ink);border-color:var(--ink)"><div class="fn" style="background:var(--lime);color:var(--ink)">E</div><div class="ft" style="color:#fff">Evento E26-1008</div><div class="fd" style="color:#C7CCD6">Cada servicio con su estado, en una sola vista.</div></div>
+    </div>
+    <div class="note"><b>Las combinaciones las define PorSalud,</b> y sirven igual para las unidades que sume después, por ejemplo médico a domicilio y ambulancia en rescate médico.</div>
+  </div>
+  <div class="pg">09</div>
+</section>
+
+<!-- 9 · RED DE PROVEEDORES -->
+<section class="slide">
+  <div class="gridbg"></div>
+  <div class="hdr"><span class="wlogo"></span> · Red de proveedores</div>
+  <div class="pad">
+    <span class="badge">Red de proveedores</span>
+    <h1 class="d d-lg" style="margin:2cqw 0 1.4cqw">Tu red, operando<br><span class="hl">con las mismas reglas</span></h1>
+    <p class="sub" style="max-width:66cqw">Cada proveedor tiene su perfil en Wip y sus técnicos trabajan desde la app. PorSalud ve en vivo qué hace cada uno y con qué resultado.</p>
+    <div class="tri" style="flex:none;margin-top:2.2cqw;grid-template-columns:repeat(4,1fr);gap:1.4cqw">
+      <div class="soft-card"><div style="font-size:2.11cqw">📱</div><div class="icard-t" style="margin-top:1cqw;font-size:1.5cqw">App en campo</div><div class="icard-d">Toma el servicio, navega, reporta estados y novedades.</div></div>
+      <div class="soft-card"><div style="font-size:2.11cqw">📷</div><div class="icard-t" style="margin-top:1cqw;font-size:1.5cqw">Evidencias</div><div class="icard-d">Fotos, firmas y documentos en cada etapa del servicio.</div></div>
+      <div class="soft-card"><div style="font-size:2.11cqw">💲</div><div class="icard-t" style="margin-top:1cqw;font-size:1.5cqw">Tarifas automáticas</div><div class="icard-d">El valor de cada servicio se calcula con el convenio.</div></div>
+      <div class="soft-card"><div style="font-size:2.11cqw">⭐</div><div class="icard-t" style="margin-top:1cqw;font-size:1.5cqw">Desempeño</div><div class="icard-d">Cumplimiento, tiempos y calificación de cada proveedor.</div></div>
+    </div>
+    <div class="note"><b>El servicio puede no avanzar si falta evidencia,</b> según la unidad y el tipo de servicio.</div>
+  </div>
+  <div class="pg">10</div>
+</section>
+
+<!-- 10 · REPORTES -->
+<section class="slide">
+  <div class="gridbg"></div>
+  <div class="hdr"><span class="wlogo"></span> · Dashboard</div>
+  <div class="pad">
+    <span class="badge">Dashboard y reportes</span>
+    <h1 class="d d-lg" style="margin:1.6cqw 0 .8cqw">Toda la operación, <span class="hl">en un solo tablero</span></h1>
+    <p class="sub" style="max-width:none;font-size:1.35cqw">Métricas en tiempo real con filtros por unidad, tipo de servicio, proveedor, ciudad y fecha. Todo exportable.</p>
+    <div class="dash-shot">
+      <div class="bbar"><div class="tl"><i></i><i></i><i></i></div><div class="url">🔒 dashboard.wiptool.com</div><span class="live">En vivo</span></div>
+      <img src="/cotizaciones/porsalud01/img/graficas-tipo-servicio.png" alt="Gráficas de Wip: análisis por tipo de servicio, tipos por periodo, distribución por tipo y top servicios">
+    </div>
+  </div>
+  <div class="pg">11</div>
+</section>
+
+<!-- 12 · IMPLEMENTACIÓN -->
+<section class="slide">
+  <div class="gridbg"></div>
+  <div class="hdr"><span class="wlogo"></span> · Implementación</div>
+  <div class="pad">
+    <span class="badge">Plan de implementación</span>
+    <h1 class="d d-lg" style="margin:1.6cqw 0 .6cqw">De la firma <span class="hl">al go live</span></h1>
+    <p class="wk-note">Las fechas exactas las acordamos con PorSalud al firmar el contrato.</p>
+    <div class="steps impl" style="margin-top:1.6cqw">
+      <div class="step"><div class="sn">1</div><div class="sw">Antes de empezar</div><div class="st">Contrato y pago</div><div class="sd">Revisión y firma del contrato, y pago del setup con la capacitación presencial.</div></div>
+      <div class="step"><div class="sn">2</div><div class="sw">Semana 1 · Virtual</div><div class="st">Parametrización</div><div class="sd">Creamos la cuenta y configuramos tarifas automáticas, perfiles, unidades de negocio, formularios y tipos de servicio.</div></div>
+      <div class="step" style="background:var(--ink)"><div class="sn">3</div><div class="sw" style="color:var(--lime)">Semana 2 · En sitio</div><div class="st" style="color:#fff">Capacitación presencial</div><div class="sd" style="color:#C7CCD6">Call center, operaciones y todo el equipo que usa Wip. Luego proveedores, también en sitio, con servicios de prueba.</div></div>
+      <div class="step" style="background:var(--lime)"><div class="sn" style="background:var(--ink);color:var(--lime)">4</div><div class="sw" style="color:var(--ink)">En sitio</div><div class="st">¡Go live! 🎉</div><div class="sd" style="color:var(--ink)">Acompañamos el inicio de la operación, resolvemos dudas, recibimos feedback y mejoramos el proceso.</div></div>
+      <div class="step"><div class="sn">5</div><div class="sw">Siempre</div><div class="st">Soporte continuo</div><div class="sd">Soporte virtual, Wip Academy y todo lo que tu operación requiera.</div></div>
+    </div>
+    <div class="grow-strip">
+      <span class="k">Resultado</span>
+      <span class="t">Todo el ecosistema de PorSalud queda capacitado: <b>call center, operaciones y red de proveedores</b>, operando en Wip desde el primer día.</span>
+    </div>
+  </div>
+  <div class="pg">12</div>
+</section>
+
+<!-- 13 · SEGURIDAD -->
+<section class="slide">
+  <div class="gridbg"></div>
+  <div class="hdr"><span class="wlogo"></span> · Seguridad</div>
+  <div class="pad">
+    <span class="badge">Seguridad y acompañamiento</span>
+    <h1 class="d d-lg" style="margin:2cqw 0 1.6cqw">Datos críticos,<br><span class="hl">respaldo empresarial</span></h1>
+    <div class="tri" style="flex:none;grid-template-columns:repeat(2,1fr);gap:1.6cqw">
+      <div class="soft-card" style="padding:2cqw"><div class="icard-t" style="font-size:1.58cqw">☁ Infraestructura en nube certificada</div><div class="icard-d">AWS / Azure DevOps, proveedores con ISO 27001 y SOC 1/2/3, con alta disponibilidad y escalabilidad.</div></div>
+      <div class="soft-card" style="padding:2cqw"><div class="icard-t" style="font-size:1.58cqw">🛡 Plan de continuidad (BCP)</div><div class="icard-d">Protocolos definidos ante escenarios críticos para que la operación de PorSalud no se detenga.</div></div>
+      <div class="soft-card" style="padding:2cqw"><div class="icard-t" style="font-size:1.58cqw">◎ Onboarding guiado</div><div class="icard-d">Capacitamos a tu equipo, proveedores y técnicos en campo, y parametrizamos según tu operación.</div></div>
+      <div class="soft-card" style="padding:2cqw"><div class="icard-t" style="font-size:1.58cqw">♟ Account Manager dedicado</div><div class="icard-d">Un responsable directo de tu cuenta, desde la implementación hasta la operación diaria.</div></div>
+    </div>
+    <div class="note"><b>✓ Soporte técnico 24/7 para fallas</b> &nbsp;&nbsp; <b>✓ Soporte operativo 8am a 5pm (COL)</b></div>
+  </div>
+  <div class="pg">13</div>
+</section>
+
+<!-- 14 · INVERSIÓN -->
+<section class="slide">
+  <div class="gridbg"></div>
+  <div class="hdr"><span class="wlogo"></span> · Inversión</div>
+  <div class="pad">
+    <span class="badge">Inversión</span>
+    <h1 class="d d-lg" style="margin:1.2cqw 0 .4cqw">Un plan <span class="hl">a tu medida</span></h1>
+    <p class="sub" style="max-width:none;margin-bottom:.7cqw">Mientras más crece tu operación, menos pagas por servicio. Estos son los planes por volumen de Wip.</p>
+    <table class="ptbl">
+      <thead><tr><th>Servicios / mes</th><th>Plan mensual</th><th>Valor por servicio adicional</th><th>Proveedores en la red</th></tr></thead>
+      <tbody>
+        <tr><td>500</td><td>US$625</td><td class="u">US$1.25</td><td class="u">150</td></tr>
+        <tr><td>1.200</td><td>US$1.248</td><td class="u">US$1.04</td><td class="u">350</td></tr>
+        <tr><td>2.000</td><td>US$1.860</td><td class="u">US$0.93</td><td>Ilimitados</td></tr>
+        <tr><td>4.000</td><td>US$3.320</td><td class="u">US$0.83</td><td>Ilimitados</td></tr>
+      </tbody>
+    </table>
+    <div class="grow-strip" style="margin-top:.9cqw;padding:.9cqw 1.8cqw">
+      <span class="k">Incluido para PorSalud</span>
+      <span class="t"><b>Proveedores ilimitados en la red durante dos años</b> y <b>1 integración con otro software</b>, en cualquier plan. Si se requieren más integraciones, quedan sujetas a análisis técnico.</span>
+    </div>
+    <div class="setup-card">
+      <div class="l">
+        <div class="st">Setup y capacitación presencial</div>
+        <div class="sd">Pago único · kickoff y capacitación presencial en sitio con el equipo de PorSalud.</div>
+      </div>
+      <div class="sp">US$2.000<small>Pago único</small></div>
+    </div>
+    <div class="note" style="margin-top:.8cqw;padding-top:.8cqw;font-size:1.02cqw">Todos los planes incluyen WhatsApp integrado, asignación inteligente, soporte operativo y soporte técnico. <b>Incluidas funcionalidades IA (Wipi) por 1 año.</b></div>
+    <div class="note" style="margin-top:.3cqw;padding-top:0;border-top:none;font-size:.82cqw">*Los desarrollos incluidos en la propuesta por Wip están ligados a una permanencia de un año.</div>
+    <div class="note" style="margin-top:.3cqw;padding-top:0;border-top:none;font-size:.82cqw">*Los impuestos no están incluidos.</div>
+  </div>
+  <div class="pg">14</div>
+</section>
+
+<!-- 15 · PRÓXIMOS PASOS -->
+<section class="slide">
+  <div class="gridbg"></div>
+  <div class="hdr"><span class="wlogo"></span> · Cierre</div>
+  <div class="pad">
+    <span class="badge">Cierre</span>
+    <h1 class="d d-lg" style="margin:1.6cqw 0 0">Próximos <span class="hl">pasos</span></h1>
+    <div class="nx-steps">
+      <div class="nx"><div class="nx-n">01</div><div class="nx-t">Confirmación interna</div><div class="nx-d">PorSalud revisa la propuesta con su equipo y nos comparte sus comentarios.</div></div>
+      <div class="nx"><div class="nx-n">02</div><div class="nx-t">Contrato y pago</div><div class="nx-d">Firmamos el contrato y se realiza el pago del setup con la capacitación presencial.</div></div>
+      <div class="nx hi"><div class="nx-n">03</div><div class="nx-t">Arranca la implementación</div><div class="nx-d">Agendamos la semana de parametrización y la visita presencial del go live.</div></div>
+    </div>
+    <div class="cta2">
+      <div class="cta2-tx">
+        <div class="cta2-e">Wip × PorSalud</div>
+        <p>Tu call center inteligente</p>
+        <div class="cta2-s">Operación optimizada desde el primer día: menos llamadas, menos errores y más rapidez en toda la gestión.</div>
+      </div>
+      <a class="cta2-btn" href="https://api.whatsapp.com/send?phone=+573005124111&text=Hola,%20quiero%20avanzar%20con%20la%20propuesta%20de%20Wip%20para%20PorSalud" target="_blank">Escríbenos por WhatsApp <b>→</b></a>
+    </div>
+  </div>
+  <div class="pg">15</div>
+</section>
+
+<!-- 16 · NOSOTROS -->
+<section class="slide">
+  <div class="gridbg"></div>
+  <div class="hdr"><span class="wlogo"></span> · Nosotros</div>
+  <div class="pad">
+    <span class="badge">Nosotros</span>
+    <h1 class="d d-lg" style="margin:1.6cqw 0 0">Operamos donde <span class="hl">otros no llegan</span></h1>
+    <div class="ab-stats">
+      <div class="ab"><div class="ab-n"><span>+4M</span></div><div class="ab-l">servicios prestados en Wip</div></div>
+      <div class="ab"><div class="ab-n">Presencia en Latam</div><div class="ab-l">Hecho en Colombia, operando en la región</div><div class="pflags"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/co.svg" alt="Colombia" title="Colombia"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/hn.svg" alt="Honduras" title="Honduras"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/gt.svg" alt="Guatemala" title="Guatemala"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/do.svg" alt="República Dominicana" title="República Dominicana"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/mx.svg" alt="México" title="México"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/ec.svg" alt="Ecuador" title="Ecuador"><img src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/1x1/cl.svg" alt="Chile" title="Chile"></div></div>
+      <div class="ab"><div class="ab-n">Forbes</div><div class="ab-l">30 Promesas 2023 · 100 Mejores Startups 2022</div></div>
+    </div>
+    <div class="eyebrow" style="margin-top:3.2cqw;margin-bottom:1cqw">Confían en nosotros</div>
+    <div class="ab-logos">
+      <div><img src="/cotizaciones/porsalud01/img/auxilia.png" alt="Auxilia"></div>
+      <div class="bol"><img loading="lazy" decoding="async" src="/img/constructora-bolivar-c6e23b25.png" alt="Constructora Bolívar"></div>
+      <div><img loading="lazy" decoding="async" src="/img/finanzauto-9855c494.png" alt="Finanzauto"></div>
+      <div><img loading="lazy" decoding="async" src="/img/southbridge-insurance-9338c451.png" alt="Southbridge Insurance"></div>
+    </div>
+    <div class="ab-contact">
+      <span class="wlogo ab-logo" role="img" aria-label="Wip"></span>
+      <div><span>Contacto</span>+57 300 512 4111</div>
+      <div><span>Web</span>wiptool.com</div>
+      <div><span>Instagram</span>@wip.tool</div>
+      <div><span>Correo</span>comercial@wiptool.com</div>
+    </div>
+  </div>
+  <div class="pg">16</div>
+</section>
+
+</div>
+</body>
+</html>
