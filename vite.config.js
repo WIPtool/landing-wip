@@ -70,6 +70,10 @@ function cleanUrlsDev() {
           req.url = '/cotizaciones/AguaMontana/';
         } else if (req.url === '/inversion/onepager') {
           req.url = '/inversion/onepager/';
+        } else if (req.url === '/informe-asistencias-latam' || req.url.startsWith('/informe-asistencias-latam?')) {
+          req.url = '/informe-asistencias-latam/' + req.url.slice('/informe-asistencias-latam'.length);
+        } else if (req.url === '/informes/panorama-2026' || req.url.startsWith('/informes/panorama-2026?')) {
+          req.url = '/informes/panorama-2026/' + req.url.slice('/informes/panorama-2026'.length);
         } else if (req.url === '/informeFixit/WipIA') {
           req.url = '/informeFixit/WipIA/';
         } else if (req.url === '/informeWip/Prelegal') {
@@ -111,6 +115,8 @@ export default defineConfig({
         cotizacionesEcoguardian: resolve(__dirname, 'cotizaciones/Ecoguardian/index.html'),
         cotizacionesAguaMontana: resolve(__dirname, 'cotizaciones/AguaMontana/index.html'),
         inversionOnepager: resolve(__dirname, 'inversion/onepager/index.html'),
+        informeAsistenciasLatam: resolve(__dirname, 'informe-asistencias-latam/index.html'),
+        informesPanorama2026: resolve(__dirname, 'informes/panorama-2026/index.html'),
         informeFixitWipIA: resolve(__dirname, 'informeFixit/WipIA/index.html'),
         informeWipAviseAsistencia: resolve(__dirname, 'informeWip/AviseAsistencia/index.html'),
         informeWipPrelegal: resolve(__dirname, 'informeWip/Prelegal/index.html'),

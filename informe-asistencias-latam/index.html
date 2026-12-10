@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panorama de las asistencias en LATAM 2026 | Informe Wip</title>
+<meta name="description" content="Informe gratuito con datos reales de la operación de asistencias en LATAM: horas pico, tiempos de llegada, cancelaciones y temporada de diciembre. Descárgalo con tu correo corporativo.">
+<link rel="canonical" href="https://www.wiptool.com/informe-asistencias-latam">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.wiptool.com/informe-asistencias-latam">
+<meta property="og:title" content="Panorama de las asistencias en LATAM 2026">
+<meta property="og:description" content="Datos reales de la operación de asistencias: a qué hora se piden, cuánto se demoran y qué pasa en diciembre. Informe gratuito de Wip.">
+<meta property="og:image" content="https://www.wiptool.com/img/informes/panorama-2026-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+(function(){var e=null,tz='';try{e=JSON.parse(localStorage.getItem('wip_consent')||'null');}catch(x){}try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(x){}
+var eu=/^Europe.|^Atlantic.(Canary|Madeira|Azores|Reykjavik|Faroe)/.test(tz),s=e&&e.estado?e.estado:(eu?'denied':'granted');
+window.wipConsent={estado:s,eu:eu,elegido:!!(e&&e.estado)};
+gtag('consent','default',{ad_storage:s,analytics_storage:s,ad_user_data:s,ad_personalization:s,wait_for_update:500});})();
+!function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
+if(location.hostname==='www.wiptool.com'){
+gtag('js', new Date());
+gtag('config', 'G-2ZX12K09EW');
+if(window.wipConsent&&window.wipConsent.estado==='denied')fbq('consent','revoke');
+fbq('init','7944401458963798');
+fbq('track','PageView');
+(function(){var l=false;function load(){if(l)return;l=true;
+var a=document.createElement('script');a.src='https://www.googletagmanager.com/gtag/js?id=G-2ZX12K09EW';a.async=true;document.head.appendChild(a);
+var b=document.createElement('script');b.src='https://connect.facebook.net/en_US/fbevents.js';b.async=true;document.head.appendChild(b);}
+['pointerdown','keydown','scroll','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true});});
+window.addEventListener('load',function(){if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:3000});}else{setTimeout(load,1500);}});})();
+}
+</script>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/inter-latin.woff2') format('woff2')}
+@font-face{font-family:'Satoshi';font-weight:900;font-display:swap;src:url('/fonts/satoshi-900.woff2') format('woff2')}
+:root{--navy:#161D31;--navy-soft:#4A5168;--lime:#dbff57;--lime-text:#5d7a00;--bg:#F5F6F8;--line:#E3E6EC;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--navy);background:var(--bg);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{padding:18px 0}
+header img{height:30px;width:auto;display:block}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start;padding:28px 0 56px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lime-text);margin-bottom:12px}
+h1{font-family:'Satoshi','Inter',sans-serif;font-weight:900;font-size:clamp(32px,4.6vw,50px);line-height:1.04;letter-spacing:-.02em}
+.lead{font-size:18px;color:var(--navy-soft);margin-top:16px;max-width:560px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.stat{background:var(--navy);color:#fff;border-radius:18px;padding:16px}
+.stat b{display:block;font-family:'Satoshi','Inter',sans-serif;font-size:28px;line-height:1;color:var(--lime)}
+.stat span{display:block;font-size:13px;color:#C9CEDA;margin-top:8px;line-height:1.35}
+.inside{margin-top:28px}
+.inside h2{font-size:18px;font-weight:800}
+.inside ul{list-style:none;margin-top:10px;display:grid;gap:8px}
+.inside li{padding-left:28px;position:relative;font-size:15.5px;color:var(--navy-soft)}
+.inside li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--lime)}
+.cover{margin-top:28px;max-width:300px;border-radius:12px;box-shadow:0 18px 40px rgba(22,29,49,.18);display:block}
+.lead-form{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(22,29,49,.07);padding:clamp(22px,3.4vw,32px);display:flex;flex-direction:column;gap:14px;position:sticky;top:20px}
+.lead-form h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.lead-form>p{font-size:14.5px;color:var(--navy-soft);margin-top:-6px}
+.field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--navy)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--navy)}
+.star{color:#c0392b}
+.hint{font-size:12.5px;color:var(--navy-soft);margin-top:5px}
+.consent{display:flex;gap:10px;font-size:13px;color:var(--navy-soft);align-items:flex-start}
+.consent input{margin-top:3px;width:16px;height:16px;flex:none}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:15.5px;font-weight:700;padding:15px 22px;border-radius:999px;border:0;cursor:pointer;background:var(--lime);color:var(--navy);text-decoration:none}
+.btn[disabled]{opacity:.7;cursor:default}
+.form-error{background:#fff2f2;border:1px solid #ffd0d0;border-radius:14px;padding:12px 16px;font-size:14px;color:#8a2d2d}
+.form-ok{background:#f3fbd9;border:1px solid #dcefb6;border-radius:22px;padding:28px;text-align:center}
+.form-ok h2{font-size:22px;font-weight:800}
+.form-ok p{margin:8px 0 18px;color:var(--navy-soft)}
+.form-ok .demo{display:block;margin-top:14px;font-size:14px;font-weight:600}
+.solo-movil{display:none}
+@media(max-width:880px){.solo-movil{display:inline-flex}}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--navy-soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:880px){.hero{grid-template-columns:1fr;gap:32px}.lead-form{position:static}.stats{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:520px){.stats{grid-template-columns:1fr}.stat b{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/" aria-label="Wip, ir al inicio"><img src="/img/informes/wip-logo.png" alt="Wip" height="30"></a></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Informe gratuito · Noviembre 2026</span>
+      <h1>Panorama de las asistencias en LATAM 2026</h1>
+      <p class="lead">Para gerentes de aseguradoras y empresas de asistencia. Los datos reales de la operación de asistencias en la región muestran dónde se cumple y dónde no la promesa al asegurado, cuándo se rompe la operación y qué exige la temporada.</p>
+      <a class="btn solo-movil" href="#informe-form" style="margin-top:20px">Descargar el informe gratis</a>
+      <div class="stats">
+        <div class="stat"><b>x2</b><span>la espera de una grúa de madrugada frente a la tarde</span></div>
+        <div class="stat"><b>Casi 4/10</b><span>grúas inmediatas llegan en una hora o menos</span></div>
+        <div class="stat"><b>+68 %</b><span>de demanda vial el lunes antes de Navidad de 2025</span></div>
+      </div>
+      <div class="inside">
+        <h2>Qué vas a encontrar</h2>
+        <ul>
+          <li>Cómo se reparte la demanda entre vial, jurídica, salud, mascotas, hogar y beneficios</li>
+          <li>Las horas y los días en que entra la demanda, incluida la noche</li>
+          <li>Cuánto tarda en llegar una grúa y por qué la madrugada duplica la espera</li>
+          <li>Cuándo se cancelan más servicios y qué lo reduce</li>
+          <li>Cómo se comporta diciembre y qué tanto depende la calidad de la red de proveedores</li>
+          <li>Qué mejora cuando la operación corre en Wip y los módulos que resuelven cada problema</li>
+        </ul>
+      </div>
+      <img class="cover" src="/img/informes/panorama-2026-portada.png" alt="Portada del informe Panorama de las asistencias en LATAM 2026" width="794" height="1123" loading="lazy">
+    </div>
+    <div>
+      <form class="lead-form" id="informe-form" novalidate>
+        <h2>Descarga el informe</h2>
+        <p>Gratis, en PDF. Lo enviamos solo a correos corporativos.</p>
+        <div class="hp-field" aria-hidden="true"><label>No llenar este campo <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></div>
+        <div class="field">
+          <label for="i-nombre">Nombre completo <span class="star">*</span></label>
+          <input id="i-nombre" name="nombre" type="text" autocomplete="name" placeholder="Nombre completo" required>
+        </div>
+        <div class="field">
+          <label for="i-email">Correo corporativo <span class="star">*</span></label>
+          <input id="i-email" name="email" type="email" autocomplete="email" placeholder="nombre@empresa.com" required>
+          <p class="hint">No aceptamos Gmail, Hotmail, Outlook ni Yahoo.</p>
+        </div>
+        <div class="field">
+          <label for="i-empresa">Empresa <span class="star">*</span></label>
+          <input id="i-empresa" name="empresa" type="text" autocomplete="organization" placeholder="Nombre de la empresa" required>
+        </div>
+        <div class="field">
+          <label for="i-tipo">Tu empresa es <span class="star">*</span></label>
+          <select id="i-tipo" name="tipo" required>
+            <option value="">Selecciona una opción</option>
+            <option>Aseguradora</option>
+            <option>Empresa de asistencia</option>
+            <option>Proveedor de asistencia (grúas, técnicos, abogados, médicos)</option>
+            <option>Banco, retail u otra empresa que ofrece asistencias</option>
+            <option>Otra</option>
+          </select>
+        </div>
+        <label class="consent"><input type="checkbox" name="acepto" required><span>Acepto la <a href="/politica-privacidad" target="_blank" rel="noopener">Política de privacidad y tratamiento de datos</a> y recibir comunicaciones de Wip.</span></label>
+        <div class="form-error" id="informe-error" role="alert" hidden></div>
+        <button class="btn" type="submit">Descargar informe</button>
+      </form>
+      <div class="form-ok" id="informe-ok" role="status" hidden>
+        <h2>¡Listo! Tu informe está disponible</h2>
+        <p>Gracias por tu interés. Te llevamos al informe interactivo; también puedes descargarlo en PDF.</p>
+        <a class="btn" id="informe-digital" href="#" style="display:none">Abrir el informe</a>
+        <a class="btn" id="informe-download" href="#" download>Descargar PDF</a>
+        <a class="demo" href="/contacto?utm_source=informe&amp;utm_medium=web&amp;utm_campaign=panorama-2026">¿Quieres este análisis con los datos de tu operación? Agenda una demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Wip · wiptool.com</span><span><a href="/politica-privacidad">Política de privacidad</a> · <a href="/terminos-condiciones">Términos</a></span></div></footer>
+<script>
+(function(){
+  var f=document.getElementById('informe-form');
+  var ok=document.getElementById('informe-ok');
+  var err=document.getElementById('informe-error');
+  var dl=document.getElementById('informe-download');
+  var personales=/@(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|me|mac|aol|protonmail|proton|gmx|mail|zoho|yandex|tutanota|hey)\./i;
+  function showError(html){ err.hidden=false; err.innerHTML=html; }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    err.hidden=true;
+    if(!f.checkValidity()){ f.reportValidity(); return; }
+    if(personales.test(f.email.value)){ showError('Usa tu correo corporativo (el de tu empresa) para descargar el informe.'); f.email.focus(); return; }
+    var btn=f.querySelector('button[type=submit]');
+    var data={}; new FormData(f).forEach(function(v,k){data[k]=v;});
+    data.event_id='ev-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10); data.page=location.href; data.cookies=(window.wipConsent||{}).estado||'granted';
+    data.acepto=f.acepto.checked;
+    try{ var q=new URLSearchParams(location.search); ['utm_source','utm_medium','utm_content','utm_campaign'].forEach(function(k){ if(q.get(k)) data[k]=q.get(k); }); }catch(x){}
+    btn.disabled=true; btn.textContent='Enviando…';
+    fetch('/api/informe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
+      .then(function(res){
+        if(!res.ok && res.j && res.j.error==='corporativo'){ var c=new Error('corp'); c.corp=true; throw c; }
+        if(!res.ok||!res.j.url) throw new Error('http');
+        dl.href=res.j.url;
+        var dg=document.getElementById('informe-digital');
+        if(res.j.digital){ dg.href=res.j.digital; dg.style.display=""; dl.className='demo'; setTimeout(function(){ location.href=res.j.digital; },900); }
+        f.hidden=true; ok.hidden=false;
+        ok.scrollIntoView({behavior:'smooth',block:'center'});
+        if(window.gtag){ gtag('event','informe_descarga',{informe:'panorama-2026'}); gtag('event','generate_lead',{lead_source:'informe'}); }
+        if(window.fbq) fbq('track','Lead',{content_name:'informe',content_category:'panorama-asistencias-latam-2026'},{eventID:data.event_id});
+      })
+      .catch(function(x){
+        btn.disabled=false; btn.textContent='Descargar informe';
+        showError(x&&x.corp?'Usa tu correo corporativo (el de tu empresa) para descargar el informe.':'No pudimos procesar tu solicitud. Inténtalo de nuevo o escríbenos a <a href="mailto:comercial@wiptool.com">comercial@wiptool.com</a>.');
+      });
+  });
+})();
+</script>
+<script src="/js/consentimiento.js" defer></script>
+</body>
+</html>
