@@ -191,6 +191,45 @@ footer a{color:#C9CEDA}
 }
 @media (max-width:520px){.mods{grid-template-columns:1fr}.hero{padding:52px 0 48px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* edición completa */
+.h3{font-family:var(--display);font-weight:900;font-size:20px}
+.tbw{overflow-x:auto;margin-top:12px;-webkit-overflow-scrolling:touch}
+table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.tb th,.tb td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tb th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.tb tr:last-child td{border-bottom:0}
+.tb td b{font-family:var(--display);font-weight:900}
+.tb .alto{color:var(--red);font-weight:700}
+.tend td:last-child{color:var(--lime-text);font-weight:700}
+.tend .i{font-family:var(--display);font-weight:900;color:var(--lime-text);margin-right:8px}
+.tend a{color:var(--ink)}
+.preg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.preg a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;font-weight:600;text-decoration:none;transition:border-color .15s}
+.preg a:hover{border-color:var(--ink)}
+.preg a span{display:block;font-size:12.5px;color:var(--lime-text);font-weight:800;margin-bottom:4px}
+.ger{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--lime-deep);border-radius:16px;padding:18px 20px;font-size:15px;color:var(--ink-soft)}
+.ger .t{display:block;font-family:var(--display);font-weight:900;font-size:16px;margin-bottom:8px;color:var(--ink)}
+.ger ul{padding-left:18px;display:grid;gap:7px}
+.ger p+p{margin-top:8px}
+.ger .fu{font-size:12.5px;color:var(--muted);margin-top:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+.tabs button{all:unset;cursor:pointer;font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mes.dow{grid-template-columns:repeat(7,1fr);height:180px}
+.dias{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.dia{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.dia .f{font-size:13px;font-weight:700;color:var(--muted)}
+.dia .n{font-family:var(--display);font-weight:900;font-size:21px;margin:6px 0 4px;color:var(--lime-text)}
+.dia .n.dn{color:#7C86A3}
+.dia p{font-size:13.5px;color:var(--gray)}
+.cuatro{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
+.cuatro .ger ul{padding-left:18px}
+.tuyo{margin-top:22px;background:rgba(255,255,255,.06);border:1px solid rgba(219,255,87,.45);border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.tuyo h3{font-family:var(--display);font-weight:900;font-size:21px;color:var(--lime-2)}
+.tuyo p{color:#D7DBE5;font-size:15px;margin-top:6px}
+@media (max-width:860px){.preg,.dias{grid-template-columns:1fr 1fr}.cuatro,.tuyo{grid-template-columns:1fr}}
+@media (max-width:520px){.preg{grid-template-columns:1fr}.dia .n{font-size:17px;white-space:nowrap}.dia{padding:14px 12px}}
 </style>
 </head>
 <body>
@@ -206,7 +245,7 @@ footer a{color:#C9CEDA}
 
 <section class="hero">
   <div class="wrap">
-    <span class="badge">Informe Wip · Noviembre 2026</span>
+    <span class="badge">Informe Wip · Edición completa · Noviembre 2026</span>
     <h1>Panorama de las asistencias en LATAM 2026</h1>
     <p class="reg">Colombia, Centroamérica y el Caribe · Para aseguradoras y empresas de asistencia</p>
     <p class="lead">Lo que muestra la operación real de asistencias en la región, y qué cambia cuando la operación corre en Wip.</p>
@@ -222,19 +261,49 @@ footer a{color:#C9CEDA}
 <nav class="toc wrap" aria-label="Capítulos">
   <h2>En este informe</h2>
   <ol>
+    <li><a href="#resumen" data-t="indice-resumen"><span>00</span>Resumen para la gerencia</a></li>
     <li><a href="#llegada" data-t="indice-llegada"><span>01</span>La llegada</a></li>
-    <li><a href="#noche" data-t="indice-noche"><span>02</span>La noche</a></li>
+    <li><a href="#noche" data-t="indice-noche"><span>02</span>La noche y la semana</a></li>
     <li><a href="#cancelaciones" data-t="indice-cancelaciones"><span>03</span>Cancelaciones</a></li>
     <li><a href="#verticales" data-t="indice-verticales"><span>04</span>Nuevas verticales</a></li>
-    <li><a href="#temporada" data-t="indice-temporada"><span>05</span>Temporada</a></li>
+    <li><a href="#temporada" data-t="indice-temporada"><span>05</span>Temporada 2026 y 2027</a></li>
     <li><a href="#red" data-t="indice-red"><span>06</span>Tu red de proveedores</a></li>
     <li><a href="#resultados" data-t="indice-resultados"><span>07</span>Resultados con Wip</a></li>
-    <li><a href="#modulos" data-t="indice-modulos"><span>08</span>Módulos Wip</a></li>
-    <li><a href="#siguiente" data-t="indice-siguiente"><span>09</span>Siguiente paso</a></li>
+    <li><a href="#comite" data-t="indice-comite"><span>08</span>Qué llevar al comité</a></li>
+    <li><a href="#modulos" data-t="indice-modulos"><span>09</span>Módulos Wip</a></li>
+    <li><a href="#siguiente" data-t="indice-siguiente"><span>10</span>Siguiente paso</a></li>
   </ol>
 </nav>
 
 <main>
+<section class="cap wrap" id="resumen" data-sec="resumen">
+  <div class="num">00 · Resumen para la gerencia</div>
+  <h2>Siete tendencias y lo que significan</h2>
+  <p class="sub">Cada capítulo responde una pregunta que hoy se discute en las aseguradoras y empresas de asistencia de la región.</p>
+  <div class="preg rv">
+    <a href="#llegada" data-t="pregunta-llegada"><span>01 · Tiempos</span>¿Se está cumpliendo la promesa de tiempo al asegurado?</a>
+    <a href="#noche" data-t="pregunta-noche"><span>02 · Horas y días</span>¿En qué horas y días se concentra el riesgo?</a>
+    <a href="#temporada" data-t="pregunta-temporada"><span>05 · Temporada</span>¿Cuánta capacidad exige la temporada y cuándo sobra?</a>
+    <a href="#cancelaciones" data-t="pregunta-cancelaciones"><span>03 · Cancelaciones</span>¿Cuándo se pierden los servicios?</a>
+    <a href="#red" data-t="pregunta-red"><span>06 · Red</span>¿Qué tan concentrada está la prestación en terceros?</a>
+    <a href="#comite" data-t="pregunta-comite"><span>08 · Comité</span>¿Qué indicadores conviene seguir en comité?</a>
+  </div>
+  <div class="card rv" style="margin-top:22px">
+    <div class="tbw" style="margin-top:0"><table class="tb tend">
+      <thead><tr><th>Lo que muestran los datos</th><th>Por qué importa</th><th>Decisión que habilita</th></tr></thead>
+      <tbody>
+        <tr><td><span class="i">01</span><a href="#llegada" data-t="resumen-llegada">Solo 4 de cada 10 grúas inmediatas llegan en una hora o menos. La mitad tarda cerca de 90 minutos.</a></td><td>Si la promesa es "una hora", se incumple la mayoría de las veces.</td><td>Revisar el tiempo que se promete y los ANS con la red.</td></tr>
+        <tr><td><span class="i">02</span><a href="#llegada" data-t="resumen-llegada">De 2 a 4 a. m. la grúa tarda más del doble que en la tarde.</a></td><td>El mayor riesgo está en la franja que menos se mide.</td><td>Medir y pactar ANS por franja.</td></tr>
+        <tr><td><span class="i">03</span><a href="#noche" data-t="resumen-noche">Casi 1 de cada 5 asistencias entra de noche; en vial y jurídica, casi 1 de cada 4.</a></td><td>La noche es parte estable de la operación crítica.</td><td>Dimensionar call y red nocturna con datos.</td></tr>
+        <tr><td><span class="i">04</span><a href="#cancelaciones" data-t="resumen-cancelaciones">La cancelación vial se duplica de noche. En hogar y mascotas "para ya" se cancela cerca de 1 de cada 5.</a></td><td>Cada cancelación es un asegurado sin su servicio.</td><td>Seguimiento nocturno y cita por defecto.</td></tr>
+        <tr><td><span class="i">05</span><a href="#temporada" data-t="resumen-temporada">Diciembre está entre los meses más altos en vial, con días de +45 % a +70 %. Enero y febrero caen.</a></td><td>La capacidad que falta en diciembre sobra en enero.</td><td>Plan de temporada y renegociación en el valle.</td></tr>
+        <tr><td><span class="i">06</span><a href="#verticales" data-t="resumen-verticales">La demanda se diversifica hacia salud, mascotas, hogar y beneficios.</a></td><td>Más contacto con el asegurado y redes distintas.</td><td>Mismos indicadores que en vial.</td></tr>
+        <tr><td><span class="i">07</span><a href="#red" data-t="resumen-red">Cerca de la mitad la presta un proveedor externo, con brechas de hasta 3 veces.</a></td><td>La calidad depende de terceros.</td><td>Medir y asignar por desempeño.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
 <section class="cap wrap" id="llegada" data-sec="llegada">
   <div class="num">01 · La llegada</div>
   <h2>Solo 4 de cada 10 grúas llegan en una hora</h2>
@@ -255,6 +324,37 @@ footer a{color:#C9CEDA}
       <div class="stat"><div class="n">-30 %</div><p>de tiempo de llegada cuando el servicio lo presta un proveedor conectado en Wip.</p></div>
     </div>
   </div>
+  <div class="card rv" style="margin-top:22px">
+    <h3 class="h3">¿Se está cumpliendo la promesa? Tiempos reales por vertical</h3>
+    <p class="sm" style="margin-top:6px">Servicios inmediatos finalizados en 2026. Llegada: desde que se crea el servicio hasta que el técnico marca que está en el sitio.</p>
+    <div class="tbw"><table class="tb">
+      <thead><tr><th>Vertical</th><th>25 % más rápido</th><th>Mediana</th><th>25 % más lento desde</th><th>En 1 h o menos</th><th>En sitio</th></tr></thead>
+      <tbody>
+        <tr><td>Vial</td><td>35</td><td><b>90</b></td><td class="alto">180</td><td>casi 4 de 10</td><td>50</td></tr>
+        <tr><td>Jurídica y siniestros</td><td>35</td><td><b>70</b></td><td class="alto">195</td><td>casi 5 de 10</td><td>90</td></tr>
+        <tr><td>Salud</td><td>35</td><td><b>105</b></td><td class="alto">195</td><td>más de 3 de 10</td><td>35</td></tr>
+        <tr><td>Mascotas</td><td>10</td><td><b>65</b></td><td class="alto">185</td><td>casi 5 de 10</td><td>40</td></tr>
+        <tr><td>Hogar</td><td>25</td><td><b>90</b></td><td class="alto">205</td><td>casi 4 de 10</td><td>90</td></tr>
+      </tbody>
+    </table></div>
+    <p class="sm">Minutos aproximados. Mediana: la mitad tarda menos. En salud se incluyen teleconsultas, donde la "llegada" es el inicio de la atención.</p>
+  </div>
+  <div class="grid2 rv">
+    <div class="card">
+      <h3 class="h3">La espera depende de la hora</h3>
+      <div class="hrs" id="hrs-lleg" role="group" aria-label="Llegada por hora"></div>
+      <div class="hrs-x" id="hrsx-lleg"></div>
+      <div class="tip" id="tip-lleg">Toca una hora para ver cuánto tarda la grúa.</div>
+      <p class="sm">Mediana aproximada de llegada de una grúa inmediata según la hora en que se pide, 2025 y 2026, en minutos.</p>
+    </div>
+    <div class="stats">
+      <div class="ger"><span class="t">Para la gerencia</span><ul>
+        <li>El promedio engaña: con una mediana cercana a 90 minutos, uno de cada cuatro asegurados espera más de 3 horas.</li>
+        <li>De 2 a 4 a. m. la espera es más del doble que en la tarde.</li>
+        <li>Pregunta para el comité: ¿qué tiempo prometemos y qué porcentaje de las veces lo cumplimos, por franja?</li></ul></div>
+      <div class="ger"><span class="t">Referencia del sector</span><p>No existe una medición pública del tiempo de llegada con datos reales. Las guías hablan de 30 a 90 minutos en ciudad y de 2 a 4 horas en carretera. Los datos reales confirman el extremo alto y muestran que la espera depende sobre todo de la hora.</p><p class="fu">Fuentes: Colombiatramita y C3 Care Car Center, guías de asistencia vehicular.</p></div>
+    </div>
+  </div>
   <div class="sol rv">
     <div><p class="k">Cómo ayuda Wip</p><p>Wip no mueve las grúas, pero hace visible tu red y te ayuda a fortalecerla: asigna por cercanía, cobertura y tarifa, avisa antes de incumplir el ANS y, donde te falte cobertura o calidad, te conecta con proveedores calificados. En las operaciones viales en Wip el técnico ya acepta el servicio en menos de 5 minutos, cuando en 2024 tardaba más de 20.</p></div>
     <a class="go" href="https://www.wiptool.com/software-empresas-de-asistencia?utm_source=informe&amp;utm_medium=digital&amp;utm_campaign=panorama-2026&amp;utm_content=red-conectada#red-conectada" target="_blank" rel="noopener" data-t="modulo-red-conectada">Ver red conectada →</a>
@@ -262,15 +362,30 @@ footer a{color:#C9CEDA}
 </section>
 
 <section class="cap wrap" id="noche" data-sec="noche">
-  <div class="num">02 · La noche</div>
+  <div class="num">02 · La noche y la semana</div>
   <h2>Casi 1 de cada 5 asistencias entra de noche</h2>
   <p class="sub">En vial y jurídica es casi 1 de cada 4 entre las 7 p. m. y las 6 a. m., justo cuando la cabina tiene menos gente.</p>
   <div class="card rv" style="margin-top:28px">
-    <h3 style="font-family:var(--display);font-weight:900;font-size:20px">¿A qué hora entran las asistencias?</h3>
+    <h3 class="h3">¿A qué hora entran las asistencias?</h3>
+    <div class="tabs" id="tabs-noche" role="tablist"><button type="button" class="on" data-serie="todas">Todas las verticales</button><button type="button" data-serie="vial">Vial</button><button type="button" data-serie="jur">Jurídica y siniestros</button></div>
     <div class="hrs" id="hrs-noche" role="group" aria-label="Asistencias por hora"></div>
     <div class="hrs-x" id="hrsx-noche"></div>
     <div class="tip" id="tip-noche">Toca una hora para ver su peso en el día.</div>
-    <p class="sm">Porcentaje aproximado de las asistencias del día, por hora de solicitud (hora de Colombia). En gris oscuro, la franja nocturna.</p>
+    <p class="sm"><span id="nota-noche">Todas las verticales.</span> Porcentaje aproximado de las asistencias del día, por hora de solicitud (hora de Colombia). En gris oscuro, la franja nocturna.</p>
+  </div>
+  <div class="grid2 rv">
+    <div class="card" style="padding-bottom:40px">
+      <h3 class="h3">El lunes pesa, el domingo descansa</h3>
+      <div class="mes dow" id="dow"></div>
+      <p class="sm" style="margin-top:34px">Asistencias viales por día de la semana frente al promedio diario.</p>
+    </div>
+    <div class="stats">
+      <div class="ger"><span class="t">Para la gerencia</span><ul>
+        <li>El lunes es el día más pesado y el domingo el más liviano, con cerca de un tercio menos de grúas.</li>
+        <li>De 8 a. m. a 12 m. entra más de una cuarta parte del volumen vial: ahí se juegan más ANS.</li>
+        <li>De 10 p. m. a 6 a. m. entra 1 de cada 10 grúas, pero es la franja con peores tiempos y más cancelaciones.</li>
+        <li>El domingo concentra muchos siniestros, pero es el día con menos asistencia vial: la grúa responde sobre todo a varadas del uso diario.</li></ul></div>
+    </div>
   </div>
   <div class="sol rv">
     <div><p class="k">Cómo ayuda Wip</p><p>Wip IA asigna y hace seguimiento con las reglas de tu operación a cualquier hora, y la central de monitoreo reúne servicios, tiempos y evidencias en una sola pantalla.</p></div>
@@ -289,6 +404,39 @@ footer a{color:#C9CEDA}
     <div class="tip" id="tip-canc">Toca una hora para ver cuántos servicios viales se cancelan.</div>
     <p class="sm">Vial: porcentaje de servicios cancelados según la hora de solicitud.</p>
   </div>
+  <div class="grid2 rv">
+    <div class="card">
+      <h3 class="h3">Inmediato frente a programado</h3>
+      <div class="tbw"><table class="tb" style="min-width:0">
+        <thead><tr><th>Vertical</th><th>Inmediato</th><th>Programado</th></tr></thead>
+        <tbody>
+          <tr><td>Mascotas</td><td class="alto">22 %</td><td>7 %</td></tr>
+          <tr><td>Hogar</td><td class="alto">17 %</td><td>10 %</td></tr>
+          <tr><td>Vial</td><td>7 %</td><td class="alto">11 %</td></tr>
+          <tr><td>Jurídica y siniestros</td><td>6 %</td><td>4 %</td></tr>
+          <tr><td>Salud</td><td>3 %</td><td>5 %</td></tr>
+        </tbody>
+      </table></div>
+      <p class="sm">Porcentaje de servicios cancelados. Se muestra cuándo pasa, no el motivo, que no se registra de forma comparable entre compañías.</p>
+    </div>
+    <div class="card">
+      <h3 class="h3">Vial: cancelación por día</h3>
+      <div class="hb" style="margin-top:18px">
+        <div><span>Domingo</span><span class="bar"><i data-w="90"></i></span><b>9 %</b></div>
+        <div><span>Lunes</span><span class="bar"><i data-w="70"></i></span><b>7 %</b></div>
+        <div><span>Martes</span><span class="bar"><i data-w="70"></i></span><b>7 %</b></div>
+        <div><span>Miércoles</span><span class="bar"><i data-w="70"></i></span><b>7 %</b></div>
+        <div><span>Jueves</span><span class="bar"><i data-w="70"></i></span><b>7 %</b></div>
+        <div><span>Viernes</span><span class="bar"><i data-w="80"></i></span><b>8 %</b></div>
+        <div><span>Sábado</span><span class="bar"><i data-w="100"></i></span><b>10 %</b></div>
+      </div>
+      <p class="sm">Sábado y domingo cancelan más, con menos volumen.</p>
+    </div>
+  </div>
+  <div class="ger rv" style="margin-top:22px"><span class="t">Tres palancas para perder menos servicios</span><ul>
+    <li>En hogar y mascotas, pedir "ya" se paga: un servicio inmediato se cancela unas 3 veces más que uno agendado en mascotas y casi el doble en hogar. Ofrecer cita desde el primer contacto es la palanca más simple.</li>
+    <li>En vial es al revés: los servicios programados se cancelan más que los inmediatos. Conviene confirmarlos antes de despachar.</li>
+    <li>De 8 a 11 p. m. la cancelación vial supera 10 %, la misma franja en la que los tiempos empiezan a subir.</li></ul></div>
   <div class="calc rv" id="calc">
     <h3>¿Cuánto pesa la noche en tu operación?</h3>
     <label for="vol">Asistencias viales al mes: <span class="v" id="vol-v">1.000</span></label>
@@ -328,6 +476,22 @@ footer a{color:#C9CEDA}
       <div class="stat"><div class="n">Casi x2</div><p>cancelación en hogar y mascotas frente a una grúa.</p></div>
     </div>
   </div>
+  <div class="card rv" style="margin-top:22px">
+    <h3 class="h3">Cada vertical opera distinto</h3>
+    <div class="tbw"><table class="tb">
+      <thead><tr><th>Vertical</th><th>Participación</th><th>Para ya</th><th>Finalizados</th><th>Cancelados</th><th>Fallidos</th></tr></thead>
+      <tbody>
+        <tr><td>Vial</td><td><b>38 %</b></td><td>82 %</td><td>88 %</td><td>8 %</td><td>4 %</td></tr>
+        <tr><td>Jurídica y siniestros</td><td><b>22 %</b></td><td>86 %</td><td>90 %</td><td>7 %</td><td>menos de 1 %</td></tr>
+        <tr><td>Beneficios y orientación</td><td><b>21 %</b></td><td>74 %</td><td>93 %</td><td>5 %</td><td>menos de 1 %</td></tr>
+        <tr><td>Salud</td><td><b>12 %</b></td><td>87 %</td><td>94 %</td><td>5 %</td><td>1 %</td></tr>
+        <tr><td>Mascotas</td><td><b>5 %</b></td><td>41 %</td><td>85 %</td><td class="alto">13 %</td><td>1 %</td></tr>
+        <tr><td>Hogar</td><td><b>2 %</b></td><td>42 %</td><td>83 %</td><td class="alto">13 %</td><td>1 %</td></tr>
+      </tbody>
+    </table></div>
+    <p class="sm">Valores redondeados. "Para ya": servicios solicitados como inmediatos, no agendados.</p>
+  </div>
+  <div class="ger rv" style="margin-top:14px"><span class="t">Lo que hay detrás</span><p>Médico a domicilio y telemedicina, orientación telefónica, veterinaria, hogar y beneficios de bienestar: servicios de uso frecuente. Coincide con el gremio, que reporta aseguradoras lanzando telemedicina, consultas virtuales y coberturas para mascotas. Hogar y mascotas son las verticales nuevas del portafolio y donde más se juega la experiencia de uso frecuente.</p><p class="fu">Fuente gremial: Fasecolda, comunicado de septiembre de 2025.</p></div>
   <div class="sol rv">
     <div><p class="k">Cómo ayuda Wip</p><p>Vial, jurídica, salud, mascotas, hogar y beneficios con las mismas reglas e indicadores. Con Multiservicios, un evento con varios servicios se crea en un solo paso.</p></div>
     <a class="go" href="https://www.wiptool.com/software-empresas-de-asistencia?utm_source=informe&amp;utm_medium=digital&amp;utm_campaign=panorama-2026&amp;utm_content=verticales#verticales" target="_blank" rel="noopener" data-t="modulo-verticales">Ver todas las verticales →</a>
@@ -335,13 +499,40 @@ footer a{color:#C9CEDA}
 </section>
 
 <section class="cap wrap" id="temporada" data-sec="temporada">
-  <div class="num">05 · Temporada</div>
+  <div class="num">05 · Temporada 2026 y 2027</div>
   <h2>Diciembre pide capacidad extra, enero la deja ociosa</h2>
   <p class="sub">El lunes antes de Navidad de 2025 la demanda vial fue 68 % más alta que un día normal de diciembre. Enero y febrero caen entre 13 % y 27 %.</p>
   <div class="card rv" style="margin-top:28px;padding-bottom:40px">
     <h3 style="font-family:var(--display);font-weight:900;font-size:20px">Asistencias viales por mes frente al promedio del año</h3>
     <div class="mes" id="mes"></div>
     <p class="sm" style="margin-top:34px">Promedio de 2024 y 2025.</p>
+  </div>
+  <h3 class="h3 rv" style="margin-top:34px">Las dos últimas temporadas, frente al promedio de su mes</h3>
+  <div class="dias rv">
+    <div class="dia"><div class="f">Lunes antes de Navidad</div><div class="n">+14 % y +68 %</div><p>En 2025, el mayor salto del año.</p></div>
+    <div class="dia"><div class="f">24 de diciembre</div><div class="n">+21 % y +22 %</div><p>Sube los dos años.</p></div>
+    <div class="dia"><div class="f">25 de diciembre</div><div class="n dn">-41 % y -38 %</div><p>De los días más bajos.</p></div>
+    <div class="dia"><div class="f">Hábil después de Navidad</div><div class="n">+16 % y +45 %</div><p>El rebote.</p></div>
+    <div class="dia"><div class="f">31 de diciembre</div><div class="n dn">-34 % y -16 %</div><p>Baja los dos años.</p></div>
+    <div class="dia"><div class="f">1 de enero</div><div class="n dn">-64 % y -28 %</div><p>El día más bajo.</p></div>
+    <div class="dia"><div class="f">Martes después de Reyes</div><div class="n">+35 % y +47 %</div><p>Retorno masivo.</p></div>
+    <div class="dia"><div class="f">Enero y febrero</div><div class="n dn">-13 a -27 %</div><p>Los meses más bajos.</p></div>
+  </div>
+  <div class="card rv" style="margin-top:22px">
+    <h3 class="h3">Calendario de la temporada 2026 y 2027</h3>
+    <p class="sm" style="margin-top:6px">Fechas de Colombia con la referencia de las dos temporadas anteriores y la decisión que conviene tomar.</p>
+    <div class="tbw"><table class="tb">
+      <thead><tr><th>Fecha</th><th>Referencia</th><th>Decisión</th></tr></thead>
+      <tbody>
+        <tr><td><b>Lun 21 dic 2026</b></td><td>Entre +14 % y +68 % sobre un día normal</td><td>Capacidad confirmada por escrito antes del 18 de diciembre</td></tr>
+        <tr><td><b>Jue 24 dic</b></td><td>+21 % y +22 %</td><td>Cobertura completa de call y proveedores</td></tr>
+        <tr><td><b>Vie 25 dic</b></td><td>-41 % y -38 %</td><td>Equipo reducido, sin dejar descubierta la noche</td></tr>
+        <tr><td><b>Lun 28 dic</b></td><td>+16 % y +45 % en años anteriores</td><td>Reforzar proveedores en vías de retorno</td></tr>
+        <tr><td><b>31 dic y 1 ene</b></td><td>-34 % y -16 %; -64 % y -28 %</td><td>Seguimiento de tiempos y cancelaciones nocturnas</td></tr>
+        <tr><td><b>Mar 12 ene 2027</b></td><td>+35 % y +47 %</td><td>Reforzar desde primera hora</td></tr>
+      </tbody>
+    </table></div>
+    <p class="sm">Referencias para planear rangos, no para predecir un número exacto. En Centroamérica y el Caribe cambian los festivos. Diciembre es el mes más crítico en las vías del país, con cerca de 20 % más accidentalidad (Satrack).</p>
   </div>
   <div class="sol rv">
     <div><p class="k">Cómo ayuda Wip</p><p>Si te falta cobertura en temporada, Wip te ayuda a conectar proveedores por tipo de servicio donde operas, y con Wipi ves la demanda de cada día con solo preguntar.</p></div>
@@ -362,6 +553,7 @@ footer a{color:#C9CEDA}
           <tr><td>Llegada (mediana)</td><td>~70 min</td><td>~100 min</td></tr>
           <tr><td>Llega en 1 hora o menos</td><td>casi 5 de 10</td><td>~3 de 10</td></tr>
           <tr><td>Fallidos</td><td>~2 %</td><td>~4 a 5 %</td></tr>
+          <tr><td>Cancelados</td><td>~8 %</td><td>~7 %</td></tr>
         </tbody>
       </table>
       <p class="sm">Son operaciones distintas: el equipo propio incluye flotas que cubren rutas largas y extraurbanas.</p>
@@ -369,7 +561,16 @@ footer a{color:#C9CEDA}
     <div class="stats">
       <div class="stat"><div class="n">~1 de 2</div><p>asistencias la presta un proveedor externo. En salud y mascotas, 7 de cada 10 o más.</p></div>
       <div class="stat"><div class="n">x3</div><p>diferencia de llegada entre el mejor y el peor cuarto de proveedores.</p></div>
+      <div class="stat"><div class="n">10 %</div><p>de los proveedores concentra 3 de cada 4 servicios tercerizados.</p></div>
+      <div class="stat"><div class="n">60 min</div><p>umbral de satisfacción: el NPS cae si la grúa tarda más (Agero).</p></div>
     </div>
+  </div>
+  <div class="grid2 rv" style="grid-template-columns:1fr 1fr">
+    <div class="ger"><span class="t">La brecha entre proveedores</span><p>El cuarto más rápido llega en una mediana de unos 40 minutos y el más lento pasa de 2 horas. En el mejor cuarto, 7 de cada 10 servicios llegan en una hora; en el peor, menos de 2 de cada 10.</p></div>
+    <div class="ger"><span class="t">Lo que conviene decidir</span><ul>
+      <li>Tercerizar no es perder control, si se mide: en vial, los proveedores externos llegan antes y fallan menos. Lo que define la calidad es a quién se le asigna cada servicio.</li>
+      <li>La red real es pequeña: 1 de cada 10 proveedores hace 3 de cada 4 servicios, y casi la mitad hace menos de uno al mes. En vial, 5 % de los técnicos cierra casi la mitad de los servicios.</li>
+      <li>Llegar rápido es lo que más califica el asegurado: Agero reporta que el NPS está muy ligado a llegar en menos de 60 minutos.</li></ul></div>
   </div>
   <div class="sol rv">
     <div><p class="k">Cómo ayuda Wip</p><p>Toda tu red conectada en Wip: cada proveedor recibe los servicios por WhatsApp o desde su acceso, cierra con fotos, firma y tarifa automática, y tú lo mides con los mismos indicadores.</p></div>
@@ -399,14 +600,45 @@ footer a{color:#C9CEDA}
       <div class="stat"><div class="n">Casi ½</div><p>menos servicios viales fallidos entre 2024 y 2026.</p></div>
     </div>
   </div>
+  <div class="ger rv" style="margin-top:22px"><span class="t">La siguiente mejora es llegar antes</span><p>Con más volumen y más servicios extraurbanos, la llegada depende de tener la grúa cerca. Ahí rinden la asignación por cercanía, el radar de la red y el semáforo de ANS.</p></div>
   <div class="sol rv">
     <div><p class="k">Tu operación</p><p>Te mostramos Wip con tus verticales, tu red y tus ANS en una demo de 45 minutos.</p></div>
     <a class="go" href="https://calendly.com/comercial-wiptool/acercamiento-wip?utm_source=informe&amp;utm_medium=digital&amp;utm_campaign=panorama-2026&amp;utm_content=resultados" target="_blank" rel="noopener" data-t="demo-resultados">Agenda una demo →</a>
   </div>
 </section>
 
+<section class="cap wrap" id="comite" data-sec="comite">
+  <div class="num">08 · Dónde ocurre y qué llevar al comité</div>
+  <h2>Del dato a la decisión</h2>
+  <p class="sub">Las zonas con más asistencias, el mercado por atender y los indicadores que conviene revisar cada mes.</p>
+  <div class="cuatro rv">
+    <div class="ger"><span class="t">Zonas con más asistencias</span><ul>
+      <li>Bogotá y la Sabana</li><li>Medellín y el Valle de Aburrá</li><li>Santo Domingo y su área metropolitana</li>
+      <li>Villavicencio, Cali, Barranquilla y Bucaramanga</li><li>San Pedro Sula y Tegucigalpa</li></ul></div>
+    <div class="ger"><span class="t">El mercado por atender</span><ul>
+      <li>Cerca de 12 % de los vehículos en Colombia tiene seguro voluntario (Fasecolda).</li>
+      <li>Las motos son 63 % del parque (RUNT 2025).</li>
+      <li>Entre 6 y 7 de cada 10 hogares tienen mascota (Kantar y DANE).</li>
+      <li>En República Dominicana las primas crecieron 13 % en 2025.</li></ul></div>
+    <div class="ger"><span class="t">Decisiones para la gerencia</span><ul>
+      <li>Alinear la promesa con lo que se cumple por franja.</li>
+      <li>ANS por franja horaria, con compromiso para la noche.</li>
+      <li>Plan de temporada del 21 al 28 de diciembre y el 12 de enero.</li>
+      <li>Agendamiento por defecto en hogar y mascotas.</li></ul></div>
+    <div class="ger"><span class="t">Indicadores para cada mes</span><ul>
+      <li>Servicios en el tiempo prometido, por franja.</li>
+      <li>Llegada mediana y del 25 % más lento.</li>
+      <li>Cancelación por franja y vertical.</li>
+      <li>Fallidos y concentración por proveedor.</li></ul></div>
+  </div>
+  <div class="sol rv">
+    <div><p class="k">Cómo ayuda Wip</p><p>Con Wipi, la IA de Wip, sacas estos indicadores de tu operación con solo preguntar, listos para el comité.</p></div>
+    <a class="go" href="https://www.wiptool.com/software-empresas-de-asistencia?utm_source=informe&amp;utm_medium=digital&amp;utm_campaign=panorama-2026&amp;utm_content=comite-wipi#wipi" target="_blank" rel="noopener" data-t="modulo-wipi-comite">Conocer a Wipi →</a>
+  </div>
+</section>
+
 <section class="cap wrap" id="modulos" data-sec="modulos">
-  <div class="num">08 · Módulos Wip</div>
+  <div class="num">09 · Módulos Wip</div>
   <h2>Un módulo para cada hallazgo</h2>
   <p class="sub">Toca cada módulo para verlo en wiptool.com.</p>
   <div class="mods rv">
@@ -424,7 +656,7 @@ footer a{color:#C9CEDA}
 
 <section class="fin" id="siguiente" data-sec="siguiente">
   <div class="wrap">
-    <div class="num" style="color:var(--lime-2)">09 · Siguiente paso</div>
+    <div class="num" style="color:var(--lime-2)">10 · Siguiente paso</div>
     <h2 style="margin-top:10px">¿Hablamos de tu operación?</h2>
     <p class="sub">Todo lo que viste aquí se puede medir en tu propia operación. Te mostramos Wip con tus verticales, tu red y tus ANS.</p>
     <div class="ops">
@@ -432,9 +664,12 @@ footer a{color:#C9CEDA}
       <a class="op" href="https://api.whatsapp.com/send?phone=+573005124111&amp;text=Hola%2C%20le%C3%AD%20el%20Panorama%20de%20las%20asistencias%20en%20LATAM%202026%20y%20quiero%20ver%20Wip%20con%20mi%20operaci%C3%B3n" target="_blank" rel="noopener" data-t="whatsapp"><h3>Escríbenos</h3><p>Cuéntanos cómo operas hoy por WhatsApp.</p><span>Abrir WhatsApp →</span></a>
       <a class="op" href="https://www.wiptool.com/software-empresas-de-asistencia?utm_source=informe&amp;utm_medium=digital&amp;utm_campaign=panorama-2026&amp;utm_content=video#video" target="_blank" rel="noopener" data-t="video"><h3>Mira el video</h3><p>Wip operando una red de asistencias.</p><span>Ver video →</span></a>
     </div>
-    <p style="margin-top:18px;font-size:14.5px"><a href="/informes/panorama-asistencias-latam-2026.pdf" download data-t="pdf" style="color:var(--lime-2);font-weight:700">Descargar este informe en PDF</a></p>
-    <div class="prem"><b>★ Edición completa para clientes Wip.</b> Trae tiempos de llegada por vertical y hora, cancelaciones por franja, calendario de temporada 2026 y 2027 e indicadores para el comité, con el análisis de tu propia cuenta.</div>
-    <p class="met">Metodología: tendencias de la operación real de asistencias gestionada en Wip entre 2023 y noviembre de 2026, anonimizadas y agregadas según la <a href="https://www.wiptool.com/politica-privacidad?utm_source=informe&amp;utm_medium=digital&amp;utm_campaign=panorama-2026&amp;utm_content=politica" target="_blank" rel="noopener" data-t="politica" style="color:#C9CEDA">política de tratamiento de datos de Wip</a> (Ley 1581 de 2012 y Decreto 1377 de 2013), y redondeadas. Se excluyen cuentas de prueba y servicios que no son asistencias. Tiempos sobre servicios inmediatos finalizados, en medianas, hora de Colombia. Ninguna cifra identifica a un cliente, proveedor o usuario. Fuentes externas: Fasecolda, Satrack, MinTransporte y guías públicas.</p>
+    <p style="margin-top:18px;font-size:14.5px"><a href="/informes/panorama-asistencias-latam-2026.pdf" download data-t="pdf" style="color:var(--lime-2);font-weight:700">Descargar el resumen en PDF</a></p>
+    <div class="tuyo">
+      <div><h3>Este análisis, con tus datos</h3><p>Preparamos este mismo informe solo para tu compañía: tus tiempos por franja, tus proveedores, tus días críticos de diciembre y tu comparación frente al sector, listo para tu comité.</p></div>
+      <a class="go" href="https://api.whatsapp.com/send?phone=+573005124111&amp;text=Hola%2C%20quiero%20el%20Panorama%20de%20las%20asistencias%20con%20los%20datos%20de%20mi%20operaci%C3%B3n" target="_blank" rel="noopener" data-t="informe-personalizado">Pedir mi informe →</a>
+    </div>
+    <p class="met">Metodología: operación real de asistencias en Wip de enero de 2023 a noviembre de 2026, consultada en modo solo lectura el 30 de noviembre de 2026, anonimizada y agregada según la <a href="https://www.wiptool.com/politica-privacidad?utm_source=informe&amp;utm_medium=digital&amp;utm_campaign=panorama-2026&amp;utm_content=politica" target="_blank" rel="noopener" data-t="politica" style="color:#C9CEDA">política de tratamiento de datos de Wip</a> (Ley 1581 de 2012 y Decreto 1377 de 2013). Asistencias de empresas de asistencia, aseguradoras, ajustadores y proveedores; se excluyen cuentas de prueba, mensajería, logística, diligencias y mantenimientos. Cifras agregadas y redondeadas. Tiempos sobre servicios inmediatos finalizados, en medianas, hora de Colombia. Cada día se compara con el promedio de su mes. Las mejoras con Wip comparan a las mismas operaciones y no aíslan otros factores. Fuentes externas: Fasecolda, RUNT, Satrack, MinTransporte, Kantar, DANE, elDinero y guías públicas. No se publica información de ningún cliente, proveedor, técnico ni usuario.</p>
   </div>
 </section>
 <footer><div class="wrap"><span>Panorama de las asistencias en LATAM 2026 · Informe Wip</span><a href="https://www.wiptool.com/software-empresas-de-asistencia?utm_source=informe&amp;utm_medium=digital&amp;utm_campaign=panorama-2026&amp;utm_content=pie" data-t="pie">wiptool.com</a></div></footer>
@@ -490,11 +725,17 @@ footer a{color:#C9CEDA}
   document.querySelectorAll('.rv').forEach(function(el){ io2.observe(el); });
 
   // Gráficas por hora: [porcentaje mostrado, altura relativa].
-  var noche=[[1,.140],[1,.089],[1,.067],[0.5,.052],[0.5,.051],[1,.082],[2,.232],[3,.407],[6,.740],[8,.930],[8,1],[8,.963],[7,.886],[6,.781],[7,.819],[8,.926],[7,.900],[7,.801],[6,.724],[4,.524],[4,.460],[3,.354],[2,.221],[1,.171]];
+  var NOCHE={
+    todas:[[1.1,.140],[0.7,.089],[0.5,.067],[0.4,.052],[0.4,.051],[0.7,.082],[1.9,.232],[3.3,.407],[6,.740],[7.5,.930],[8.1,1],[7.8,.963],[7.2,.886],[6.3,.781],[6.6,.819],[7.5,.926],[7.3,.900],[6.5,.801],[5.9,.724],[4.3,.524],[3.7,.460],[2.9,.354],[1.8,.221],[1.4,.171]],
+    vial:[[1.5,.200],[1.1,.154],[0.9,.121],[0.7,.099],[0.7,.095],[1,.136],[2.6,.363],[4.2,.580],[6.2,.850],[7.3,.995],[7.3,1],[6.9,.952],[6.5,.889],[6,.818],[5.8,.795],[6.2,.852],[6.3,.860],[6.5,.887],[5.6,.770],[4.8,.661],[4.3,.586],[3.6,.490],[2.2,.295],[1.9,.258]],
+    jur:[[1.5,.203],[0.8,.102],[0.5,.070],[0.3,.046],[0.3,.038],[0.5,.069],[1.1,.155],[2.5,.338],[4.3,.581],[5.8,.783],[7.4,1],[7.2,.969],[7,.943],[7,.942],[7.3,.988],[6.8,.921],[7,.945],[6.6,.890],[6.3,.852],[5.9,.790],[5.6,.761],[4,.545],[2.7,.360],[1.6,.221]]};
+  var NOTA_NOCHE={todas:'Todas las verticales.', vial:'Vial: pico de 9 a 11 a. m. y volumen alto hasta las 6 p. m.', jur:'Jurídica y siniestros: meseta pareja de 10 a. m. a 8 p. m.'};
+  var lleg=[[100,.474],[125,.593],[170,.801],[160,.773],[210,1],[135,.635],[95,.452],[90,.432],[90,.420],[90,.429],[85,.410],[85,.416],[90,.420],[85,.397],[80,.370],[75,.363],[80,.370],[80,.372],[80,.382],[75,.362],[80,.391],[90,.435],[90,.432],[90,.426]];
   var canc=[[9,.724],[9,.719],[9,.784],[8,.651],[7,.562],[9,.728],[6,.505],[6,.538],[6,.482],[6,.497],[6,.504],[7,.595],[7,.601],[8,.651],[8,.681],[8,.660],[9,.716],[8,.702],[9,.748],[10,.815],[10,.864],[11,.942],[12,1],[10,.823]];
   function hora(h){ return h===0?'12 a. m.':h<12?h+' a. m.':h===12?'12 m.':(h-12)+' p. m.'; }
   function chart(id, datos, txt, clase){
     var box=document.getElementById('hrs-'+id), x=document.getElementById('hrsx-'+id), tip=document.getElementById('tip-'+id), usado=false;
+    box.innerHTML=''; x.innerHTML='';
     datos.forEach(function(d,h){
       var b=document.createElement('button'); b.type='button'; b.className=clase(h,d[0]);
       b.setAttribute('aria-label',hora(h)+': '+txt(d[0],h));
@@ -506,8 +747,16 @@ footer a{color:#C9CEDA}
       var s=document.createElement('span'); s.textContent=h%3===0?h+'h':''; x.appendChild(s);
     });
   }
-  chart('noche', noche, function(v,h){ return (v<1?'menos del 1 %':'~'+v+' %')+' de las asistencias del día'+((h>=19||h<6)?', en la franja nocturna.':'.'); },
-    function(h,v){ return (h>=19||h<6)?'noche':(v>=8?'hi':''); });
+  function pintarNoche(k){
+    chart('noche', NOCHE[k], function(v,h){ return (v<1?'menos del 1 %':'~'+Math.round(v)+' %')+' de las asistencias del día'+((h>=19||h<6)?', en la franja nocturna.':'.'); },
+      function(h,v){ return (h>=19||h<6)?'noche':(v>=7.5?'hi':''); });
+    document.getElementById('nota-noche').textContent=NOTA_NOCHE[k];
+  }
+  pintarNoche('todas');
+  document.querySelectorAll('#tabs-noche button').forEach(function(b){ b.addEventListener('click',function(){
+    document.querySelectorAll('#tabs-noche button').forEach(function(o){ o.classList.toggle('on', o===b); });
+    var k=b.getAttribute('data-serie'); pintarNoche(k); track('grafica',{grafica:'noche-'+k}); }); });
+  chart('lleg', lleg, function(v){ return 'una grúa pedida a esta hora llega en una mediana de ~'+v+' minutos.'; }, function(h,v){ return v>=120?'noche':''; });
   chart('canc', canc, function(v){ return '~'+v+' % de los servicios viales se cancelan.'; }, function(h,v){ return v>=10?'hi':''; });
 
   // Temporada por mes.
@@ -518,6 +767,15 @@ footer a{color:#C9CEDA}
     var v=document.createElement('span'); v.className='v'; v.textContent=(m[1]>0?'+':'')+m[1]+' %'; v.style[m[1]<0?'top':'bottom']=(50+Math.max(alto,1)+2)+'%';
     var l=document.createElement('span'); l.className='l'; l.textContent=m[0];
     d.appendChild(i); d.appendChild(v); d.appendChild(l); mes.appendChild(d); });
+
+  // Día de la semana (vial, frente al promedio diario).
+  var dias=[['Dom',-34],['Lun',14],['Mar',9],['Mié',0],['Jue',-5],['Vie',13],['Sáb',3]];
+  var dow=document.getElementById('dow');
+  dias.forEach(function(m){ var d=document.createElement('div'); d.className=m[1]<0?'neg':''; var alto=Math.abs(m[1])/34*46;
+    var i=document.createElement('i'); i.style.height=Math.max(alto,1)+'%'; i.style[m[1]<0?'top':'bottom']='50%';
+    var v=document.createElement('span'); v.className='v'; v.textContent=(m[1]>0?'+':'')+m[1]+' %'; v.style[m[1]<0?'top':'bottom']=(50+Math.max(alto,1)+2)+'%';
+    var l=document.createElement('span'); l.className='l'; l.textContent=m[0];
+    d.appendChild(i); d.appendChild(v); d.appendChild(l); dow.appendChild(d); });
 
   // Calculadora.
   var vol=document.getElementById('vol'), fmt=new Intl.NumberFormat('es-CO'), tocada=false;
