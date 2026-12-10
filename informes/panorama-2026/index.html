@@ -225,6 +225,11 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 .dia p{font-size:13.5px;color:var(--gray)}
 .cuatro{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
 .cuatro .ger ul{padding-left:18px}
+.ruta td:nth-child(2){white-space:nowrap;font-weight:700}
+.sube{color:var(--lime-text)}.igual{color:var(--muted)}.baja{color:var(--red)}
+.pasos{counter-reset:p}.pasos li{list-style:none;counter-increment:p;position:relative;padding-left:4px}
+.pasos li::before{content:counter(p);position:absolute;left:-24px;top:0;font-family:var(--display);font-weight:900;color:var(--lime-text)}
+
 .tuyo{margin-top:22px;background:rgba(255,255,255,.06);border:1px solid rgba(219,255,87,.45);border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
 .tuyo h3{font-family:var(--display);font-weight:900;font-size:21px;color:var(--lime-2)}
 .tuyo p{color:#D7DBE5;font-size:15px;margin-top:6px}
@@ -270,8 +275,9 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
     <li><a href="#red" data-t="indice-red"><span>06</span>Tu red de proveedores</a></li>
     <li><a href="#resultados" data-t="indice-resultados"><span>07</span>Resultados con Wip</a></li>
     <li><a href="#comite" data-t="indice-comite"><span>08</span>Dónde ocurre y qué medir</a></li>
-    <li><a href="#modulos" data-t="indice-modulos"><span>09</span>Módulos Wip</a></li>
-    <li><a href="#siguiente" data-t="indice-siguiente"><span>10</span>Siguiente paso</a></li>
+    <li><a href="#ruta" data-t="indice-ruta"><span>09</span>Ruta 2027</a></li>
+    <li><a href="#modulos" data-t="indice-modulos"><span>10</span>Módulos Wip</a></li>
+    <li><a href="#siguiente" data-t="indice-siguiente"><span>11</span>Siguiente paso</a></li>
   </ol>
 </nav>
 
@@ -637,8 +643,57 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
   </div>
 </section>
 
+<section class="cap wrap" id="ruta" data-sec="ruta">
+  <div class="num">09 · Ruta 2027</div>
+  <h2>Hacia dónde van las asistencias en 2027</h2>
+  <p class="sub">Cruzamos la operación que analizamos con el mercado asegurador, el parque automotor, la salud y el clima de la región. Esta es nuestra lectura de lo que viene: qué crece, qué se estabiliza y qué pierde peso.</p>
+
+  <div class="dias rv">
+    <div class="dia"><div class="f">Primas reales en la región</div><div class="n">+3,5 %</div><p>Pronóstico 2027, frente a +0,6 % en 2026. Salud lidera (Swiss Re).</p></div>
+    <div class="dia"><div class="f">Salud en nuestra operación</div><div class="n">2 % a 13 %</div><p>Participación de 2024 a 2026.</p></div>
+    <div class="dia"><div class="f">Carros nuevos electrificados</div><div class="n">1 de 2</div><p>Matrículas de noviembre de 2026 (Fenalco y ANDI).</p></div>
+    <div class="dia"><div class="f">Hogares con mascota</div><div class="n">67 %</div><p>Eran 48 % en 2020 (DANE).</p></div>
+  </div>
+
+  <h3 class="h3" style="margin-top:34px">Lo que crece, lo que se estabiliza y lo que pierde peso</h3>
+  <div class="tbw rv"><table class="tb ruta">
+    <thead><tr><th>Asistencia</th><th>2027</th><th>Qué la mueve</th></tr></thead>
+    <tbody>
+      <tr><td><b>Salud</b><br>orientación médica, telemedicina, médico a domicilio</td><td class="sube">▲ Crece fuerte</td><td>En la operación que analizamos pasó de 2 % a 13 % de las asistencias en dos años y se duplicó en 2026. Las primas de salud crecieron 21 % en Colombia, la medicina prepagada sumó 35 % de afiliados en tres años y la nueva norma de telemedicina (Resolución 1644 de 2026) termina su transición a mediados de 2027.</td></tr>
+      <tr><td><b>Mascotas</b></td><td class="sube">▲ Crece</td><td>Se duplicó en un año y ya es cerca de 6 % de las asistencias. Dos de cada tres hogares tienen mascota y es una asistencia que bancos y retail suman a sus productos.</td></tr>
+      <tr><td><b>Vial para híbridos y eléctricos</b></td><td class="sube">▲ Crece</td><td>La mitad de los carros nuevos matriculados en noviembre de 2026 fue híbrido o eléctrico. Exigen grúa de plancha, personal capacitado y talleres especializados (Cesvi).</td></tr>
+      <tr><td><b>Jurídica</b></td><td class="sube">▲ Crece moderado</td><td>Creció cerca de 20 % en 2026 y es 1 de cada 5 asistencias. La moto sigue sumando: 14 millones registradas y matrículas 29 % arriba en 2026.</td></tr>
+      <tr><td><b>Asistencias masivas</b><br>moto, bancaseguros, productos de bajo costo</td><td class="sube">▲ Crece en volumen</td><td>Mucho volumen y bajo ticket. Las primas por bancaseguros crecen a doble dígito con productos masivos. Solo son rentables con operación automatizada y atención por WhatsApp.</td></tr>
+      <tr><td><b>Vial convencional</b></td><td class="igual">● Estable</td><td>Sigue siendo la asistencia más grande, pero su volumen se mantuvo en 2026 y bajó de cerca de la mitad a 4 de cada 10 asistencias. El sector automotor no descarta menos ventas de carros nuevos en 2027 (Andemos).</td></tr>
+      <tr><td><b>Hogar</b></td><td class="igual">● Estable, con picos</td><td>Se mantiene cerca de 2 %. Con El Niño fuerte hasta el primer trimestre de 2027 se esperan menos lluvias en Colombia. El sismo de agosto mostró el vacío: solo 9 % de las viviendas tiene seguro de hogar.</td></tr>
+      <tr><td><b>Asistencias atadas al carro nuevo</b></td><td class="baja">▼ Pierde peso</td><td>2026 fue el mejor año de ventas desde 2014. Si la demanda se enfría en 2027, este canal crece menos que los demás.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="cuatro rv">
+    <div class="ger"><span class="t">La ruta que vemos para 2027</span><ul class="pasos">
+      <li><b>Capacidad en salud.</b> En la operación que analizamos, la llegada en salud se alargó a medida que creció el volumen. La red médica tiene que crecer al ritmo de la demanda.</li>
+      <li><b>Vial más técnica.</b> Identificar el tipo de vehículo al crear el servicio y asignar la grúa que corresponde desde el primer intento.</li>
+      <li><b>Masivos con operación automática.</b> El ticket bajo solo deja margen si la asignación, el seguimiento y el cierre no dependen de llamadas.</li>
+      <li><b>Más proveedores, mismos indicadores.</b> Los proveedores activos en la operación que analizamos casi se triplicaron desde 2023. Medirlos igual deja de ser opcional.</li>
+    </ul></div>
+    <div class="ger"><span class="t">Dónde crece el mercado</span><ul>
+      <li>Centroamérica creció en 2025 por encima de la región: El Salvador 8,7 %, Nicaragua 8 %, Guatemala y Panamá 7,4 % real (MAPFRE Economics).</li>
+      <li>República Dominicana creció 13 % en 2025 y se espera otro año de doble dígito. Los seguros de personas ya son 42 % del mercado.</li>
+      <li>En Colombia, salud y vida grupo empujan la industria, mientras daños se enfrenta a tarifas a la baja.</li>
+      <li>La experiencia pesa más que el volumen: en Estados Unidos, quien usa la asistencia vial tiene el doble de probabilidad de renovar su póliza (Agero).</li>
+    </ul></div>
+  </div>
+  <p class="sm" style="margin-top:14px;color:var(--muted)">Fuentes: Swiss Re Institute (noviembre 2026), Fasecolda, Acemi, Ministerio de Salud (Resolución 1644 de 2026), Fenalco y ANDI con datos del RUNT, Andemos, Cesvi, DANE, NOAA, MAPFRE Economics, Moody's Local y Agero. Las tendencias por asistencia salen de la operación real que analiza este informe. Los pronósticos son supuestos, no resultados.</p>
+
+  <div class="sol rv">
+    <div><p class="k">Cómo ayuda Wip</p><p>Vial, jurídica, salud, hogar y mascotas en una sola plataforma: sumas una asistencia o un proveedor nuevo sin cambiar de sistema, y con Wipi ves cada mes cómo se mueve tu mezcla.</p></div>
+    <a class="go" href="https://www.wiptool.com/software-empresas-de-asistencia?utm_source=informe&amp;utm_medium=digital&amp;utm_campaign=panorama-2026&amp;utm_content=ruta-2027" target="_blank" rel="noopener" data-t="modulo-ruta-2027">Ver la plataforma →</a>
+  </div>
+</section>
+
 <section class="cap wrap" id="modulos" data-sec="modulos">
-  <div class="num">09 · Módulos Wip</div>
+  <div class="num">10 · Módulos Wip</div>
   <h2>Un módulo para cada hallazgo</h2>
   <p class="sub">Cada hallazgo de este informe tiene un módulo en Wip. El detalle de cada uno está en wiptool.com.</p>
   <div class="mods rv">
@@ -656,7 +711,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 
 <section class="fin" id="siguiente" data-sec="siguiente">
   <div class="wrap">
-    <div class="num" style="color:var(--lime-2)">10 · Siguiente paso</div>
+    <div class="num" style="color:var(--lime-2)">11 · Siguiente paso</div>
     <h2 style="margin-top:10px">Estas tendencias, en tu operación</h2>
     <p class="sub">Cada hallazgo de este informe se puede medir en tu operación. El equipo de Wip lo revisa contigo, con tus datos.</p>
     <div class="ops">
