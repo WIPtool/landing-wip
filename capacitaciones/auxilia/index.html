@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capacitación Auxilia: así viven tus proveedores en WIP</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#161d31">
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/inter-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/inter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+:root{
+  --navy:#161d31;--navy-soft:#5b6172;--navy-faint:#666b7a;
+  --lime:#dbff57;--lime-text:#3f7a14;--salmon:#ff6c6c;
+  --surface:#f9f9fb;--surface-low:#f3f3f5;--line:#e3e4ea;
+  --wa-bg:#efeae2;--wa-head:#075e54;--wa-bubble:#ffffff;--wa-btn:#027eb5;--wa-out:#d9fdd3;
+  --r-card:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--navy);background:var(--surface);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* Portada */
+.hero{background:var(--navy);color:#fff;padding:72px 0 56px}
+.brands{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.brands img{height:34px;background:#fff;border-radius:8px;padding:5px 9px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:0 0 18px;max-width:820px}
+.hero p{font-size:18px;color:#c9ccd6;max-width:720px;margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.toc a{text-decoration:none;font-weight:600;font-size:15px;padding:11px 20px;border-radius:980px;border:1.5px solid #3a4157;color:#fff}
+.toc a:hover{border-color:var(--lime);color:var(--lime)}
+
+/* Secciones */
+.guide{padding:72px 0 24px}
+.guide__head{max-width:760px;margin-bottom:36px}
+.guide__num{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lime-text)}
+.guide h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin:6px 0 12px}
+.guide__head p{font-size:17px;color:var(--navy-soft);margin:0}
+
+/* Árbol */
+.tree{position:relative}
+.step{position:relative;display:grid;grid-template-columns:56px 1fr;gap:0 18px;padding-bottom:34px}
+.step::before{content:"";position:absolute;left:27px;top:56px;bottom:0;width:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.step__dot{width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--lime);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;position:relative;z-index:1}
+.step__body{min-width:0}
+.step h3{font-size:22px;margin:12px 0 6px}
+.step__lead{color:var(--navy-soft);margin:0 0 18px;max-width:760px}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.row > .phone{flex:0 0 auto}
+.notes{flex:1 1 320px;min-width:280px}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin-bottom:8px}
+
+/* Ramas */
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:6px}
+.branch{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.branch__if{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy-faint)}
+.branch h4{margin:0;font-size:17px;line-height:1.3}
+.branch p{margin:0;font-size:15px;color:var(--navy-soft)}
+.state{align-self:flex-start;font-size:13px;font-weight:700;padding:5px 12px;border-radius:980px;background:var(--surface-low);color:var(--navy)}
+.state--ok{background:#e9f9cf;color:var(--lime-text)}
+.state--warn{background:#fff1d6;color:#8a5a00}
+.state--off{background:#ffe3e3;color:#a12a2a}
+.branch--main{border:2px solid var(--navy)}
+.callout{margin-top:18px;background:#fff;border-left:4px solid var(--salmon);border-radius:10px;padding:14px 18px;font-size:15px;color:var(--navy-soft);max-width:860px}
+.callout strong{color:var(--navy)}
+
+/* Celular */
+.phone{width:280px;border-radius:34px;background:#0d1120;padding:10px;box-shadow:0 18px 40px -18px rgba(22,29,49,.45)}
+.phone--sm{width:240px}
+.phone__screen{border-radius:26px;overflow:hidden;background:var(--wa-bg);min-height:360px;display:flex;flex-direction:column}
+.wa-head{background:var(--wa-head);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
+.wa-avatar{width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--lime);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.wa-name{font-weight:700;font-size:14px;line-height:1.1}
+.wa-sub{font-size:11px;opacity:.8}
+.wa-chat{padding:14px 10px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.wa-msg{background:var(--wa-bubble);border-radius:10px;border-top-left-radius:2px;padding:8px 10px 6px;font-size:13px;line-height:1.38;color:#111b21;max-width:96%;box-shadow:0 1px .5px rgba(0,0,0,.13);white-space:pre-line}
+.wa-msg--out{align-self:flex-end;background:var(--wa-out);border-top-left-radius:10px;border-top-right-radius:2px}
+.wa-msg small{display:block;text-align:right;color:#667781;font-size:10px;margin-top:2px}
+.wa-foot{color:#667781;font-size:11px;margin-top:4px}
+.wa-btns{display:flex;flex-direction:column;gap:4px;max-width:96%}
+.wa-btn{background:#fff;border-radius:8px;text-align:center;color:var(--wa-btn);font-size:13px;font-weight:600;padding:8px;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.wa-btn--link::before{content:"↗ ";}
+.wa-btn--tap{outline:2px solid var(--lime-text);outline-offset:-2px}
+
+/* Pantallazo pendiente */
+.shot{width:280px;aspect-ratio:9/19.5;border-radius:34px;background:#0d1120;padding:10px}
+.shot--sm{width:240px}
+.shot__screen{height:100%;border-radius:26px;background:repeating-linear-gradient(135deg,#eef0f5 0 12px,#e6e8ef 12px 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:8px;color:var(--navy-soft);font-size:13px}
+.shot__screen b{color:var(--navy);font-size:14px}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:26px;display:block}
+.web-shot{max-width:560px;width:100%;border-radius:14px;box-shadow:0 18px 40px -18px rgba(22,29,49,.35);border:1px solid var(--line);display:block}
+.caption{font-size:13px;color:var(--navy-faint);margin-top:8px}
+.mock{background:#fff;height:100%;border-radius:26px;padding:22px 18px;display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:var(--navy)}
+.mock h5{margin:0;font-size:18px}
+.mock .sub{color:var(--navy-soft)}
+.mock .field{border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:#9aa0ae}
+.mock .lbl{font-weight:600;margin-bottom:-4px}
+.mock .box{background:var(--surface-low);border-radius:10px;padding:10px;color:var(--navy-soft)}
+.mock .btn{background:var(--navy);color:#fff;text-align:center;border-radius:980px;padding:11px;font-weight:700;margin-top:auto}
+
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 28px;font-size:14px;color:var(--navy-soft)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+
+.divider{height:1px;background:var(--line);margin:24px 0}
+footer{padding:48px 0 64px;color:var(--navy-faint);font-size:14px}
+@media (max-width:640px){
+  .step{grid-template-columns:40px 1fr;gap:0 12px}
+  .step__dot{width:40px;height:40px;font-size:16px}
+  .step::before{left:19px;top:40px}
+  .phone,.shot{width:100%;max-width:280px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="brands"><img src="/capacitaciones/auxilia/img/auxilia.png" alt="Auxilia"></div>
+    <span class="eyebrow">Capacitación · Auxilia</span>
+    <h1>Así viven tus proveedores en WIP, paso a paso</h1>
+    <p>Lo que recibe un proveedor en su celular desde que lo invitas a tu red hasta que su colaborador llega al servicio. Cada paso muestra el mensaje o la pantalla real y lo que pasa según lo que haga.</p>
+    <nav class="toc" aria-label="Guías">
+      <a href="#invitacion">1. Invitas a un proveedor</a>
+      <a href="#asignacion">2. Le llega un servicio</a>
+      <a href="#equipo">3. Suma a sus colaboradores</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- ============================================================ -->
+<section class="guide" id="invitacion">
+  <div class="guide__head">
+    <span class="guide__num">Guía 1</span>
+    <h2>Invitas a un proveedor a tu red</h2>
+    <p>Desde <b>Mi red → Empresas invitadas</b> registras al proveedor con su WhatsApp, los tipos de servicio, las ciudades que cubre y su prioridad. Puedes hacerlo uno por uno o con un Excel.</p>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:#e9f9cf"></i>Recibe servicios</span>
+    <span><i style="background:#fff1d6"></i>Todavía no recibe servicios</span>
+    <span><i style="background:#ffe3e3"></i>No recibirá servicios</span>
+  </div>
+
+  <div class="tree">
+
+    <div class="step">
+      <div class="step__dot">1</div>
+      <div class="step__body">
+        <h3>Lo invitas desde Mi red</h3>
+        <p class="step__lead">En el momento en que lo invitas, el proveedor ya queda en tus unidades con su prioridad y su cobertura. Lo que cambia según su respuesta es si se le ofrecen servicios.</p>
+        <div class="row">
+          <div class="shot"><img src="/capacitaciones/auxilia/img/g1-invitar-proveedor.webp" alt="Formulario Invitar proveedor en Mi red" loading="lazy"></div>
+          <div class="notes">
+            <ul>
+              <li>Datos obligatorios: nombre de la empresa, encargado, WhatsApp, unidad y al menos un tipo de servicio.</li>
+              <li>El correo y el NIT o RNC son opcionales.</li>
+              <li>Si no eliges ciudades, cubre todo el país. La prioridad va de 1 a 5 (por defecto 2).</li>
+              <li>Si el proveedor ya tiene su empresa en WIP, no se crea otra: le llega una solicitud de conexión en Mi red.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step__dot">2</div>
+      <div class="step__body">
+        <h3>Le llega un WhatsApp para confirmar su número</h3>
+        <p class="step__lead">Sale desde el número de WIP. Si escribiste un correo, también le llega un correo con los mismos pasos. En tu lista lo ves como <b>«Invitado · Sin respuesta»</b>, con la marca de Enviada, Entregada o Leída.</p>
+        <div class="row">
+          <div class="phone"><div class="phone__screen">
+            <div class="wa-head"><div class="wa-avatar">WIP</div><div><div class="wa-name">WIP</div><div class="wa-sub">Cuenta de empresa</div></div></div>
+            <div class="wa-chat">
+              <div class="wa-msg">🚀 Hola Carlos. Auxilia enviará por este WhatsApp los servicios para Grúas del Norte. Confirma que este es el número correcto para recibirlos.<small>9:41</small></div>
+              <div class="wa-btns"><div class="wa-btn">Confirmar</div><div class="wa-btn">No soy yo</div><div class="wa-btn">No quiero recibirlos</div></div>
+            </div>
+          </div></div>
+          <div class="notes"><p style="margin:0;color:var(--navy-soft)">Lo que pase después depende del botón que toque, o de si no toca ninguno.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step__dot">3</div>
+      <div class="step__body">
+        <h3>Según lo que responda</h3>
+        <p class="step__lead">Cuatro caminos posibles. Lo ves en tu lista de Empresas invitadas.</p>
+        <div class="branches">
+          <div class="branch branch--main">
+            <span class="branch__if">Si toca «Confirmar»</span>
+            <h4>Queda activo por WhatsApp</h4>
+            <p>Desde ese momento recibe por WhatsApp tus servicios inmediatos, y le llega el enlace para crear su perfil.</p>
+            <div class="phone phone--sm"><div class="phone__screen" style="min-height:0">
+              <div class="wa-chat">
+                <div class="wa-msg wa-msg--out">Confirmar<small>9:42 ✓✓</small></div>
+                <div class="wa-msg">Listo, Carlos, quedaste conectado con Auxilia. ✅
+
+Si quieres ver tus servicios, tu historial y administrar tu equipo para que a todos les lleguen notificaciones, crea tu perfil aquí: platform.wiptool.com/unirse/…<small>9:42</small></div>
+              </div>
+            </div></div>
+            <span class="state state--ok">Activo por WhatsApp</span>
+          </div>
+          <div class="branch">
+            <span class="branch__if">Si no hace nada</span>
+            <h4>Sigue invitado y no recibe servicios</h4>
+            <p>La asignación automática lo salta mientras no confirme. No hay recordatorios automáticos: puedes reenviar la invitación hasta 3 veces, con 48 horas entre envíos.</p>
+            <span class="state state--warn">Invitado · Sin respuesta</span>
+          </div>
+          <div class="branch">
+            <span class="branch__if">Si toca «No soy yo»</span>
+            <h4>Número equivocado</h4>
+            <p>Le respondemos: «Gracias por avisar. No volveremos a escribir a este número.» Ninguna empresa podrá invitar de nuevo ese número; tú puedes corregirlo con «Cambiar número».</p>
+            <span class="state state--off">Invitado · Número equivocado</span>
+          </div>
+          <div class="branch">
+            <span class="branch__if">Si toca «No quiero recibirlos»</span>
+            <h4>No quiere recibir servicios</h4>
+            <p>Le respondemos: «Entendido, no te enviaremos servicios por aquí.» Deja de recibir ofertas, aunque antes hubiera confirmado. Puedes reenviarle la invitación una sola vez más.</p>
+            <span class="state state--off">Invitado · No quiso</span>
+          </div>
+        </div>
+        <div class="callout"><strong>Atajo:</strong> si el proveedor entra a la WIP app o a la web con «Entrar con WhatsApp» usando el número que invitaste, su empresa queda a su nombre aunque nunca haya tocado «Confirmar».</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step__dot">4</div>
+      <div class="step__body">
+        <h3>Crea su perfil con el enlace</h3>
+        <p class="step__lead">El enlace vale 7 días. Ve lo que registraste (servicios y ciudades) y solo le faltan tres datos.</p>
+        <div class="row">
+          <div class="shot"><div class="mock">
+            <h5>Hola, Carlos</h5>
+            <div class="sub">Termina de crear el perfil de Grúas del Norte en WIP. Solo faltan tres datos.</div>
+            <div class="box">Grúas del Norte · WhatsApp verificado ✓<br>Grúa · Santo Domingo</div>
+            <div class="lbl">Tu correo</div><div class="field">carlos@gruasdelnorte.com</div>
+            <div class="lbl">Crea una contraseña</div><div class="field">••••••••</div>
+            <div class="lbl">Número tributario (NIT, RNC o cédula)</div><div class="field">1-31-00000-0</div>
+            <div class="btn">Crear mi perfil</div>
+          </div></div>
+          <div class="notes">
+            <ul>
+              <li>Ve lo que registraste: tipos de servicio y ciudades. Si algo no está bien, te pide que lo ajustes.</li>
+              <li>Escribe su correo, una contraseña y el NIT o RNC de su empresa.</li>
+              <li>Le llega un código de 6 dígitos al correo para confirmarlo; vence en 10 minutos.</li>
+              <li>Al terminar ve «¡Listo! Tu perfil está creado» y entra a WIP con su correo.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="branches" style="margin-top:18px">
+          <div class="branch branch--main">
+            <span class="branch__if">Al terminar</span>
+            <h4>Su empresa queda en WIP y conectada contigo</h4>
+            <p>Él queda como administrador de su empresa y puede atender servicios él mismo. Desde aquí recibe tus servicios en la WIP app y en la web, y puede invitar a sus colaboradores (guía 3).</p>
+            <span class="state state--ok">Con cuenta</span>
+          </div>
+          <div class="branch">
+            <span class="branch__if">Si su NIT ya existe en WIP</span>
+            <h4>No se crea otra empresa</h4>
+            <p>Le mostramos «Tu empresa ya está en WIP» y quien la administra recibe tu solicitud de conexión en Mi red.</p>
+          </div>
+          <div class="branch">
+            <span class="branch__if">Si el enlace venció</span>
+            <h4>Pide uno nuevo</h4>
+            <p>Le llega un enlace nuevo, válido otros 7 días, cada vez que acepta un servicio por WhatsApp. También puede entrar con «Entrar con WhatsApp».</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================================ -->
+<section class="guide" id="asignacion">
+  <div class="guide__head">
+    <span class="guide__num">Guía 2</span>
+    <h2>Creas un servicio con asignación automática</h2>
+    <p>WIP busca por ti el proveedor que lo tome. Lo que recibe cada proveedor depende de si tiene a alguien conectado en la WIP app o si trabaja solo por WhatsApp.</p>
+  </div>
+
+  <div class="tree">
+
+    <div class="step">
+      <div class="step__dot">1</div>
+      <div class="step__body">
+        <h3>Creas el servicio y eliges «Asignación automática»</h3>
+        <p class="step__lead">En el campo Proveedor eliges «Asignación automática». Mientras busca, el servicio queda en «Asignando».</p>
+        <div class="row">
+          <div><img class="web-shot" src="/capacitaciones/auxilia/img/g2-traza.webp" alt="Traza de la asignación automática de un servicio" loading="lazy"><div class="caption">En cada servicio, el botón «Asignación automática» te muestra a quién se le ofreció, qué respondió cada uno y quiénes quedaron por fuera.</div></div>
+          <div class="notes">
+            <ul>
+              <li><b>A quién se le ofrece:</b> a los proveedores de tu unidad que ofrecen ese tipo de servicio y cubren la ciudad.</li>
+              <li><b>En qué orden:</b> primero los que están a 30 km o menos del origen, por prioridad y luego por cercanía. Después el resto, del más cercano al más lejano. Nunca a más de 200 km.</li>
+              <li><b>Servicio inmediato:</b> se suma un proveedor nuevo cada minuto y los anteriores siguen pudiendo aceptar. Si en 5 minutos nadie lo toma, vuelve a ti. Tu unidad puede cambiar estos tiempos.</li>
+              <li><b>Servicio programado:</b> se ofrece por niveles de prioridad, solo en la WIP app y en la web, no por WhatsApp.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step__dot">2</div>
+      <div class="step__body">
+        <h3>Al proveedor le llega la oferta</h3>
+        <p class="step__lead">Por dónde le llega depende de su situación. El primero que acepta se lo queda.</p>
+        <div class="branches">
+          <div class="branch branch--main">
+            <span class="branch__if">Si alguien de su empresa está conectado en la WIP app</span>
+            <h4>Le suena y la ve en la WIP app</h4>
+            <p>La oferta aparece con sonido y queda en «Por responder»: ve el servicio, origen, destino y cuántos colaboradores tiene libres. Acepta o rechaza con un toque. Si en 1 minuto no responde, también le llega por WhatsApp.</p>
+            <div class="shot shot--sm"><img src="/capacitaciones/auxilia/img/g2-ofertas.webp" alt="Pestaña Ofertas de la WIP app con Aceptar y Rechazar" loading="lazy"></div>
+          </div>
+          <div class="branch">
+            <span class="branch__if">Si tiene cuenta pero nadie está conectado</span>
+            <h4>Le llega por WhatsApp de inmediato</h4>
+            <p>Desde tu número de WhatsApp si lo tienes conectado a WIP; si no, desde el de WIP.</p>
+            <div class="phone phone--sm"><div class="phone__screen" style="min-height:0">
+              <div class="wa-head"><div class="wa-avatar">AUX</div><div><div class="wa-name">Auxilia</div><div class="wa-sub">Cuenta de empresa</div></div></div>
+              <div class="wa-chat">
+                <div class="wa-msg">Hola Carlos. El servicio N.º 48213 de Auxilia está pendiente de la respuesta de Grúas del Norte.
+🚗 Grúa liviana
+📍 Santo Domingo · hoy 3:40 p. m.
+Si lo aceptan, queda en Aceptados sin colaborador para asignar a su colaborador en WIP. Responde pronto para tomarlo.<div class="wa-foot">Wiptool</div><small>3:21</small></div>
+                <div class="wa-btns"><div class="wa-btn">Aceptar servicio</div><div class="wa-btn">Rechazar</div></div>
+              </div>
+            </div></div>
+          </div>
+          <div class="branch">
+            <span class="branch__if">Si no tiene cuenta y confirmó tu invitación</span>
+            <h4>Le llega el mismo WhatsApp</h4>
+            <p>Solo servicios inmediatos. Al aceptar, WIP le escribe para que complete su registro y pueda atenderlo.</p>
+            <div class="phone phone--sm"><div class="phone__screen" style="min-height:0">
+              <div class="wa-chat">
+                <div class="wa-msg wa-msg--out">Aceptar servicio<small>3:22 ✓✓</small></div>
+                <div class="wa-msg">Hola Carlos, aceptaste el servicio N.º 48213 de Auxilia.
+
+Completa tu registro en WIP para atenderlo: desde tu perfil puedes hacer seguimiento del servicio y crear a tus colaboradores.<small>3:22</small></div>
+                <div class="wa-btns"><div class="wa-btn wa-btn--link">Completar registro</div></div>
+              </div>
+            </div></div>
+            <p>Si en 5 minutos no ha completado el registro, te avisamos: «El proveedor no tiene perfil en WIP».</p>
+          </div>
+        </div>
+        <div class="callout"><strong>Para servicios inmediatos,</strong> los colaboradores de tus proveedores que estén conectados y cerca también pueden recibir la oferta directamente en su celular (paso 5).</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step__dot">3</div>
+      <div class="step__body">
+        <h3>Acepta y elige quién lo atiende</h3>
+        <p class="step__lead">Al aceptar, el servicio queda a nombre del proveedor, en «Aceptados sin colaborador», y se abre «¿Quién lo atiende?». Si aceptó por WhatsApp, le respondemos con el enlace para abrirlo en la WIP app.</p>
+        <div class="row">
+          <div class="shot"><img src="/capacitaciones/auxilia/img/g2-quien.webp" alt="¿Quién lo atiende? con la lista de colaboradores" loading="lazy"></div>
+          <div class="phone"><div class="phone__screen" style="min-height:0">
+            <div class="wa-head"><div class="wa-avatar">AUX</div><div><div class="wa-name">Auxilia</div><div class="wa-sub">Cuenta de empresa</div></div></div>
+            <div class="wa-chat">
+              <div class="wa-msg wa-msg--out">Aceptar servicio<small>3:22 ✓✓</small></div>
+              <div class="wa-msg">Listo: Grúas del Norte aceptó el servicio N.º 48213. Ábrelo en la WIP app para asignar el colaborador: platform.wiptool.com/app/s/…<small>3:22</small></div>
+            </div>
+          </div></div>
+        </div>
+        <div class="branches" style="margin-top:18px">
+          <div class="branch branch--main">
+            <span class="branch__if">Si lo asigna a un colaborador</span>
+            <h4>El colaborador tiene 1 minuto para aceptar</h4>
+            <p>Le llega a su celular. Si no responde a tiempo o lo rechaza, vuelve a «Aceptados sin colaborador» para elegir a otro.</p>
+          </div>
+          <div class="branch">
+            <span class="branch__if">Si toca «Lo atiendo yo»</span>
+            <h4>Queda a su nombre de una vez</h4>
+            <p>Para el dueño o la persona que también hace servicios.</p>
+          </div>
+          <div class="branch">
+            <span class="branch__if">Si toca «Ofrecer a todos los libres»</span>
+            <h4>WIP busca entre su equipo</h4>
+            <p>Se lo ofrece a sus colaboradores libres, uno por minuto. Si en 5 minutos nadie lo toma, le avisamos para que lo asigne a mano o lo devuelva.</p>
+          </div>
+          <div class="branch">
+            <span class="branch__if">Si lo devuelve</span>
+            <h4>Vuelve a ti o a la búsqueda</h4>
+            <p>Elige el motivo. Si la búsqueda sigue abierta, el servicio sigue buscando; si no, vuelve a ti y te avisamos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step__dot">4</div>
+      <div class="step__body">
+        <h3>Si acepta pero no asigna colaborador</h3>
+        <p class="step__lead">WIP se lo recuerda y te mantiene informado. Esto aplica a servicios inmediatos.</p>
+        <div class="branches">
+          <div class="branch">
+            <span class="branch__if">A los 5 minutos</span>
+            <h4>Primer recordatorio</h4>
+            <p>Si tiene un único colaborador y está libre, se lo asignamos a él. Si no, le recordamos: «Aún no asignas el colaborador del servicio N.º 48213. Ábrelo en la WIP app para asignarlo».</p>
+          </div>
+          <div class="branch">
+            <span class="branch__if">A los 15 minutos</span>
+            <h4>Segundo recordatorio y aviso para ti</h4>
+            <p>Se lo recordamos otra vez y a ti te llega: «El proveedor no ha asignado colaborador».</p>
+          </div>
+          <div class="branch">
+            <span class="branch__if">Si tu unidad pone un límite</span>
+            <h4>Vuelve a ti sin asignar</h4>
+            <p>Puedes fijar «Tiempo del proveedor para poner colaborador» (1 a 120 minutos). Al vencer, el servicio vuelve a ti.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step__dot">5</div>
+      <div class="step__body">
+        <h3>Al colaborador le llega el servicio</h3>
+        <p class="step__lead">Lo recibe en la WIP app con sonido. Si no la abre a tiempo, también le llega por WhatsApp.</p>
+        <div class="row">
+                    <div class="phone"><div class="phone__screen" style="min-height:0">
+            <div class="wa-head"><div class="wa-avatar">AUX</div><div><div class="wa-name">Auxilia</div><div class="wa-sub">Cuenta de empresa</div></div></div>
+            <div class="wa-chat">
+              <div class="wa-msg">Hola Luis. El servicio N.º 48213 de Auxilia está pendiente de tu respuesta.
+🚗 Grúa liviana
+📍 Santo Domingo · hoy 3:40 p. m.
+⏱️ Llegarías en 18 min.
+Responde con los botones de este mensaje. Si lo aceptas, continúa el servicio en la WIP app.<small>3:23</small></div>
+              <div class="wa-btns"><div class="wa-btn">Aceptar servicio</div><div class="wa-btn">No puedo</div><div class="wa-btn wa-btn--link">Ver en la app</div></div>
+            </div>
+          </div></div>
+          <div class="notes">
+            <ul>
+              <li><b>Si está conectado:</b> la oferta aparece en la app y, si en 1 minuto no responde, le llega el WhatsApp.</li>
+              <li><b>Si no está conectado:</b> le llega el WhatsApp de inmediato.</li>
+              <li><b>Si acepta por WhatsApp:</b> le respondemos con el enlace para abrir el servicio en la WIP app.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step__dot">6</div>
+      <div class="step__body">
+        <h3>Va en camino, llega y finaliza</h3>
+        <p class="step__lead">Tú lo sigues en vivo desde la web. Tu cliente recibe un WhatsApp cuando el servicio es aceptado y otro cuando el colaborador va en camino, y al final le pedimos que califique.</p>
+        <div class="row">
+                    <div class="notes">
+            <ul>
+              <li><b>Semáforo de llegada:</b> verde si llegará a la hora prometida, amarillo si va justo y rojo si llegará más de 10 minutos tarde.</li>
+              <li>En programados, el semáforo se pone amarillo 15 minutos antes de la hora.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step__dot">!</div>
+      <div class="step__body">
+        <h3>Si nadie lo toma</h3>
+        <p class="step__lead">El servicio vuelve a ti para que lo asignes a mano o lo envíes de nuevo, y te avisamos por qué.</p>
+        <div class="branches">
+          <div class="branch"><span class="branch__if">No había a quién ofrecerlo</span><p>«Tu servicio volvió sin asignar: no encontramos a quién ofrecérselo».</p></div>
+          <div class="branch"><span class="branch__if">Todos rechazaron</span><p>«Tu servicio volvió sin asignar: todos rechazaron».</p></div>
+          <div class="branch"><span class="branch__if">Se acabó el tiempo</span><p>«Tu servicio volvió sin asignar: nadie lo tomó a tiempo».</p></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============================================================ -->
+<section class="guide" id="equipo">
+  <div class="guide__head">
+    <span class="guide__num">Guía 3</span>
+    <h2>El proveedor suma a sus colaboradores</h2>
+    <p>Cuando tu proveedor ya tiene su perfil, invita a sus colaboradores desde <b>Equipo → Invitar colaborador</b> en la WIP app, o desde la web.</p>
+  </div>
+
+  <div class="tree">
+    <div class="step">
+      <div class="step__dot">1</div>
+      <div class="step__body">
+        <h3>Lo invita con nombre, apellido y WhatsApp</h3>
+        <div class="row">
+          <div class="shot"><img src="/capacitaciones/auxilia/img/g3-invitar-colaborador.webp" alt="Formulario Invitar colaborador en la WIP app" loading="lazy"></div>
+          <div class="phone"><div class="phone__screen" style="min-height:0">
+            <div class="wa-head"><div class="wa-avatar">WIP</div><div><div class="wa-name">WIP</div><div class="wa-sub">Cuenta de empresa</div></div></div>
+            <div class="wa-chat">
+              <div class="wa-msg">Hola Luis. Grúas del Norte te registró como colaborador en WIP y tu acceso ya está activo.
+
+Para ver los servicios que te asignen, entra a la WIP app con este número de WhatsApp.
+
+Al entrar quedarás vinculado a Grúas del Norte automáticamente.<small>10:05</small></div>
+              <div class="wa-btns"><div class="wa-btn wa-btn--link">Abrir WIP</div></div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step__dot">2</div>
+      <div class="step__body">
+        <h3>Entra a la WIP app con su WhatsApp</h3>
+        <p class="step__lead">Toca «Entrar con WhatsApp», escribe su número y recibe un código. No necesita crear cuenta ni contraseña.</p>
+        <div class="row">
+          <div class="shot"><img src="/capacitaciones/auxilia/img/g3-login.webp" alt="Pantalla de entrada de la WIP app" loading="lazy"></div>
+          <div class="shot"><img src="/capacitaciones/auxilia/img/g3-whatsapp.webp" alt="Entrar con WhatsApp: escribe tu número" loading="lazy"></div>
+        </div>
+        <div class="branches" style="margin-top:18px">
+          <div class="branch branch--main">
+            <span class="branch__if">Al entrar</span>
+            <h4>Queda vinculado a la empresa</h4>
+            <p>Confirma su nombre, que ya viene escrito, y puede agregar un correo de respaldo. Desde ese momento recibe servicios.</p>
+            <span class="state state--ok">En el equipo</span>
+          </div>
+          <div class="branch">
+            <span class="branch__if">Si no hace nada</span>
+            <h4>Aparece en «Invitados sin entrar»</h4>
+            <p>La invitación vale 30 días. Se puede reenviar hasta 3 veces, con 48 horas entre envíos.</p>
+            <span class="state state--warn">Invitado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">Material de capacitación preparado por WIP para Auxilia. Uso interno: no lo compartas fuera de tu equipo. Los nombres y números de los ejemplos son inventados.</div>
+</footer>
+
+</body>
+</html>
