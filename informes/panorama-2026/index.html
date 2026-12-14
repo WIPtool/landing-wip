@@ -358,6 +358,10 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 .cab figcaption b{background:var(--lime-2);color:var(--ink);font-family:var(--display);font-weight:900;font-size:44px;line-height:1;padding:2px 12px 4px}
 .cab figcaption span{font-size:14px;font-weight:600;line-height:1.3}
 @media (max-width:860px){.sol.pc.foto{grid-template-columns:1fr}}
+.vid-sec{padding:40px 24px 8px}
+.vid-sec h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(28px,4vw,42px);line-height:1.05;margin:14px 0 22px}
+.vid-box{background:var(--ink);border:2px solid var(--ink);box-shadow:12px 12px 0 var(--lime-2)}
+.vid-box video{display:block;width:100%;aspect-ratio:16/9;background:var(--ink)}
 .tuyo{margin-top:22px;background:rgba(255,255,255,.06);border:1px solid rgba(219,255,87,.45);border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
 .tuyo h3{font-family:var(--display);font-weight:900;font-size:21px;color:var(--lime-2)}
 .tuyo p{color:#D7DBE5;font-size:15px;margin-top:6px}
@@ -988,6 +992,11 @@ footer .wrap{border-top:0;padding-top:0}
     <a class="mod" href="https://www.wiptool.com/software-empresas-de-asistencia?utm_source=informe&amp;utm_medium=digital&amp;utm_campaign=panorama-2026&amp;utm_content=modulo-wipi#wipi" target="_blank" rel="noopener" data-t="modulo-wipi-2"><h3>Wipi, la IA de Wip</h3><p>Crea servicios, configura y saca informes con solo preguntar.</p><span class="r">Resuelve: trabajo manual</span><span class="ir">Ver módulo →</span></a>
   </div>
 </section>
+<section class="vid-sec wrap rv" aria-label="Video de Wip">
+  <p class="num"><span>▶</span>Wip en acción</p>
+  <h2>Así se ve tu operación en Wip</h2>
+  <div class="vid-box"><video src="/video/wip-corporativo.mp4" poster="/video/wip-corporativo-portada.webp" controls playsinline preload="none" data-t="video-informe" aria-label="Video de Wip Corporativo: la plataforma IA que opera asistencias contigo"></video></div>
+</section>
 </main>
 
 <section class="fin" id="siguiente" data-sec="siguiente">
@@ -1124,5 +1133,6 @@ footer .wrap{border-top:0;padding-top:0}
 })();
 </script>
 <script>(function(){var r=document.querySelectorAll('.rd');function f(){r.forEach(function(e){e.firstElementChild.style.setProperty('--k',e.clientWidth/1200)})}f();addEventListener('resize',f);if(window.ResizeObserver)r.forEach(function(e){new ResizeObserver(f).observe(e)})})();</script>
+<script>(function(){var v=document.querySelector('.vid-box video');if(!v)return;var y=false;v.addEventListener('play',function(){if(y)return;y=true;if(window.wipTrack)wipTrack('clic',{destino:'video-informe'});});})();</script>
 </body>
 </html>
