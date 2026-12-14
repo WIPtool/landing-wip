@@ -60,7 +60,7 @@ h1{font-family:'Satoshi','Inter',sans-serif;font-weight:900;font-size:clamp(32px
 .inside li{padding-left:28px;position:relative;font-size:15.5px;color:var(--navy-soft)}
 .inside li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--lime)}
 .lead-form{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(22,29,49,.07);padding:clamp(22px,3.4vw,32px);display:flex;flex-direction:column;gap:14px;position:sticky;top:20px}
-.lead-form h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.lead-form h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
 .lead-form>p{font-size:14.5px;color:var(--navy-soft);margin-top:-6px}
 .field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
 .field input,.field select{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--navy)}
@@ -114,7 +114,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div>
       <form class="lead-form" id="informe-form" novalidate>
         <h2>Descarga el informe</h2>
-        <p>Gratis, en PDF. Lo enviamos solo a correos corporativos.</p>
         <div class="hp-field" aria-hidden="true"><label>No llenar este campo <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></div>
         <div class="field">
           <label for="i-nombre">Nombre completo <span class="star">*</span></label>
