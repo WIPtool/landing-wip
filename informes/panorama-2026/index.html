@@ -235,6 +235,102 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 .tuyo p{color:#D7DBE5;font-size:15px;margin-top:6px}
 @media (max-width:860px){.preg,.dias{grid-template-columns:1fr 1fr}.cuatro,.tuyo{grid-template-columns:1fr}}
 @media (max-width:520px){.preg{grid-template-columns:1fr}.dia .n{font-size:17px;white-space:nowrap}.dia{padding:14px 12px}}
+/* === Diseño del boletín "Lo nuevo en Wip" (13 dic 2026): blanco, navy, lima, títulos en mayúscula y rótulos monoespaciados === */
+:root{--ink:#0b1020;--ink-soft:#1f2740;--gray:#4a5468;--bg:#fff;--line:#e3e6ec;--lime-deep:#0b1020;--mono:Consolas,'SFMono-Regular',Menlo,'Courier New',monospace}
+body{background:#fff}
+.top{background:rgba(255,255,255,.94)}
+.top .t{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+.top .cta{background:var(--ink);color:var(--lime-2);text-transform:uppercase;letter-spacing:1px;font-size:12px;padding:10px 18px}
+.top .cta:hover{background:var(--ink-soft)}
+.prog{background:var(--lime-2);height:4px}
+.hero{background:#fff;color:var(--ink);padding:64px 0 40px}
+.hero:after{display:none}
+.badge{background:none;padding:0;border-radius:0;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:2px;color:var(--ink)}
+.badge:before{content:"\25CF";color:#9fbf1f;margin-right:10px}
+.hero h1{text-transform:uppercase;font-size:clamp(40px,7.2vw,82px);line-height:1.08;letter-spacing:-.02em;max-width:none;margin:22px 0 18px}
+.hl{background:var(--lime-2);padding:0 .14em;white-space:nowrap;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero .reg{color:var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+.hero .lead{color:var(--gray)}
+.kpis{gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.kpi{background:none;border:0;border-radius:0;padding:22px 22px 22px 0}
+.kpi+.kpi{border-left:1px solid var(--line);padding-left:22px}
+.kpi .n{color:var(--ink)}
+.kpi:first-child .n{background:var(--lime-2);display:inline-block;padding:2px 8px}
+.kpi p{color:var(--gray)}
+.about{color:var(--gray)}
+.toc{padding:28px 24px 8px}
+.toc h2{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--ink)}
+.toc ol{gap:0;border-top:2px solid var(--ink)}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li:not(:nth-child(3n+1)) a{border-left:1px solid var(--line)}
+.toc a{background:none;border:0;border-radius:0;padding:16px 14px;font-size:12.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transform:none!important}
+.toc li:nth-child(3n+1) a{padding-left:0}
+.toc a span{background:var(--lime-2);color:var(--ink);font-family:var(--mono);font-size:12px;padding:2px 6px;min-width:0}
+.toc a:hover{background:#f6f7f8;border-color:var(--line)}
+.toc a.visto{background:#fbffe8}
+.num{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--ink);font-weight:700}
+.num span{background:var(--lime-2);padding:3px 7px;margin-right:8px}
+.cap h2{text-transform:uppercase;font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin:16px 0 14px}
+.cap .sub{color:var(--gray)}
+.card{border:0;border-top:2px solid var(--ink);border-radius:0;padding:22px 0 6px;background:none}
+.stat{border:0;border-top:2px solid var(--ink);border-radius:0;padding:16px 0;background:none}
+.stats .stat:first-child{background:var(--lime-2);border-top-color:var(--lime-2);padding:18px 20px}
+.stat .n{font-size:38px}
+.sol{background:var(--lime-2);color:var(--ink);border-radius:0;padding:28px 30px}
+.sol .k{color:var(--ink);font-family:var(--mono);letter-spacing:2px}
+.sol .k:before{background:var(--ink)}
+.sol p{color:var(--ink)}
+.go{background:var(--ink);color:var(--lime-2);text-transform:uppercase;letter-spacing:1px;font-size:13px;padding:14px 22px}
+.go:hover{background:var(--ink-soft)}
+.ger{border:0;border-top:2px solid var(--ink);border-radius:0;padding:18px 0;background:none}
+.dia{border:0;border-top:2px solid var(--ink);border-radius:0;padding:16px 0;background:none}
+.dia .f{font-family:var(--mono);text-transform:uppercase;letter-spacing:1px;font-size:11px;color:var(--gray)}
+.dia .n{color:var(--ink);font-size:30px}
+.preg a{border:0;border-top:2px solid var(--ink);border-radius:0;background:none;padding:14px 12px 14px 0}
+.preg a:hover{background:#f6f7f8}
+.preg a span{display:inline-block;background:var(--lime-2);color:var(--ink);font-family:var(--mono);letter-spacing:1px;text-transform:uppercase;padding:2px 6px;margin-bottom:8px}
+.mods{gap:0 22px}
+.mod{border:0;border-top:2px solid var(--ink);border-radius:0;padding:18px 0 22px;background:none}
+.mod:hover{transform:none;box-shadow:none;border-color:var(--ink)}
+.mod:hover h3{text-decoration:underline}
+.mod .r{background:var(--lime-2);color:var(--ink);border-radius:0;font-family:var(--mono);font-size:11.5px}
+.tabs button{border-radius:0;font-family:var(--mono);text-transform:uppercase;letter-spacing:1px;font-size:12px;background:#fff}
+.tabs button.on{background:var(--ink);color:var(--lime-2)}
+.tip{border-radius:0;background:#f6f7f8}
+.calc{border-radius:0;border:0;background:var(--lime-2)}
+.calc .row div{border:0;border-top:2px solid var(--ink);border-radius:0}
+.tb th,.cmp th{font-family:var(--mono);color:var(--ink);letter-spacing:1.5px;font-size:11.5px;border-bottom:1px solid var(--ink)}
+.hb .bar,.hb .bar i,.steps .bar,.steps .bar i{border-radius:0}
+.steps .bar i{background:var(--ink)}
+.hrs i{border-radius:2px 2px 0 0}
+.hrs .hi i{background:var(--ink)}
+.hrs button:hover i,.hrs button.on i{background:#b8db2f}
+.fin{background:var(--lime-2);color:var(--ink)}
+.fin .num{color:var(--ink)!important}
+.fin .num span{background:var(--ink);color:var(--lime-2)}
+.fin h2{text-transform:uppercase}
+.fin .sub{color:var(--ink)}
+.op{background:#fff;color:var(--ink);border:0;border-top:2px solid var(--ink);border-radius:0}
+.op:hover{background:#f6f7f8}
+.op p{color:var(--gray)}
+.op span{color:var(--ink)}
+.op.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.op.main:hover{background:var(--ink-soft)}
+.op.main p{color:#c4cbda}.op.main span{color:var(--lime-2)}
+.fin a[data-t=pdf]{color:var(--ink)!important;text-decoration:underline}
+.tuyo{background:#fff;border:0;border-top:2px solid var(--ink);border-radius:0}
+.tuyo h3{color:var(--ink);text-transform:uppercase}
+.tuyo p{color:var(--gray)}
+.met{color:#3a4257}
+.met a{color:var(--ink)!important}
+footer{padding:30px 0 34px}
+footer .wrap{border-top:0;padding-top:0}
+@media (max-width:860px){
+  .kpi+.kpi{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .toc li:not(:nth-child(3n+1)) a{border-left:0}
+  .toc li a{padding-left:0}
+  .mods{gap:0 16px}
+}
 </style>
 </head>
 <body>
@@ -251,7 +347,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 <section class="hero">
   <div class="wrap">
     <span class="badge">Informe Wip · Edición completa · Noviembre 2026</span>
-    <h1>Panorama de las asistencias en LATAM 2026</h1>
+    <h1>Panorama de las asistencias en <span class="hl">LATAM 2026</span></h1>
     <p class="reg">Colombia, Centroamérica y el Caribe · Para aseguradoras y empresas de asistencia</p>
     <p class="lead">Lo que muestra la operación real de asistencias en la región, y qué cambia cuando la operación corre en Wip.</p>
     <div class="kpis">
@@ -283,7 +379,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 
 <main>
 <section class="cap wrap" id="resumen" data-sec="resumen">
-  <div class="num">00 · Resumen ejecutivo</div>
+  <div class="num"><span>00</span>Resumen ejecutivo</div>
   <h2>Siete tendencias que marcan las asistencias en la región</h2>
   <p class="sub">Nuestra lectura de la operación real de asistencias en 2026: qué está pasando, qué implica para el negocio y qué recomendamos.</p>
   <div class="preg rv">
@@ -311,7 +407,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 </section>
 
 <section class="cap wrap" id="llegada" data-sec="llegada">
-  <div class="num">01 · La llegada</div>
+  <div class="num"><span>01</span>La llegada</div>
   <h2>Solo 4 de cada 10 grúas llegan en una hora</h2>
   <p class="sub">Es el tiempo real del sector: las guías públicas prometen de 30 a 90 minutos en ciudad y la operación real está en el extremo alto. La llegada depende sobre todo de la red, de qué grúa está cerca y a qué hora.</p>
   <div class="grid2 rv">
@@ -368,7 +464,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 </section>
 
 <section class="cap wrap" id="noche" data-sec="noche">
-  <div class="num">02 · La noche y la semana</div>
+  <div class="num"><span>02</span>La noche y la semana</div>
   <h2>Casi 1 de cada 5 asistencias entra de noche</h2>
   <p class="sub">En vial y jurídica es casi 1 de cada 4 entre las 7 p. m. y las 6 a. m., justo cuando la cabina tiene menos gente.</p>
   <div class="card rv" style="margin-top:28px">
@@ -400,7 +496,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 </section>
 
 <section class="cap wrap" id="cancelaciones" data-sec="cancelaciones">
-  <div class="num">03 · Cancelaciones</div>
+  <div class="num"><span>03</span>Cancelaciones</div>
   <h2>De noche se cancela el doble que en la mañana</h2>
   <p class="sub">Entre las 8 y las 11 p. m. la cancelación vial supera el 10 %. Cada cancelación es un asegurado que se quedó sin su servicio.</p>
   <div class="card rv" style="margin-top:28px">
@@ -461,7 +557,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 </section>
 
 <section class="cap wrap" id="verticales" data-sec="verticales">
-  <div class="num">04 · Nuevas verticales</div>
+  <div class="num"><span>04</span>Nuevas verticales</div>
   <h2>La demanda se diversifica</h2>
   <p class="sub">Salud, mascotas, hogar y beneficios ganan peso año a año frente a vial y jurídica. Y hogar y mascotas se cancelan casi el doble que una grúa.</p>
   <div class="grid2 rv">
@@ -505,7 +601,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 </section>
 
 <section class="cap wrap" id="temporada" data-sec="temporada">
-  <div class="num">05 · Temporada 2026 y 2027</div>
+  <div class="num"><span>05</span>Temporada 2026 y 2027</div>
   <h2>Diciembre pide capacidad extra, enero la deja ociosa</h2>
   <p class="sub">El lunes antes de Navidad de 2025 la demanda vial fue 68 % más alta que un día normal de diciembre. Enero y febrero caen entre 13 % y 27 %.</p>
   <div class="card rv" style="margin-top:28px;padding-bottom:40px">
@@ -547,7 +643,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 </section>
 
 <section class="cap wrap" id="red" data-sec="red">
-  <div class="num">06 · Tu red de proveedores</div>
+  <div class="num"><span>06</span>Tu red de proveedores</div>
   <h2>La experiencia del asegurado la entrega tu red</h2>
   <p class="sub">Cerca de la mitad de las asistencias la presta una empresa proveedora externa, y el proveedor que eliges pesa más que el modelo.</p>
   <div class="grid2 rv">
@@ -585,7 +681,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 </section>
 
 <section class="cap wrap" id="resultados" data-sec="resultados">
-  <div class="num">07 · Resultados con Wip</div>
+  <div class="num"><span>07</span>Resultados con Wip</div>
   <h2>Lo que mejora cuando la operación corre en Wip</h2>
   <p class="sub">Así evolucionan las operaciones desde que empiezan a gestionar sus asistencias en Wip.</p>
   <div class="grid2 rv">
@@ -614,7 +710,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 </section>
 
 <section class="cap wrap" id="comite" data-sec="comite">
-  <div class="num">08 · Dónde ocurre y qué medir</div>
+  <div class="num"><span>08</span>Dónde ocurre y qué medir</div>
   <h2>Del dato a la gestión</h2>
   <p class="sub">Dónde se concentra la operación, el mercado por atender y los indicadores que recomendamos seguir.</p>
   <div class="cuatro rv">
@@ -644,7 +740,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 </section>
 
 <section class="cap wrap" id="ruta" data-sec="ruta">
-  <div class="num">09 · Ruta 2027</div>
+  <div class="num"><span>09</span>Ruta 2027</div>
   <h2>Hacia dónde van las asistencias en 2027</h2>
   <p class="sub">Cruzamos la operación que analizamos con el mercado asegurador, el parque automotor, la salud y el clima de la región. Esta es nuestra lectura de lo que viene: qué crece, qué se estabiliza y qué pierde peso.</p>
 
@@ -693,7 +789,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 </section>
 
 <section class="cap wrap" id="modulos" data-sec="modulos">
-  <div class="num">10 · Módulos Wip</div>
+  <div class="num"><span>10</span>Módulos Wip</div>
   <h2>Un módulo para cada hallazgo</h2>
   <p class="sub">Cada hallazgo de este informe tiene un módulo en Wip. El detalle de cada uno está en wiptool.com.</p>
   <div class="mods rv">
@@ -711,7 +807,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 
 <section class="fin" id="siguiente" data-sec="siguiente">
   <div class="wrap">
-    <div class="num" style="color:var(--lime-2)">11 · Siguiente paso</div>
+    <div class="num" style="color:var(--lime-2)"><span>11</span>Siguiente paso</div>
     <h2 style="margin-top:10px">Estas tendencias, en tu operación</h2>
     <p class="sub">Cada hallazgo de este informe se puede medir en tu operación. El equipo de Wip lo revisa contigo, con tus datos.</p>
     <div class="ops">
