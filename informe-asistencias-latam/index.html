@@ -83,15 +83,49 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:880px){.hero{grid-template-columns:1fr;gap:32px}.lead-form{position:static}.stats{grid-template-columns:1fr 1fr 1fr}}
 @media(max-width:520px){.stats{grid-template-columns:1fr}.stat b{font-size:24px}}
+/* diseño del boletín Lo nuevo en Wip (13 dic 2026) */
+:root{--navy:#0b1020;--navy-soft:#4a5468;--bg:#fff;--mono:Consolas,'SFMono-Regular',Menlo,'Courier New',monospace}
+body{background:#fff}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between}
+header .etq{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.hero{padding:48px 0 64px}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:2px;color:var(--navy);margin-bottom:18px}
+.eyebrow:before{content:"\25CF";color:#9fbf1f;margin-right:10px}
+h1{text-transform:uppercase;font-size:clamp(36px,5.4vw,64px);line-height:1.08}
+.hl{background:var(--lime);padding:0 .14em;white-space:nowrap}
+.stats{gap:0;border-top:2px solid var(--navy);border-bottom:1px solid var(--line);margin-top:30px}
+.stat{background:none;color:var(--navy);border-radius:0;padding:18px 16px 18px 0}
+.stat+.stat{border-left:1px solid var(--line);padding-left:16px}
+.stat b{color:var(--navy);font-size:30px}
+.stat:first-child b{background:var(--lime);display:inline-block;padding:2px 8px}
+.stat span{color:var(--navy-soft)}
+.inside h2{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.inside ul{border-top:2px solid var(--navy);gap:0;margin-top:12px}
+.inside li{border-bottom:1px solid var(--line);padding:12px 0 12px 44px;color:var(--navy)}
+.inside{counter-reset:it}
+.inside li{counter-increment:it}
+.inside li::before{content:counter(it,decimal-leading-zero);top:12px;width:auto;height:auto;border-radius:0;background:var(--lime);font-family:var(--mono);font-size:12px;font-weight:700;padding:1px 6px}
+.lead-form{border:0;border-top:4px solid var(--navy);border-radius:0;box-shadow:none;background:var(--lime)}
+.lead-form h2{text-transform:uppercase;font-family:'Satoshi','Inter',sans-serif;font-weight:900;font-size:26px}
+.field label{font-family:var(--mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
+.field input,.field select{border-radius:0;border:1.5px solid var(--navy)}
+.hint,.consent{color:var(--navy)}
+.btn{background:var(--navy);color:var(--lime);text-transform:uppercase;letter-spacing:1px;font-size:14px}
+.btn:hover{background:#1f2740}
+.form-ok{border-radius:0;border:0;border-top:4px solid var(--navy);background:var(--lime)}
+footer{background:var(--navy);color:#9aa2b5;border-top:0}
+footer a{color:#c9cfdc}
+@media(max-width:520px){.stat+.stat{border-left:0;border-top:1px solid var(--line);padding-left:0}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="/" aria-label="Wip, ir al inicio"><img src="/img/informes/wip-logo.png" alt="Wip" height="30"></a></div></header>
+<header><div class="wrap"><a href="/" aria-label="Wip, ir al inicio"><img src="/img/informes/wip-logo.png" alt="Wip" height="30"></a><span class="etq">Informe Wip · 2026</span></div></header>
 <main class="wrap">
   <section class="hero">
     <div>
       <span class="eyebrow">Informe gratuito · Noviembre 2026</span>
-      <h1>Panorama de las asistencias en LATAM 2026</h1>
+      <h1>Panorama de las asistencias en <span class="hl">LATAM 2026</span></h1>
       <p class="lead">Para gerentes de aseguradoras y empresas de asistencia. Los datos reales de la operación de asistencias en la región muestran dónde se cumple y dónde no la promesa al asegurado, cuándo se rompe la operación y qué exige la temporada.</p>
       <a class="btn solo-movil" href="#informe-form" style="margin-top:20px">Descargar el informe gratis</a>
       <div class="stats">
