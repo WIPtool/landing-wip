@@ -48,8 +48,8 @@ cambiar('<p>El asegurado sigue su asistencia por WhatsApp: sabe quién lo atiend
   '<p>Con el seguimiento por WhatsApp de tu Wip el asegurado sabe quién lo atiende y cuándo llega, y comparte su ubicación con un clic. Revisa que esté activo en todas tus verticales: es la palanca más directa para cancelar menos de noche.</p>');
 cambiar('<p>Vial, jurídica, salud, mascotas, hogar y beneficios con las mismas reglas e indicadores. Con Multiservicios, un evento con varios servicios se crea en un solo paso.</p>',
   '<p>Tu Wip opera vial, jurídica, salud, mascotas, hogar y beneficios con las mismas reglas e indicadores, y con Multiservicios creas en un solo paso un evento con varios servicios. Si sumas una vertical en 2027, no necesitas otro sistema.</p>');
-cambiar('<p>Si te falta cobertura en temporada, Wip te ayuda a conectar proveedores por tipo de servicio donde operas*, y con Wipi ves la demanda de cada día con solo preguntar.</p>',
-  '<p>Para la temporada, pregúntale a Wipi por la demanda de cada día y prepara tu red con tiempo. Si te falta cobertura en algún tipo de servicio, cuéntale a tu ejecutivo de Wip: te ayudamos a conectar proveedores donde operas*.</p>');
+cambiar('<p>En temporada, Wip te ayuda a anticiparte: con Wipi ves la demanda de cada día con solo preguntar y preparas tu red con tiempo. Y si te falta cobertura en algún tipo de servicio, puedes acceder a proveedores que ya están en Wip, por fuera de tu red*.</p>',
+  '<p>Para la temporada, en tu Wip pregúntale a Wipi por la demanda de cada día y prepara tu red con tiempo. Y si te falta cobertura en algún tipo de servicio, puedes acceder a proveedores que ya están en Wip, por fuera de tu red*: cuéntale a tu ejecutivo de Wip.</p>');
 cambiar('<p>Con Wipi, la IA de Wip, sacas estos indicadores de tu operación con solo preguntar.</p>',
   '<p>Estos cuatro indicadores ya están en tu Wip: pídeselos a Wipi cada mes o míralos en Reportería, sin armar informes a mano.</p>');
 cambiar('<p>Vial, jurídica, salud, hogar y mascotas en una sola plataforma: sumas una asistencia o un proveedor nuevo sin cambiar de sistema, y con Wipi ves cada mes cómo se mueve tu mezcla.</p>',
