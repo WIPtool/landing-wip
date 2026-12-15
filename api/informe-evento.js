@@ -21,7 +21,7 @@ export default async function handler(req, res) {
   const c = String(d.c || '');
   if (!CODIGO.test(c) || !['abrir', 'resumen'].includes(d.evento)) return res.status(204).end();
   await enviarAN8n({
-    c, evento: d.evento, informe: 'panorama-2026',
+    c, evento: d.evento, informe: d.informe === 'panorama-2026-clientes' ? 'panorama-2026-clientes' : 'panorama-2026',
     capitulos: lista(d.capitulos, 20), clics: lista(d.clics, 40), graficas: lista(d.graficas, 10),
     calculadora: d.calculadora === true, segundos: Math.max(0, Math.min(3600, Math.round(Number(d.segundos) || 0))),
     // Quién y cómo: id del navegador (varios por código = se reenvió), equipo, de dónde llegó, hasta dónde bajó,

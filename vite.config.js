@@ -74,6 +74,8 @@ function cleanUrlsDev() {
           req.url = '/inversion/onepager/';
         } else if (req.url === '/informe-asistencias-latam' || req.url.startsWith('/informe-asistencias-latam?')) {
           req.url = '/informe-asistencias-latam/' + req.url.slice('/informe-asistencias-latam'.length);
+        } else if (req.url === '/informes/panorama-2026-clientes' || req.url.startsWith('/informes/panorama-2026-clientes?')) {
+          req.url = '/informes/panorama-2026-clientes/' + req.url.slice('/informes/panorama-2026-clientes'.length);
         } else if (req.url === '/informes/panorama-2026' || req.url.startsWith('/informes/panorama-2026?')) {
           req.url = '/informes/panorama-2026/' + req.url.slice('/informes/panorama-2026'.length);
         } else if (req.url === '/informeFixit/WipIA') {
@@ -120,6 +122,7 @@ export default defineConfig({
         inversionOnepager: resolve(__dirname, 'inversion/onepager/index.html'),
         informeAsistenciasLatam: resolve(__dirname, 'informe-asistencias-latam/index.html'),
         informesPanorama2026: resolve(__dirname, 'informes/panorama-2026/index.html'),
+        informesPanorama2026Clientes: resolve(__dirname, 'informes/panorama-2026-clientes/index.html'),
         informeFixitWipIA: resolve(__dirname, 'informeFixit/WipIA/index.html'),
         informeWipAviseAsistencia: resolve(__dirname, 'informeWip/AviseAsistencia/index.html'),
         informeWipPrelegal: resolve(__dirname, 'informeWip/Prelegal/index.html'),
