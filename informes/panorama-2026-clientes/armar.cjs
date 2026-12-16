@@ -25,7 +25,7 @@ const cambiarRe = (re, nuevo, minimo = 1) => {
 
 // Encabezado, pestaña y pie.
 cambiar('<title>Panorama de las asistencias en LATAM 2026-2027 | Informe Wip</title>', '<title>Panorama de las asistencias en LATAM 2026-2027 | Edición especial Wip</title>');
-cambiar('Informe Wip · Edición completa · Noviembre 2026', 'Informe Wip · Edición especial · Noviembre 2026');
+cambiar('Informe Wip · Edición completa · Noviembre 2026', 'Informe Wip · Edición especial · Diciembre 2026');
 cambiar('<span>Informe Wip · Noviembre 2026</span>', '<span>Informe Wip · Edición especial</span>');
 cambiarRe(/\n\s*<a class="cta" href="https:\/\/calendly\.com[^>]*>Agendar diagnóstico<\/a>/, '');
 
