@@ -25,8 +25,8 @@ const cambiarRe = (re, nuevo, minimo = 1) => {
 
 // Encabezado, pestaña y pie.
 cambiar('<title>Panorama de las asistencias en LATAM 2026-2027 | Informe Wip</title>', '<title>Panorama de las asistencias en LATAM 2026-2027 | Edición especial Wip</title>');
-cambiar('Informe Wip · Edición completa · Noviembre 2026', 'Informe Wip · Edición especial · Diciembre 2026');
-cambiar('<span>Informe Wip · Noviembre 2026</span>', '<span>Informe Wip · Edición especial</span>');
+cambiar('Informe Wip · Edición completa · Diciembre 2026', 'Informe Wip · Edición especial · Diciembre 2026');
+cambiar('<span>Informe Wip · Diciembre 2026</span>', '<span>Informe Wip · Edición especial</span>');
 cambiarRe(/\n\s*<a class="cta" href="https:\/\/calendly\.com[^>]*>Agendar diagnóstico<\/a>/, '');
 
 // Medición: misma ruta, otra edición.
@@ -60,9 +60,11 @@ cambiar('<div class="nx-t"><p class="nx-k">Siguiente paso</p><h3>Mira estas tend
   '<div class="nx-t"><p class="nx-k">En tu Wip</p><h3>Compara con tus propios números</h3><p>Pídele a Wipi cuánto tarda hoy tu técnico en aceptar, cuántos servicios finalizas y cuánto cancelas, y ponlo al lado de esta tabla.</p></div>');
 
 // Capítulo 11: lo que ya tienen, sin enlaces de venta.
-cambiar('<h2>Una herramienta para cada hallazgo</h2>', '<h2>Lo que ya tienes en Wip para cada hallazgo</h2>');
-cambiar('<p class="sub">Cada hallazgo de este informe se puede gestionar con tecnología. Estas son las herramientas para hacerlo, con el detalle en wiptool.com.</p>',
-  '<p class="sub">Cada hallazgo de este informe tiene un módulo en tu plataforma. Si alguno todavía no lo usas, tu ejecutivo de Wip te ayuda a activarlo.</p>');
+cambiar('lo que ya no es negociable y cómo lo resuelve Wip.</p>', 'lo que ya no es negociable y lo que ya tienes en Wip para lograrlo.</p>');
+cambiar('<p class="s">Si a tu operación le falta alguno de estos puntos, es por donde empezar.</p>',
+  '<p class="s">Todos se pueden hacer con tu Wip. Si alguno todavía no lo usas, es por donde empezar este mes.</p>');
+cambiar('<p class="tec-k">Cómo lo resuelve Wip</p>\n  <div class="mods rv" style="margin-top:14px">',
+  '<p class="tec-k">Ya lo tienes en Wip</p>\n  <p class="sub" style="margin-top:10px;font-size:16px">Cada hallazgo de este informe tiene un módulo en tu plataforma. Si alguno todavía no lo usas, tu ejecutivo de Wip te ayuda a activarlo.</p>\n  <div class="mods rv" style="margin-top:14px">');
 cambiarRe(/<a class="mod" href="[^"]*" target="_blank" rel="noopener" data-t="[^"]*">([\s\S]*?)<span class="ir">Ver módulo →<\/span><\/a>/g, '<div class="mod">$1</div>', 8);
 
 // Sin el video comercial.

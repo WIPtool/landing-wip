@@ -515,7 +515,7 @@ footer .wrap{border-top:0;padding-top:0}
 @media (max-width:860px){.vt-g{grid-template-columns:1fr!important}.vt{grid-template-columns:1fr}.vt-c,.vt-c:first-child,.vt-c:last-child{padding:0 0 10px;border-right:0;border-bottom:2px solid var(--ink)}.vt-c:last-child{border-bottom:0}}
 
 .nx{margin-top:34px;position:relative;padding:26px 0;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;isolation:isolate}
-.nx:before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background-color:var(--lime-2);background-image:radial-gradient(rgba(11,16,32,.22) 1.2px,transparent 1.6px);background-size:16px 16px;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.25),#000 45%,#000 60%,rgba(0,0,0,.25));mask-image:none}
+.nx:before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background-color:var(--lime-2);background-image:radial-gradient(rgba(11,16,32,.12) 1.2px,transparent 1.6px);background-size:16px 16px;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.25),#000 45%,#000 60%,rgba(0,0,0,.25));mask-image:none}
 .nx:after{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:linear-gradient(90deg,var(--lime-2) 0%,rgba(219,255,87,.55) 50%,var(--lime-2) 100%)}
 .nx-k{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:6px;display:flex;gap:8px;align-items:center}
 .nx-k:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
@@ -530,7 +530,7 @@ html,body{overflow-x:clip}
 /* bloques de Wip: franja verde delgada a todo el ancho */
 .cap .sol{position:relative;isolation:isolate;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:30px 0!important;margin-top:36px;grid-template-columns:minmax(0,360px) 1fr!important;gap:40px!important;align-items:center;color:var(--ink)}
 .cap .sol:not(.pc){grid-template-columns:1fr auto!important}
-.cap .sol:before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-2;background-color:var(--lime-2);background-image:radial-gradient(rgba(11,16,32,.22) 1.2px,transparent 1.6px);background-size:16px 16px}
+.cap .sol:before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-2;background-color:var(--lime-2);background-image:radial-gradient(rgba(11,16,32,.12) 1.2px,transparent 1.6px);background-size:16px 16px}
 .cap .sol:after{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:linear-gradient(90deg,var(--lime-2) 0%,rgba(219,255,87,.55) 50%,var(--lime-2) 100%)}
 .cap .sol .k{font-size:11px!important;letter-spacing:.16em!important;color:var(--ink)!important;margin-bottom:8px}
 .cap .sol .k:before{background:var(--ink)!important;width:7px;height:7px}
@@ -614,7 +614,7 @@ html,body{overflow-x:clip}
 
 /* capítulo 12 ordenado */
 .fin{position:relative;isolation:isolate;background:var(--lime-2)!important;color:var(--ink)!important}
-.fin:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(11,16,32,.2) 1.2px,transparent 1.6px);background-size:16px 16px;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,rgba(0,0,0,.35) 55%,transparent 85%);mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,rgba(0,0,0,.35) 55%,transparent 85%)}
+.fin:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(11,16,32,.11) 1.2px,transparent 1.6px);background-size:16px 16px;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,rgba(0,0,0,.35) 55%,transparent 85%);mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,rgba(0,0,0,.35) 55%,transparent 85%)}
 .fin .num{color:var(--ink)!important}.fin h2,.fin .sub{color:var(--ink)!important}
 .fin .ops{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
 .fin .op{background:#fff!important;color:var(--ink)!important;border:0!important;border-radius:20px!important;padding:24px 24px 22px!important;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 30px rgba(11,16,32,.08);text-decoration:none;transition:transform .2s,box-shadow .2s}
@@ -666,7 +666,11 @@ footer.pie .wrap{max-width:none!important;width:100%;padding-left:clamp(20px,5vw
 .hero h1{font-size:clamp(34px,5.6vw,64px)!important;line-height:1.06!important}
 .sol.pc .pc-t p.sol-nota,.cap .sol .sol-nota{font-size:11.5px!important;line-height:1.4!important;color:rgba(11,16,32,.6)!important;margin:8px 0 0!important}
 /* franjas de Wip: puntos tenues donde va el texto, más visibles a los lados */
-.cap .sol:before,.nx:before{background-image:linear-gradient(90deg,rgba(219,255,87,0) 0%,rgba(219,255,87,.25) 20%,rgba(219,255,87,.5) 38%,rgba(219,255,87,.5) 76%,rgba(219,255,87,.25) 90%,rgba(219,255,87,0) 100%),radial-gradient(rgba(11,16,32,.26) 1.2px,transparent 1.6px)!important;background-size:100% 100%,16px 16px!important;-webkit-mask-image:none!important;mask-image:none!important}.cap .sol:after,.nx:after{background:none!important}
+.cap .sol:before,.nx:before{background-image:linear-gradient(90deg,rgba(219,255,87,0) 0%,rgba(219,255,87,.25) 20%,rgba(219,255,87,.5) 38%,rgba(219,255,87,.5) 76%,rgba(219,255,87,.25) 90%,rgba(219,255,87,0) 100%),radial-gradient(rgba(11,16,32,.13) 1.2px,transparent 1.6px)!important;background-size:100% 100%,16px 16px!important;-webkit-mask-image:none!important;mask-image:none!important}.cap .sol:after,.nx:after{background:none!important}
+.tec-k{margin-top:40px;font-family:var(--mono);font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:10px}.tec-k:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lime-deep)}
+.tec-tend{display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px;margin-top:14px}.tec-tend div{border-top:2px solid var(--ink);padding:16px 0 22px}.tec-tend .e{font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--lime-text)}.tec-tend h3{font-family:var(--display);font-weight:900;font-size:19px;line-height:1.2;margin:6px 0 8px}.tec-tend p{font-size:15px;color:var(--gray)}
+.tec-nn{margin-top:30px;background:var(--ink);color:#fff;border-radius:22px;padding:30px 32px}.tec-nn h3{font-family:var(--display);font-weight:900;font-size:clamp(22px,2.6vw,28px);line-height:1.15}.tec-nn h3 span{color:var(--lime-2)}.tec-nn .s{margin-top:8px;color:#B7BDCB;font-size:15px}.tec-nn ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin-top:20px}.tec-nn li{position:relative;padding-left:32px;font-size:15.5px;line-height:1.45;color:#E8EBF2}.tec-nn li:before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--lime-2) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M5.5 10.5l3 3 6-6.5%27 fill=%27none%27 stroke=%27%23161D31%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/20px no-repeat}
+@media (max-width:860px){.tec-tend{grid-template-columns:1fr 1fr}}@media (max-width:560px){.tec-tend,.tec-nn ul{grid-template-columns:1fr}.tec-nn{padding:24px 20px}}
 .fin div.op{cursor:default}.fin div.op:hover{transform:none;box-shadow:0 10px 30px rgba(11,16,32,.08)}.mods div.mod{cursor:default}
 </style>
 </head>
@@ -1152,9 +1156,32 @@ footer.pie .wrap{max-width:none!important;width:100%;padding-left:clamp(20px,5vw
 
 <section class="cap wrap" id="modulos" data-sec="modulos">
   <div class="num"><span>11</span>Tendencias tecnológicas 2027</div>
-  <h2>Lo que ya tienes en Wip para cada hallazgo</h2>
-  <p class="sub">Cada hallazgo de este informe tiene un módulo en tu plataforma. Si alguno todavía no lo usas, tu ejecutivo de Wip te ayuda a activarlo.</p>
-  <div class="mods rv">
+  <h2>Lo que viene y lo que ya no puede faltar</h2>
+  <p class="sub">En 2027 la operación de asistencias que gana es la que decide con datos, avisa antes de incumplir y le habla al asegurado por donde ya está. Esta es nuestra lectura de lo que viene, lo que ya no es negociable y lo que ya tienes en Wip para lograrlo.</p>
+  <p class="tec-k">Lo que viene</p>
+  <div class="tec-tend rv">
+    <div><span class="e">01 · Inteligencia artificial</span><h3>La IA entra a la operación</h3><p>Asistentes que crean servicios, asignan, responden al asegurado y arman informes con una pregunta. El equipo deja la digitación y se queda con las excepciones.</p></div>
+    <div><span class="e">02 · WhatsApp</span><h3>El chat como canal de operación</h3><p>El asegurado y el proveedor ya están en WhatsApp. Ubicación, seguimiento y cierre pasan por ahí, sin descargar apps.</p></div>
+    <div><span class="e">03 · Datos</span><h3>Asignar por desempeño</h3><p>Con brechas de hasta 3 veces entre proveedores, asignar por costumbre sale caro. La red se elige por cercanía, cumplimiento y tarifa, en segundos.</p></div>
+    <div><span class="e">04 · Tiempo real</span><h3>Alertas antes de incumplir</h3><p>Mapa en vivo, ANS por franja y avisos cuando un servicio va tarde, sobre todo de noche, donde está el mayor riesgo.</p></div>
+    <div><span class="e">05 · Automatización</span><h3>Masivos que se operan solos</h3><p>Moto, bancaseguros y productos masivos tienen ticket bajo. Solo dejan margen si asignar, seguir y cerrar no depende de llamadas.</p></div>
+    <div><span class="e">06 · Multiasistencia</span><h3>Todas las verticales en un lugar</h3><p>Salud, mascotas, hogar, jurídica y una vial más técnica crecen a la vez. Sumar una asistencia o un proveedor no puede significar otro sistema.</p></div>
+  </div>
+  <div class="tec-nn rv">
+    <h3>Lo que ya <span>no es negociable</span> en 2027</h3>
+    <p class="s">Todos se pueden hacer con tu Wip. Si alguno todavía no lo usas, es por donde empezar este mes.</p>
+    <ul>
+      <li>Saber dónde está cada proveedor y cuánto le falta para llegar.</li>
+      <li>Medir el ANS por franja horaria y por proveedor, además del promedio del mes.</li>
+      <li>Avisarle al asegurado por WhatsApp quién llega y cuándo.</li>
+      <li>Tener toda la red conectada en un solo lugar, sin depender de llamadas y hojas de cálculo.</li>
+      <li>Cerrar cada servicio con evidencias y con la tarifa de su convenio.</li>
+      <li>Sacar un informe de la operación sin armarlo a mano.</li>
+    </ul>
+  </div>
+  <p class="tec-k">Ya lo tienes en Wip</p>
+  <p class="sub" style="margin-top:10px;font-size:16px">Cada hallazgo de este informe tiene un módulo en tu plataforma. Si alguno todavía no lo usas, tu ejecutivo de Wip te ayuda a activarlo.</p>
+  <div class="mods rv" style="margin-top:14px">
     <div class="mod"><h3>Asignación inteligente</h3><p>Por cercanía, cobertura, tarifa por convenio y ranking.</p><span class="r">Resuelve: llegada tardía</span></div>
     <div class="mod"><h3>Red de proveedores conectada</h3><p>Todos tus prestadores en Wip, por WhatsApp o con su acceso.</p><span class="r">Resuelve: dependencia de terceros</span></div>
     <div class="mod"><h3>Disponibles y en camino</h3><p>Quién está disponible, en camino o en servicio, en un mapa.</p><span class="r">Resuelve: llegada y madrugada</span></div>

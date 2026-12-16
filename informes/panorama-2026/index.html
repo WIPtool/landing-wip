@@ -667,6 +667,10 @@ footer.pie .wrap{max-width:none!important;width:100%;padding-left:clamp(20px,5vw
 .sol.pc .pc-t p.sol-nota,.cap .sol .sol-nota{font-size:11.5px!important;line-height:1.4!important;color:rgba(11,16,32,.6)!important;margin:8px 0 0!important}
 /* franjas de Wip: puntos tenues donde va el texto, más visibles a los lados */
 .cap .sol:before,.nx:before{background-image:linear-gradient(90deg,rgba(219,255,87,0) 0%,rgba(219,255,87,.25) 20%,rgba(219,255,87,.5) 38%,rgba(219,255,87,.5) 76%,rgba(219,255,87,.25) 90%,rgba(219,255,87,0) 100%),radial-gradient(rgba(11,16,32,.13) 1.2px,transparent 1.6px)!important;background-size:100% 100%,16px 16px!important;-webkit-mask-image:none!important;mask-image:none!important}.cap .sol:after,.nx:after{background:none!important}
+.tec-k{margin-top:40px;font-family:var(--mono);font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:10px}.tec-k:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lime-deep)}
+.tec-tend{display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px;margin-top:14px}.tec-tend div{border-top:2px solid var(--ink);padding:16px 0 22px}.tec-tend .e{font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--lime-text)}.tec-tend h3{font-family:var(--display);font-weight:900;font-size:19px;line-height:1.2;margin:6px 0 8px}.tec-tend p{font-size:15px;color:var(--gray)}
+.tec-nn{margin-top:30px;background:var(--ink);color:#fff;border-radius:22px;padding:30px 32px}.tec-nn h3{font-family:var(--display);font-weight:900;font-size:clamp(22px,2.6vw,28px);line-height:1.15}.tec-nn h3 span{color:var(--lime-2)}.tec-nn .s{margin-top:8px;color:#B7BDCB;font-size:15px}.tec-nn ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin-top:20px}.tec-nn li{position:relative;padding-left:32px;font-size:15.5px;line-height:1.45;color:#E8EBF2}.tec-nn li:before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--lime-2) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M5.5 10.5l3 3 6-6.5%27 fill=%27none%27 stroke=%27%23161D31%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/20px no-repeat}
+@media (max-width:860px){.tec-tend{grid-template-columns:1fr 1fr}}@media (max-width:560px){.tec-tend,.tec-nn ul{grid-template-columns:1fr}.tec-nn{padding:24px 20px}}
 </style>
 </head>
 <body>
@@ -1161,9 +1165,31 @@ footer.pie .wrap{max-width:none!important;width:100%;padding-left:clamp(20px,5vw
 
 <section class="cap wrap" id="modulos" data-sec="modulos">
   <div class="num"><span>11</span>Tendencias tecnológicas 2027</div>
-  <h2>Una herramienta para cada hallazgo</h2>
-  <p class="sub">Cada hallazgo de este informe se puede gestionar con tecnología. Estas son las herramientas para hacerlo, con el detalle en wiptool.com.</p>
-  <div class="mods rv">
+  <h2>Lo que viene y lo que ya no puede faltar</h2>
+  <p class="sub">En 2027 la operación de asistencias que gana es la que decide con datos, avisa antes de incumplir y le habla al asegurado por donde ya está. Esta es nuestra lectura de lo que viene, lo que ya no es negociable y cómo lo resuelve Wip.</p>
+  <p class="tec-k">Lo que viene</p>
+  <div class="tec-tend rv">
+    <div><span class="e">01 · Inteligencia artificial</span><h3>La IA entra a la operación</h3><p>Asistentes que crean servicios, asignan, responden al asegurado y arman informes con una pregunta. El equipo deja la digitación y se queda con las excepciones.</p></div>
+    <div><span class="e">02 · WhatsApp</span><h3>El chat como canal de operación</h3><p>El asegurado y el proveedor ya están en WhatsApp. Ubicación, seguimiento y cierre pasan por ahí, sin descargar apps.</p></div>
+    <div><span class="e">03 · Datos</span><h3>Asignar por desempeño</h3><p>Con brechas de hasta 3 veces entre proveedores, asignar por costumbre sale caro. La red se elige por cercanía, cumplimiento y tarifa, en segundos.</p></div>
+    <div><span class="e">04 · Tiempo real</span><h3>Alertas antes de incumplir</h3><p>Mapa en vivo, ANS por franja y avisos cuando un servicio va tarde, sobre todo de noche, donde está el mayor riesgo.</p></div>
+    <div><span class="e">05 · Automatización</span><h3>Masivos que se operan solos</h3><p>Moto, bancaseguros y productos masivos tienen ticket bajo. Solo dejan margen si asignar, seguir y cerrar no depende de llamadas.</p></div>
+    <div><span class="e">06 · Multiasistencia</span><h3>Todas las verticales en un lugar</h3><p>Salud, mascotas, hogar, jurídica y una vial más técnica crecen a la vez. Sumar una asistencia o un proveedor no puede significar otro sistema.</p></div>
+  </div>
+  <div class="tec-nn rv">
+    <h3>Lo que ya <span>no es negociable</span> en 2027</h3>
+    <p class="s">Si a tu operación le falta alguno de estos puntos, es por donde empezar.</p>
+    <ul>
+      <li>Saber dónde está cada proveedor y cuánto le falta para llegar.</li>
+      <li>Medir el ANS por franja horaria y por proveedor, además del promedio del mes.</li>
+      <li>Avisarle al asegurado por WhatsApp quién llega y cuándo.</li>
+      <li>Tener toda la red conectada en un solo lugar, sin depender de llamadas y hojas de cálculo.</li>
+      <li>Cerrar cada servicio con evidencias y con la tarifa de su convenio.</li>
+      <li>Sacar un informe de la operación sin armarlo a mano.</li>
+    </ul>
+  </div>
+  <p class="tec-k">Cómo lo resuelve Wip</p>
+  <div class="mods rv" style="margin-top:14px">
     <a class="mod" href="https://www.wiptool.com/software-empresas-de-asistencia?utm_source=informe&amp;utm_medium=digital&amp;utm_campaign=panorama-2026&amp;utm_content=modulo-asignacion#asignacion" target="_blank" rel="noopener" data-t="modulo-asignacion"><h3>Asignación inteligente</h3><p>Por cercanía, cobertura, tarifa por convenio y ranking.</p><span class="r">Resuelve: llegada tardía</span><span class="ir">Ver módulo →</span></a>
     <a class="mod" href="https://www.wiptool.com/software-empresas-de-asistencia?utm_source=informe&amp;utm_medium=digital&amp;utm_campaign=panorama-2026&amp;utm_content=modulo-red#red" target="_blank" rel="noopener" data-t="modulo-red-2"><h3>Red de proveedores conectada</h3><p>Todos tus prestadores en Wip, por WhatsApp o con su acceso.</p><span class="r">Resuelve: dependencia de terceros</span><span class="ir">Ver módulo →</span></a>
     <a class="mod" href="https://www.wiptool.com/software-empresas-de-asistencia?utm_source=informe&amp;utm_medium=digital&amp;utm_campaign=panorama-2026&amp;utm_content=modulo-red-conectada#red-conectada" target="_blank" rel="noopener" data-t="modulo-disponibles"><h3>Disponibles y en camino</h3><p>Quién está disponible, en camino o en servicio, en un mapa.</p><span class="r">Resuelve: llegada y madrugada</span><span class="ir">Ver módulo →</span></a>
