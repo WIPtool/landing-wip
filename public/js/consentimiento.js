@@ -105,7 +105,7 @@
   if(!s||!/^[bf][A-Za-z0-9]{6,40}$/.test(s.c||'')||Date.now()-(s.t||0)>90*864e5) return;
   var p=location.pathname.replace(/\/+$/,'');
   if(/^\/informes\//.test(p)) return;
-  var pag=(p===''||p==='/index.html')?'inicio':p.split('/')[1].replace(/\.html$/,'').replace(/[^a-z0-9-]/gi,'').slice(0,30)||'inicio';
+  var pag=(p===''||p==='/index.html')?'inicio':p.split('/')[1].replace(/\.html$/,'').replace(/[^a-z0-9-]/gi,'').slice(0,33)||'inicio';
   var v=''; try{ v=localStorage.getItem('wip_informe_v')||''; }catch(e){}
   function enviar(clic){
     try{ navigator.sendBeacon('/api/informe-evento', new Blob([JSON.stringify({c:s.c, evento:'resumen', informe:s.informe||'panorama-2026', clics:[clic], v:v})],{type:'application/json'})); }catch(e){}
