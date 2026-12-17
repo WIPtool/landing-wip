@@ -34,26 +34,24 @@ cambiar("Object.assign({informe:'panorama-2026', fuente:I.fuente}", "Object.assi
 cambiar('var d=Object.assign({c:I.c, evento:evento,', "var d=Object.assign({c:I.c, evento:evento, informe:'panorama-2026-clientes',");
 
 // Bloques "Cómo ayuda Wip": recordatorio de lo que ya tienen, sin botón.
-cambiar('<p class="k">Cómo ayuda Wip</p>', '<p class="k">Ya lo tienes en Wip</p>', 8);
-const quitarBoton = cambiarRe(/\n?\s*<a class="go" href="https:\/\/(www\.wiptool\.com\/software-empresas-de-asistencia|calendly\.com)[^>]*>[^<]*<\/a>/g, '', 9);
-if (quitarBoton !== 9) throw new Error('Botones de venta quitados: ' + quitarBoton);
+cambiar('<p class="k">Cómo ayuda Wip</p>', '<p class="k">Ya lo tienes en Wip</p>', 2);
+const quitarBoton = cambiarRe(/\n?\s*<a class="go" href="https:\/\/(www\.wiptool\.com\/software-empresas-de-asistencia|calendly\.com)[^>]*>[^<]*<\/a>/g, '', 4);
+if (quitarBoton !== 4) throw new Error('Botones de venta quitados: ' + quitarBoton);
 
-cambiar('<p>Wip no mueve las grúas, pero hace visible tu red y te ayuda a fortalecerla: asigna por cercanía, cobertura y tarifa, avisa antes de incumplir el ANS y, donde te falte cobertura o calidad, te conecta con proveedores calificados. En las operaciones viales en Wip el técnico ya acepta el servicio en <b>menos de 2 minutos</b>, cuando en sus primeros meses en Wip tardaba más de 20.</p>',
+cambiar('<p>Wip no mueve las grúas, pero hace visible tu red y te ayuda a potenciarla: asigna por cercanía, cobertura y tarifa, avisa antes de incumplir el ANS y mide a cada proveedor para que tu propia red sea cada vez mejor.</p>',
   '<p>La asignación por cercanía, cobertura y tarifa y el aviso antes de incumplir el ANS ya están en tu plataforma: úsalos sobre todo en las franjas donde más tarda el servicio. En las operaciones viales en Wip el técnico ya acepta el servicio en <b>menos de 2 minutos</b>, cuando en sus primeros meses en Wip tardaba más de 20.</p>');
 cambiar('<h3 class="sol-t">Gestión de toda tu red de proveedores en tiempo real con Wip</h3><p>Toda tu red conectada y en tiempo real en Wip: ves quién está disponible, en camino o en servicio; cada proveedor recibe los servicios por WhatsApp o desde su acceso y cierra con fotos, firma y tarifa automática. Tú los mides con los mismos indicadores, asignas por desempeño y concilias sus pagos sin cruces manuales.</p>',
   '<h3 class="sol-t">Toda tu red de proveedores, en tiempo real</h3><p>En tu Wip ves quién está disponible, en camino o en servicio. Aprovéchalo para medir a cada proveedor con los mismos indicadores, asignar por desempeño y conciliar sus pagos sin cruces manuales. Si todavía tienes proveedores por fuera, súmalos: reciben los servicios por WhatsApp o desde su acceso.</p>');
-cambiar('<p>Wip IA asigna y hace seguimiento con las reglas de tu operación a cualquier hora, y la central de monitoreo reúne servicios, tiempos y evidencias en una sola pantalla.</p>',
-  '<p>Wip IA puede asignar y hacer seguimiento con las reglas de tu operación a cualquier hora. Si tu noche todavía depende de llamadas, actívala para esa franja; en la central de monitoreo ves servicios, tiempos y evidencias en una sola pantalla.</p>');
-cambiar('<p>El asegurado sigue su asistencia por WhatsApp: sabe quién lo atiende y cuándo llega, comparte su ubicación con un clic y escribe al chat, con el nombre de tu empresa y sin apps.</p>',
-  '<p>Con el seguimiento por WhatsApp de tu Wip el asegurado sabe quién lo atiende y cuándo llega, y comparte su ubicación con un clic. Revisa que esté activo en todas tus verticales: es la palanca más directa para cancelar menos de noche.</p>');
-cambiar('<p>Vial, jurídica, salud, mascotas, hogar y beneficios con las mismas reglas e indicadores. Con Multiservicios, un evento con varios servicios se crea en un solo paso.</p>',
-  '<p>Tu Wip opera vial, jurídica, salud, mascotas, hogar y beneficios con las mismas reglas e indicadores, y con Multiservicios creas en un solo paso un evento con varios servicios. Si sumas una vertical en 2027, no necesitas otro sistema.</p>');
-cambiar('<p>En temporada, Wip te ayuda a anticiparte: con Wipi ves la demanda de cada día con solo preguntar y preparas tu red con tiempo. Y si te falta cobertura en algún tipo de servicio, puedes acceder a proveedores que ya están en Wip, por fuera de tu red*.</p>',
-  '<p>Para la temporada, en tu Wip pregúntale a Wipi por la demanda de cada día y prepara tu red con tiempo. Y si te falta cobertura en algún tipo de servicio, puedes acceder a proveedores que ya están en Wip, por fuera de tu red*: cuéntale a tu ejecutivo de Wip.</p>');
-cambiar('<p>Con Wipi, la IA de Wip, sacas estos indicadores de tu operación con solo preguntar.</p>',
-  '<p>Estos cuatro indicadores ya están en tu Wip: pídeselos a Wipi cada mes o míralos en Reportería, sin armar informes a mano.</p>');
-cambiar('<p>Vial, jurídica, salud, hogar y mascotas en una sola plataforma: sumas una asistencia o un proveedor nuevo sin cambiar de sistema, y con Wipi ves cada mes cómo se mueve tu mezcla.</p>',
-  '<p>Si en 2027 sumas una asistencia o proveedores nuevos, lo haces en la misma plataforma, sin cambiar de sistema, y con Wipi ves cada mes cómo se mueve tu mezcla.</p>');
+cambiar('<p>Wip asigna cada servicio de forma automática, 24/7, al proveedor correcto: con tus reglas, en el momento en que entra y también a las 3&nbsp;a.&nbsp;m.</p>',
+  '<p>Ya tienes la asignación inteligente en Wip: asigna cada servicio de forma automática, 24/7, al proveedor correcto y con tus reglas. Si tu noche todavía depende de llamadas, actívala para esa franja.</p>');
+cambiar('<p>Cuando alguien está varado, lo peor es no saber. Con Wip tu cliente sigue su asistencia por WhatsApp como si tuviera una app: ve quién lo atiende, por dónde viene y cuándo llega, comparte su ubicación con un clic y escribe al chat. Todo con el nombre de tu empresa y sin descargar nada.</p><p class="sol-fuerte">Menos llamadas a la central, menos cancelaciones y un cliente que se siente acompañado.</p>',
+  '<p>Con el seguimiento por WhatsApp de tu Wip tu cliente sabe quién lo atiende y cuándo llega, y comparte su ubicación con un clic. Revisa que esté activo en todas tus verticales: es la palanca más directa para cancelar menos de noche.</p>');
+cambiar('<p>El proveedor sube fotos, documentos y firma desde el lugar y tu equipo los ve al instante en el expediente.</p>',
+  '<p>En tu Wip el proveedor sube fotos, documentos y firma desde el lugar y tu equipo los ve al instante. Pide a tu red que las cargue en el momento.</p>');
+cambiar('<p>Le escribes como a alguien de tu equipo y Wipi lo hace: responde al cliente, crea y asigna servicios, hace seguimiento, configura convenios y saca el informe completo con solo preguntar.</p>',
+  '<p>En tu Wip le escribes a Wipi como a alguien de tu equipo y lo hace: responde al cliente, crea y asigna servicios, hace seguimiento, configura convenios y saca el informe completo.</p>');
+cambiar('<p>Wip ya tiene más de 350 tipos de servicio configurados en más de 13 verticales: vial, jurídica, salud, mascotas, hogar, beneficios y más. Sumas una vertical o un proveedor nuevo sin cambiar de sistema y lo mides con los mismos indicadores.</p>',
+  '<p>Tu Wip ya puede operar más de 350 tipos de servicio en más de 13 verticales. Si sumas una vertical en 2027, la configuras en el mismo sistema y la mides con estos mismos indicadores.</p>');
 
 // Capítulo 08: en vez de agendar diagnóstico, comparar con sus propios números.
 cambiar('<div class="nx-t"><p class="nx-k">Siguiente paso</p><h3>Mira estas tendencias en tu operación</h3><p>Diagnóstico de 45 minutos con tus datos: tiempos de llegada frente al sector que analizamos, cancelaciones por franja y proveedor, y dónde ganar minutos en tu red.</p></div>',
