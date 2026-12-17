@@ -2979,3 +2979,5 @@ body:not(.vivo) .cx-pill i,body:not(.vivo) .cx-side .orb__eyes,body:not(.vivo) .
 
 .lf-pcimg{position:relative;z-index:1;margin:0 auto;max-width:640px}.lf-pcimg img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(15,23,42,.14))}
 .nv__stage--one{grid-template-columns:1fr!important;max-width:620px;margin-left:auto!important;margin-right:auto!important}.nv__stage--one .nv__cel{aspect-ratio:3/2}
+
+.lf-phone--istock{width:min(290px,66%);padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}.lf-phone--istock img{border-radius:0!important;filter:drop-shadow(0 30px 50px rgba(20,26,46,.22))}
