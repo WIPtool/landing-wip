@@ -38,6 +38,7 @@ export default async function handler(req, res) {
   const email = clean(data.email);
   const empresa = clean(data.empresa);
   const tipo = clean(data.tipo, 80);
+  const novedades = data.novedades === true;
   if (!nombre || !email || !empresa || !tipo || data.acepto !== true) {
     return res.status(400).json({ error: 'Faltan campos requeridos' });
   }
@@ -54,7 +55,7 @@ export default async function handler(req, res) {
   const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']
     .map((k) => [k, clean(data[k], 100)]).filter(([, v]) => v);
   const filas = [['Informe', TITULO], ['Nombre', nombre], ['Correo', email], ['Empresa', empresa], ['Tipo de empresa', tipo],
-    ['Aceptó términos y política de datos', 'Sí'], ...utm];
+    ['Aceptó términos y política de datos', 'Sí'], ['Quiere recibir información de asistencias', novedades ? 'Sí' : 'No'], ...utm];
   const sospechoso = revision.nivel === 'sospechoso';
 
   try {
@@ -82,7 +83,7 @@ export default async function handler(req, res) {
   }
   // Código del lector: el registro crea la oportunidad en Kommo (Seguimiento, tarea a 48 h) y la lectura se suma después.
   const c = 'f' + randomBytes(8).toString('hex');
-  if (!sospechoso) await enviarAN8n({ c, evento: 'registro', informe: 'panorama-2026', correo: email, nombre, empresa, tipo,
+  if (!sospechoso) await enviarAN8n({ c, evento: 'registro', informe: 'panorama-2026', correo: email, nombre, empresa, tipo, novedades,
     utm: utm.length ? Object.fromEntries(utm) : null });
   return res.status(200).json({ ok: true, digital: DIGITAL + '?c=' + c + '&utm_source=' + encodeURIComponent(Object.fromEntries(utm).utm_source || 'sitio') });
 }

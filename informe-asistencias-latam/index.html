@@ -181,6 +181,7 @@ footer a{color:#c9cfdc}
           <input id="i-tipo-otra" name="tipo_otra" type="text" maxlength="60" placeholder="Ej.: broker de seguros, concesionario">
         </div>
         <label class="consent"><input type="checkbox" name="acepto" required><span>Acepto la <a href="/politica-privacidad" target="_blank" rel="noopener">Política de privacidad y tratamiento de datos</a>.</span></label>
+        <label class="consent"><input type="checkbox" name="novedades"><span>Quiero recibir información y novedades sobre el sector de asistencias.</span></label>
         <div class="form-error" id="informe-error" role="alert" hidden></div>
         <button class="btn" type="submit">Ver el informe</button>
       </form>
@@ -216,7 +217,7 @@ footer a{color:#c9cfdc}
     var btn=f.querySelector('button[type=submit]');
     var data={}; new FormData(f).forEach(function(v,k){data[k]=v;});
     data.event_id='ev-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10); data.page=location.href; data.cookies=(window.wipConsent||{}).estado||'granted';
-    data.acepto=f.acepto.checked;
+    data.acepto=f.acepto.checked; data.novedades=f.novedades.checked;
     if(data.tipo==='Otra'){ data.tipo='Otra: '+(data.tipo_otra||'').trim(); } delete data.tipo_otra;
     try{ var q=new URLSearchParams(location.search); ['utm_source','utm_medium','utm_content','utm_campaign'].forEach(function(k){ if(q.get(k)) data[k]=q.get(k); }); }catch(x){}
     btn.disabled=true; btn.textContent='Enviando…';
