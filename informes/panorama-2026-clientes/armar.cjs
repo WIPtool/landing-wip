@@ -38,8 +38,8 @@ cambiar('<p class="k">Cómo ayuda Wip</p>', '<p class="k">Ya lo tienes en Wip</p
 const quitarBoton = cambiarRe(/\n?\s*<a class="go" href="https:\/\/(www\.wiptool\.com\/software-empresas-de-asistencia|calendly\.com)[^>]*>[^<]*<\/a>/g, '', 9);
 if (quitarBoton !== 9) throw new Error('Botones de venta quitados: ' + quitarBoton);
 
-cambiar('<p>Wip no mueve las grúas, pero hace visible tu red y te ayuda a fortalecerla: asigna por cercanía, cobertura y tarifa, avisa antes de incumplir el ANS y, donde te falte cobertura o calidad, te conecta con proveedores calificados. En las operaciones viales en Wip el técnico ya acepta el servicio en <b>menos de 2 minutos</b>, cuando en 2024 tardaba más de 20.</p>',
-  '<p>La asignación por cercanía, cobertura y tarifa y el aviso antes de incumplir el ANS ya están en tu plataforma: úsalos sobre todo en las franjas donde más tarda el servicio. En las operaciones viales en Wip el técnico ya acepta el servicio en <b>menos de 2 minutos</b>, cuando en 2024 tardaba más de 20.</p>');
+cambiar('<p>Wip no mueve las grúas, pero hace visible tu red y te ayuda a fortalecerla: asigna por cercanía, cobertura y tarifa, avisa antes de incumplir el ANS y, donde te falte cobertura o calidad, te conecta con proveedores calificados. En las operaciones viales en Wip el técnico ya acepta el servicio en <b>menos de 2 minutos</b>, cuando en sus primeros meses en Wip tardaba más de 20.</p>',
+  '<p>La asignación por cercanía, cobertura y tarifa y el aviso antes de incumplir el ANS ya están en tu plataforma: úsalos sobre todo en las franjas donde más tarda el servicio. En las operaciones viales en Wip el técnico ya acepta el servicio en <b>menos de 2 minutos</b>, cuando en sus primeros meses en Wip tardaba más de 20.</p>');
 cambiar('<h3 class="sol-t">Gestión de toda tu red de proveedores en tiempo real con Wip</h3><p>Toda tu red conectada y en tiempo real en Wip: ves quién está disponible, en camino o en servicio; cada proveedor recibe los servicios por WhatsApp o desde su acceso y cierra con fotos, firma y tarifa automática. Tú los mides con los mismos indicadores, asignas por desempeño y concilias sus pagos sin cruces manuales.</p>',
   '<h3 class="sol-t">Toda tu red de proveedores, en tiempo real</h3><p>En tu Wip ves quién está disponible, en camino o en servicio. Aprovéchalo para medir a cada proveedor con los mismos indicadores, asignar por desempeño y conciliar sus pagos sin cruces manuales. Si todavía tienes proveedores por fuera, súmalos: reciben los servicios por WhatsApp o desde su acceso.</p>');
 cambiar('<p>Wip IA asigna y hace seguimiento con las reglas de tu operación a cualquier hora, y la central de monitoreo reúne servicios, tiempos y evidencias en una sola pantalla.</p>',
@@ -56,7 +56,7 @@ cambiar('<p>Vial, jurídica, salud, hogar y mascotas en una sola plataforma: sum
   '<p>Si en 2027 sumas una asistencia o proveedores nuevos, lo haces en la misma plataforma, sin cambiar de sistema, y con Wipi ves cada mes cómo se mueve tu mezcla.</p>');
 
 // Capítulo 08: en vez de agendar diagnóstico, comparar con sus propios números.
-cambiar('<div class="nx-t"><p class="nx-k">Siguiente paso</p><h3>Mira estas tendencias en tu operación</h3><p>Diagnóstico de 45 minutos con tus datos: tiempos de llegada frente al sector, cancelaciones por franja y proveedor, y dónde ganar minutos en tu red.</p></div>',
+cambiar('<div class="nx-t"><p class="nx-k">Siguiente paso</p><h3>Mira estas tendencias en tu operación</h3><p>Diagnóstico de 45 minutos con tus datos: tiempos de llegada frente al sector que analizamos, cancelaciones por franja y proveedor, y dónde ganar minutos en tu red.</p></div>',
   '<div class="nx-t"><p class="nx-k">En tu Wip</p><h3>Compara con tus propios números</h3><p>Pídele a Wipi cuánto tarda hoy tu técnico en aceptar, cuántos servicios finalizas y cuánto cancelas, y ponlo al lado de esta tabla.</p></div>');
 
 // Capítulo 11: lo que ya tienen, sin enlaces de venta.
@@ -85,7 +85,7 @@ s = s.slice(0, a) + `<section class="fin" id="siguiente" data-sec="siguiente">
       <div class="op"><h3>Mide a tus proveedores</h3><p>Compara tiempos, cumplimiento y cancelaciones de cada uno y asigna por desempeño.</p></div>
     </div>
     <div class="tuyo">
-      <div><h3>Este análisis, con tus datos</h3><p>Si quieres este mismo análisis con los datos de tu operación (tus tiempos por franja, tus proveedores, tus días críticos y tu comparación frente al sector), tu ejecutivo de Wip lo prepara contigo.</p></div>
+      <div><h3>Este análisis, con tus datos</h3><p>Si quieres este mismo análisis con los datos de tu operación (tus tiempos por franja, tus proveedores, tus días críticos y tu comparación frente al sector que analizamos), tu ejecutivo de Wip lo prepara contigo.</p></div>
       <a class="go" href="https://api.whatsapp.com/send?phone=+573005124111&amp;text=Hola%2C%20soy%20cliente%20de%20Wip%20y%20quiero%20el%20Panorama%20de%20las%20asistencias%20con%20los%20datos%20de%20mi%20operaci%C3%B3n" target="_blank" rel="noopener" data-t="informe-personalizado">Pedir mi análisis →</a>
     </div>
   </div>
