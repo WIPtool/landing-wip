@@ -39,6 +39,7 @@ window.addEventListener('load',function(){if('requestIdleCallback' in window){re
 <style>
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/inter-latin.woff2') format('woff2')}
 @font-face{font-family:'Satoshi';font-weight:900;font-display:swap;src:url('/fonts/satoshi-900.woff2') format('woff2')}
+@font-face{font-family:'Bebas Neue';font-weight:400;font-display:swap;src:url('/fonts/bebas-neue-400.woff2') format('woff2')}
 :root{--navy:#161D31;--navy-soft:#4A5168;--lime:#dbff57;--lime-text:#5d7a00;--bg:#F5F6F8;--line:#E3E6EC;--card:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter',system-ui,sans-serif;color:var(--navy);background:var(--bg);line-height:1.55}
@@ -49,7 +50,7 @@ header img{height:30px;width:auto;display:block}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start;padding:28px 0 56px}
 .eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lime-text);margin-bottom:12px}
 h1{font-family:'Satoshi','Inter',sans-serif;font-weight:900;font-size:clamp(32px,4.6vw,50px);line-height:1.04;letter-spacing:-.02em}
-.lead{font-size:18px;color:var(--navy-soft);margin-top:16px;max-width:560px}
+.lead{font-size:16px;line-height:1.55;color:var(--navy-soft);margin-top:16px;max-width:560px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
 .stat{background:var(--navy);color:#fff;border-radius:18px;padding:16px}
 .stat b{display:block;font-family:'Satoshi','Inter',sans-serif;font-size:28px;line-height:1;color:var(--lime)}
@@ -92,8 +93,8 @@ header .etq{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spac
 .hero{padding:48px 0 64px}
 .eyebrow{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:2px;color:var(--navy);margin-bottom:18px}
 .eyebrow:before{content:"\25CF";color:#9fbf1f;margin-right:10px}
-h1{text-transform:uppercase;font-size:clamp(36px,5.4vw,64px);line-height:1.08}
-.hl{background:var(--lime);padding:0 .14em;white-space:nowrap}
+h1{font-family:'Bebas Neue','Inter',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(40px,4.3vw,54px);line-height:1.08;letter-spacing:.01em}
+.hl{background:var(--lime);padding:0 .14em;white-space:nowrap;border-radius:.16em}
 .stats{gap:0;border-top:2px solid var(--navy);border-bottom:1px solid var(--line);margin-top:30px}
 .stat{background:none;color:var(--navy);border-radius:0;padding:18px 16px 18px 0}
 .stat+.stat{border-left:1px solid var(--line);padding-left:16px}
@@ -106,11 +107,13 @@ h1{text-transform:uppercase;font-size:clamp(36px,5.4vw,64px);line-height:1.08}
 .inside{counter-reset:it}
 .inside li{counter-increment:it}
 .inside li::before{content:counter(it,decimal-leading-zero);top:12px;width:auto;height:auto;border-radius:0;background:var(--lime);font-family:var(--mono);font-size:12px;font-weight:700;padding:1px 6px}
-.lead-form{border:0;border-top:4px solid var(--navy);border-radius:0;box-shadow:none;background:var(--lime)}
+.lead-form{border:0;border-radius:24px;box-shadow:none;background:var(--lime)}
 .lead-form h2{text-transform:uppercase;font-family:'Satoshi','Inter',sans-serif;font-weight:900;font-size:26px}
 .field label{font-family:var(--mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
-.field input,.field select{border-radius:0;border:1.5px solid var(--navy)}
+.field input,.field select{border-radius:12px;border:1.5px solid var(--navy)}
 .hint,.consent{color:var(--navy)}
+.hint-personal{color:#b3261e;font-weight:600}
+.field input.mal{border-color:#b3261e;background:#fff5f4}
 .btn{background:var(--navy);color:var(--lime);text-transform:uppercase;letter-spacing:1px;font-size:14px}
 .btn:hover{background:#1f2740}
 .form-ok{border-radius:0;border:0;border-top:4px solid var(--navy);background:var(--lime)}
@@ -124,14 +127,14 @@ footer a{color:#c9cfdc}
 <main class="wrap">
   <section class="hero">
     <div>
-      <span class="eyebrow">Informe Wip · Diciembre 2026</span>
-      <h1>Panorama de las <span class="hl">asistencias</span> en <span style="white-space:nowrap">LATAM 2026-2027</span></h1>
-      <p class="lead">Para gerentes de aseguradoras y empresas de asistencia. Los datos reales de la operación de asistencias en la región muestran dónde se cumple y dónde no la promesa al asegurado, cuándo se rompe la operación y qué exige la temporada.</p>
+      <span class="eyebrow">Edición especial · Informe Wip · Diciembre 2026</span>
+      <h1>Panorama de las <span class="hl">asistencias</span> <span style="white-space:nowrap">en LATAM 2026-2027</span></h1>
+      <p class="lead">Para gerentes de aseguradoras, empresas de asistencias y redes de proveedores. Los datos reales de la operación de asistencias en la región muestran dónde se cumple y dónde no la promesa al cliente, cuándo se rompe la operación, qué exige la temporada y lo que viene para 2027.</p>
       <a class="btn solo-movil" href="#informe-form" style="margin-top:20px">Descargar el informe</a>
       <div class="stats">
         <div class="stat"><b>x2</b><span>la espera de una grúa de madrugada frente a la tarde</span></div>
         <div class="stat"><b>Casi 4/10</b><span>grúas inmediatas llegan en una hora o menos</span></div>
-        <div class="stat"><b>+68 %</b><span>de demanda vial el lunes antes de Navidad de 2025</span></div>
+        <div class="stat"><b>~1 de 2</b><span>asistencias la presta un proveedor externo, con brechas de hasta x3 entre proveedores</span></div>
       </div>
       <div class="inside">
         <h2>Qué vas a encontrar</h2>
@@ -141,7 +144,7 @@ footer a{color:#c9cfdc}
           <li>Cuánto tarda en llegar una grúa y por qué la madrugada duplica la espera</li>
           <li>Cuándo se cancelan más servicios y qué lo reduce</li>
           <li>Cómo se comporta diciembre y qué tanto depende la calidad de la red de proveedores</li>
-          <li>Qué mejora cuando la operación corre en Wip y los módulos que resuelven cada problema</li>
+          <li>Tendencias tecnológicas 2027: lo que viene y lo que ya no puede faltar en la operación</li>
         </ul>
       </div>
     </div>
@@ -156,7 +159,7 @@ footer a{color:#c9cfdc}
         <div class="field">
           <label for="i-email">Correo corporativo <span class="star">*</span></label>
           <input id="i-email" name="email" type="email" autocomplete="email" placeholder="nombre@empresa.com" required>
-          <p class="hint">No aceptamos Gmail, Hotmail, Outlook ni Yahoo.</p>
+          <p class="hint hint-personal" id="i-email-hint" role="alert" hidden>Usa tu correo corporativo. No aceptamos Gmail, Hotmail, Outlook ni Yahoo.</p>
         </div>
         <div class="field">
           <label for="i-empresa">Empresa <span class="star">*</span></label>
@@ -173,7 +176,11 @@ footer a{color:#c9cfdc}
             <option>Otra</option>
           </select>
         </div>
-        <label class="consent"><input type="checkbox" name="acepto" required><span>Acepto la <a href="/politica-privacidad" target="_blank" rel="noopener">Política de privacidad y tratamiento de datos</a> y recibir comunicaciones de Wip.</span></label>
+        <div class="field" id="campo-otra" hidden>
+          <label for="i-tipo-otra">¿Cuál? <span class="star">*</span></label>
+          <input id="i-tipo-otra" name="tipo_otra" type="text" maxlength="60" placeholder="Ej.: broker de seguros, concesionario">
+        </div>
+        <label class="consent"><input type="checkbox" name="acepto" required><span>Acepto la <a href="/politica-privacidad" target="_blank" rel="noopener">Política de privacidad y tratamiento de datos</a>.</span></label>
         <div class="form-error" id="informe-error" role="alert" hidden></div>
         <button class="btn" type="submit">Descargar informe</button>
       </form>
@@ -196,15 +203,23 @@ footer a{color:#c9cfdc}
   var dl=document.getElementById('informe-download');
   var personales=/@(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|me|mac|aol|protonmail|proton|gmx|mail|zoho|yandex|tutanota|hey)\./i;
   function showError(html){ err.hidden=false; err.innerHTML=html; }
+  var hint=document.getElementById('i-email-hint');
+  function revisarCorreo(fin){ var v=f.email.value.trim(); var mal=personales.test(v)||(fin&&/@(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|aol|protonmail|proton|gmx|zoho|yandex|tutanota)$/i.test(v)); hint.hidden=!mal; f.email.classList.toggle('mal',mal); f.email.setCustomValidity(mal?'Usa tu correo corporativo. No aceptamos Gmail, Hotmail, Outlook ni Yahoo.':''); return mal; }
+  f.email.addEventListener('input',function(){ revisarCorreo(false); });
+  f.email.addEventListener('blur',function(){ revisarCorreo(true); });
+  var otra=document.getElementById('campo-otra'), otraIn=document.getElementById('i-tipo-otra');
+  f.tipo.addEventListener('change',function(){ var si=f.tipo.value==='Otra'; otra.hidden=!si; otraIn.required=si; if(si) otraIn.focus(); else otraIn.value=''; });
   f.addEventListener('submit',function(e){
     e.preventDefault();
     err.hidden=true;
+    if(revisarCorreo(true)){ f.email.focus(); return; }
     if(!f.checkValidity()){ f.reportValidity(); return; }
     if(personales.test(f.email.value)){ showError('Usa tu correo corporativo (el de tu empresa) para descargar el informe.'); f.email.focus(); return; }
     var btn=f.querySelector('button[type=submit]');
     var data={}; new FormData(f).forEach(function(v,k){data[k]=v;});
     data.event_id='ev-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10); data.page=location.href; data.cookies=(window.wipConsent||{}).estado||'granted';
     data.acepto=f.acepto.checked;
+    if(data.tipo==='Otra'){ data.tipo='Otra: '+(data.tipo_otra||'').trim(); } delete data.tipo_otra;
     try{ var q=new URLSearchParams(location.search); ['utm_source','utm_medium','utm_content','utm_campaign'].forEach(function(k){ if(q.get(k)) data[k]=q.get(k); }); }catch(x){}
     btn.disabled=true; btn.textContent='Enviando…';
     fetch('/api/informe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
