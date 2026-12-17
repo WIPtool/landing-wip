@@ -2983,7 +2983,7 @@ body:not(.vivo) .cx-pill i,body:not(.vivo) .cx-side .orb__eyes,body:not(.vivo) .
 .lf-phone--istock{width:min(290px,66%);padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}.lf-phone--istock img{border-radius:0!important;filter:drop-shadow(0 30px 50px rgba(20,26,46,.22))}
 
 .lf-kick{display:inline-block;margin-bottom:12px;padding:6px 12px;border-radius:999px;background:#0b1020;color:#dbff57;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.nv__cel--row{position:relative;z-index:1;margin:0;border-radius:24px;overflow:visible}.nv__cel--row img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:24px;box-shadow:0 24px 50px rgba(15,23,42,.16)}
+.nv__cel--row{position:relative;z-index:1;margin:0;border-radius:24px;overflow:visible}.nv__cel--row img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 24px 50px rgba(15,23,42,.16)}
 .nv__live{position:absolute;left:18px;bottom:-16px;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#fff;font-size:13px;font-weight:700;color:#0b1020;box-shadow:0 10px 26px rgba(15,23,42,.14)}.nv__live i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:nvPulse 1.8s infinite}
 @keyframes nvPulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 .nv__fuerte{font-weight:800;color:#0b1020;margin-top:18px}
