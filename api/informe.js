@@ -4,9 +4,8 @@ import { randomBytes } from 'node:crypto';
 import { enviarAN8n } from './_informe-n8n.js';
 
 // Descarga del "Panorama de las asistencias en LATAM 2026" (edición abierta) a cambio del correo corporativo.
-// La página es /informe-asistencias-latam; el PDF vive en public/informes/.
+// La página es /informe-asistencias-latam. Ya no hay PDF: se entrega solo el informe digital.
 const RESEND_API_URL = 'https://api.resend.com/emails';
-const PDF = '/informes/panorama-asistencias-latam-2026.pdf';
 // Informe digital (oculto): se entrega con un código personal que mide qué lee y en qué hace clic (n8n F30 → Supabase y Kommo).
 const DIGITAL = '/informes/panorama-2026';
 const TITULO = 'Panorama de asistencias LATAM 2026';
@@ -49,7 +48,7 @@ export default async function handler(req, res) {
   const revision = revisarEnvio(req, { ...data, necesidad: tipo });
   if (revision.nivel === 'bloqueado') {
     console.warn('Descarga de informe bloqueada:', revision.motivos.join('; '));
-    return res.status(200).json({ ok: true, url: PDF });
+    return res.status(200).json({ ok: true, digital: DIGITAL });
   }
 
   const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']
@@ -85,5 +84,5 @@ export default async function handler(req, res) {
   const c = 'f' + randomBytes(8).toString('hex');
   if (!sospechoso) await enviarAN8n({ c, evento: 'registro', informe: 'panorama-2026', correo: email, nombre, empresa, tipo,
     utm: utm.length ? Object.fromEntries(utm) : null });
-  return res.status(200).json({ ok: true, url: PDF, digital: DIGITAL + '?c=' + c + '&utm_source=' + encodeURIComponent(Object.fromEntries(utm).utm_source || 'sitio') });
+  return res.status(200).json({ ok: true, digital: DIGITAL + '?c=' + c + '&utm_source=' + encodeURIComponent(Object.fromEntries(utm).utm_source || 'sitio') });
 }

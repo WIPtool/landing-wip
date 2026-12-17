@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/informes/panorama-asistencias-latam-2026.pdf",
+      "destination": "/informe-asistencias-latam",
+      "permanent": false
+    },
+    {
       "source": "/ig",
       "destination": "/?utm_source=instagram&utm_medium=social&utm_campaign=bio",
       "permanent": false
