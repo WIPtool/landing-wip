@@ -71,6 +71,21 @@ img{max-width:100%;display:block}
 .about{margin-top:26px;font-size:14px;color:#9AA2B5;max-width:760px;position:relative;z-index:1}
 
 /* índice */
+.tres{padding:46px 0 10px}
+.tres-box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,40px)}
+.tres-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.tres-top .k{display:inline-flex;align-items:center;gap:8px;background:var(--lime-2);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.09em;text-transform:uppercase;padding:6px 12px;border-radius:99px;margin-bottom:12px}
+.tres-top h2{font-family:var(--display);font-weight:900;font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0}
+.tres-top p{color:var(--gray);font-size:15px;margin:8px 0 0;max-width:560px}
+.tres ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 34px}
+.tres li{counter-increment:t;display:grid;grid-template-columns:auto 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line-soft)}
+.tres li::before{content:counter(t,decimal-leading-zero);font-family:var(--display);font-weight:900;font-size:14px;color:var(--lime-text);padding-top:3px}
+.tres li b{display:block;font-family:var(--display);font-size:18px;line-height:1.25;margin-bottom:4px}
+.tres li p{margin:0;color:var(--gray);font-size:15px;line-height:1.5}
+.tres li a{display:inline-block;margin-top:6px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--lime-deep)}
+.tres ol{counter-reset:t}
+.tres-fin{margin:18px 0 0;font-size:14px;color:var(--muted)}
+@media (max-width:860px){.tres ol{grid-template-columns:1fr}}
 .toc{padding:34px 0 8px}
 .toc h2{font-family:var(--display);font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:14px}
 .toc ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -747,6 +762,28 @@ html .cap .calc{max-width:860px;margin-left:auto;margin-right:auto;padding:28px 
       <figure><img src="/img/informes/portada-grua.webp" srcset="/img/informes/portada-grua-800.webp 800w, /img/informes/portada-grua.webp 1600w" sizes="(max-width:900px) 100vw, 1100px" alt="Grúa de plancha llevando un carro en la autopista" width="1600" height="1065"><figcaption><svg class="ic " aria-hidden="true"><use href="#i-pin"/></svg>Vial, jurídica, salud, hogar, mascotas y más</figcaption></figure>
     </div>
     <p class="about">Analizamos de forma general la operación de asistencias que corre en Wip, no la de un cliente en particular: más de 1,5 millones de asistencias de aseguradoras, empresas de asistencia, ajustadores y sus redes de proveedores, con datos de los dos últimos años, con más de 350 tipos de servicios configurados en Wip en más de 13 verticales. Este informe se centra en las de asistencia: vial, jurídica, salud, mascotas, hogar y beneficios. Se excluyen cuentas de prueba, mensajería, logística, diligencias, mantenimientos, telcos y utilities. La información se consulta en modo solo lectura, se anonimiza y se agrega según la <a href="https://www.wiptool.com/politica-privacidad?utm_source=informe&amp;utm_medium=digital&amp;utm_campaign=panorama-2026&amp;utm_content=politica" target="_blank" rel="noopener" data-t="politica" style="color:#C9CEDA">política de tratamiento de datos de Wip</a> (Ley 1581 de 2012 y Decreto 1377 de 2013), y no se publica nada de ningún cliente, proveedor, técnico ni usuario. Las cifras van redondeadas; los tiempos son medianas de servicios inmediatos finalizados, con la hora de Colombia como referencia (en otros países la franja puede correrse según su zona horaria), y las mejoras con Wip comparan a las mismas operaciones. Fuentes externas: Fasecolda, RUNT, Satrack, MinTransporte, Kantar, Pet Food Institute, elDinero y guías públicas.</p>
+  </div>
+</section>
+
+<section class="tres wrap" id="tres" data-sec="tres" aria-label="El informe en 3 minutos">
+  <div class="tres-box">
+    <div class="tres-top">
+      <div>
+        <span class="k">Lectura de 3 minutos</span>
+        <h2>El informe en 7 puntos</h2>
+        <p>Lo esencial para tu operación. Cada punto te lleva al capítulo completo si quieres profundizar.</p>
+      </div>
+    </div>
+    <ol>
+      <li><div><b>Solo 4 de cada 10 grúas llegan en una hora</b><p>La mitad de las grúas inmediatas tarda cerca de 90 minutos en llegar.</p><a href="#llegada" data-t="tres-llegada">Ver el capítulo →</a></div></li>
+      <li><div><b>Tu red entrega la experiencia</b><p>Cerca de la mitad de las asistencias la presta un proveedor externo, con brechas de hasta 3 veces entre proveedores.</p><a href="#red" data-t="tres-red">Ver el capítulo →</a></div></li>
+      <li><div><b>La noche pesa más de lo que parece</b><p>Casi 1 de cada 5 asistencias entra de noche y, de madrugada, la grúa tarda el doble que en la tarde.</p><a href="#noche" data-t="tres-noche">Ver el capítulo →</a></div></li>
+      <li><div><b>A las 10 p. m. se cancela el doble</b><p>Entre las 8 y las 11 p.&nbsp;m. la cancelación vial supera el 10&nbsp;%. Cada cancelación es un cliente que se quedó sin su servicio.</p><a href="#cancelaciones" data-t="tres-cancelaciones">Ver el capítulo →</a></div></li>
+      <li><div><b>Diciembre pide capacidad, enero la deja ociosa</b><p>El lunes antes de Navidad de 2025 la demanda vial fue 68&nbsp;% más alta que un día normal; enero y febrero caen entre 13&nbsp;% y 27&nbsp;%.</p><a href="#temporada" data-t="tres-temporada">Ver el capítulo →</a></div></li>
+      <li><div><b>El crecimiento de los servicios de salud y mascotas</b><p>Salud pasó de 2&nbsp;% a 13&nbsp;% de las asistencias en dos años y mascotas se duplicó en un año.</p><a href="#ruta" data-t="tres-ruta">Ver el capítulo →</a></div></li>
+      <li><div><b>2027: IA, WhatsApp y alertas antes de incumplir</b><p>La operación que gana decide con datos, avisa antes de incumplir y le habla al cliente por donde ya está: IA que crea y asigna servicios, WhatsApp como canal de operación y asignación por desempeño.</p><a href="#modulos" data-t="tres-modulos">Ver el capítulo →</a></div></li>
+    </ol>
+    <p class="tres-fin">¿Tienes más tiempo? Abajo están los 11 capítulos completos, con gráficas y datos por franja, ciudad y tipo de asistencia.</p>
   </div>
 </section>
 
