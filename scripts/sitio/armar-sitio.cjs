@@ -113,7 +113,7 @@ shell = rep(shell, '<a href="/corporativo"><span class="ic">', '<a href="/softwa
 shell = rep(shell, '<a href="/proveedores"><span class="ic">', '<a href="/proveedores-de-asistencia"><span class="ic">');
 shell = rep(shell, '<b>Wip Corporativo</b><span>Para aseguradoras y empresas de asistencia con su propia red de proveedores.</span>', '<b>Aseguradoras y asistencias</b><span>Toda tu red de proveedores, medida por ANS, calidad y costo.</span>');
 shell = rep(shell, '<b>Wip Proveedores</b><span>Para grúas, técnicos, cerrajeros, médicos y abogados que atienden asistencias.</span>', '<b>Proveedores de asistencia</b><span>Las plataformas de tus aseguradoras y empresas de asistencia en un solo lugar.</span>');
-shell = rep(shell, '      <a href="#clientes">Clientes</a>\n', '      <a href="/preguntas-frecuentes">Preguntas</a>\n');
+shell = rep(shell, '      <a href="#clientes">Clientes</a>\n', '      <a href="/blog">Blog Wip</a>\n');
 shell = rep(shell, `        <a href="/corporativo">Wip Corporativo</a>
         <a href="/proveedores">Wip Proveedores</a>
         <a href="/software-empresas-de-asistencia">Aseguradoras y empresas de asistencia</a>`,
