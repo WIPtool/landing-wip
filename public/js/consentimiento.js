@@ -94,3 +94,30 @@
     if (document.readyState === 'complete') mostrar(); else window.addEventListener('load', mostrar, { once: true });
   }
 })();
+
+/* Lectores del informe Panorama en el sitio.
+   El informe digital (/informes/panorama-2026) guarda en este navegador el código del lector ("wip_informe").
+   Si esa persona después navega wiptool.com, se avisa a /api/informe-evento qué páginas visita (una vez por página
+   y sesión) y si toca la agenda, WhatsApp o un formulario. Así su ficha (Supabase y Kommo) muestra qué hizo
+   después de leer. Solo el código; nada personal viaja en la URL. Dura 90 días. */
+(function(){
+  var s=null; try{ s=JSON.parse(localStorage.getItem('wip_informe')||'null'); }catch(e){}
+  if(!s||!/^[bf][A-Za-z0-9]{6,40}$/.test(s.c||'')||Date.now()-(s.t||0)>90*864e5) return;
+  var p=location.pathname.replace(/\/+$/,'');
+  if(/^\/informes\//.test(p)) return;
+  var pag=(p===''||p==='/index.html')?'inicio':p.split('/')[1].replace(/\.html$/,'').replace(/[^a-z0-9-]/gi,'').slice(0,30)||'inicio';
+  var v=''; try{ v=localStorage.getItem('wip_informe_v')||''; }catch(e){}
+  function enviar(clic){
+    try{ navigator.sendBeacon('/api/informe-evento', new Blob([JSON.stringify({c:s.c, evento:'resumen', informe:s.informe||'panorama-2026', clics:[clic], v:v})],{type:'application/json'})); }catch(e){}
+    try{ if(window.gtag) gtag('event','informe_lector_sitio',{pagina:pag, accion:clic}); }catch(e){}
+  }
+  var k='wip_inf_'+pag; var ya=false; try{ ya=!!sessionStorage.getItem(k); sessionStorage.setItem(k,'1'); }catch(e){}
+  if(!ya) enviar('sitio-'+pag);
+  var hecho={};
+  function una(clic){ if(hecho[clic]) return; hecho[clic]=1; enviar(clic); }
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null; if(!a) return; var h=a.href||'';
+    if(/calendly\.com/.test(h)) una('sitio-demo'); else if(/whatsapp\.com|wa\.me/.test(h)) una('sitio-whatsapp');
+  },true);
+  document.addEventListener('submit',function(){ una('sitio-formulario'); },true);
+})();

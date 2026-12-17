@@ -18,6 +18,7 @@
   try{ if(c) sessionStorage.setItem('wip_informe_c',c); else c=sessionStorage.getItem('wip_informe_c'); }catch(e){}
   if(!c){ location.replace('/informe-asistencias-latam?utm_source=informe-digital&utm_medium=redireccion&utm_content=sin-codigo'); return; }
   window.wipInforme={c:c, fuente:p.get('utm_source')||'', inicio:Date.now()};
+  try{ localStorage.setItem('wip_informe',JSON.stringify({c:c, informe:/clientes/.test(location.pathname)?'panorama-2026-clientes':'panorama-2026', t:Date.now()})); }catch(e){}
   if(p.has('c')){ p.delete('c'); history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash); }
 })();
 window.dataLayer = window.dataLayer || [];
