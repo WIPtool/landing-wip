@@ -2238,6 +2238,14 @@ window.addEventListener('message',function(e){
 .nv__stage--one{grid-template-columns:1fr!important;max-width:620px;margin-left:auto!important;margin-right:auto!important}.nv__stage--one .nv__cel{aspect-ratio:3/2}
 </style>
 <style>.lf-phone--istock{width:min(290px,66%);padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}.lf-phone--istock img{border-radius:0!important;filter:drop-shadow(0 30px 50px rgba(20,26,46,.22))}</style>
+<style id="app-sin-app">
+@media (min-width:901px){#novedades .lf-row{align-items:center;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important}#novedades .nv__cel--row{width:112%;margin-left:-6%}}
+.lf-kick{display:inline-block;margin-bottom:12px;padding:6px 12px;border-radius:999px;background:#0b1020;color:#dbff57;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.nv__cel--row{position:relative;z-index:1;margin:0;border-radius:24px;overflow:visible}.nv__cel--row img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:24px;box-shadow:0 24px 50px rgba(15,23,42,.16)}
+.nv__live{position:absolute;left:18px;bottom:-16px;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#fff;font-size:13px;font-weight:700;color:#0b1020;box-shadow:0 10px 26px rgba(15,23,42,.14)}.nv__live i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:nvPulse 1.8s infinite}
+@keyframes nvPulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.nv__fuerte{font-weight:800;color:#0b1020;margin-top:18px}
+</style>
 </head>
 <body data-page="prov">
 
@@ -2392,20 +2400,19 @@ window.addEventListener('message',function(e){
   </div>
 </section>
 
-<section class="lf-sec nv lf-nv" id="novedades">
-  <div class="wrap">
-    <div class="lf-head rv">
-      <h2 class="lf-h2">Resuelve novedades. <span>Rápido.</span></h2>
-      <p>Técnicos, aseguradoras, empresas de asistencia y clientes hablan en el chat de cada servicio. Las autorizaciones se piden y se aprueban ahí, el cliente responde por WhatsApp y todo queda organizado en el mismo servicio.</p>
+<section class="lf-sec" id="novedades">
+  <div class="wrap lf-row">
+    <div class="lf-stage lf-stage--lime rv">
+      <figure class="nv__cel nv__cel--row"><img src="/img/informes/seguimiento-whatsapp.webp" srcset="/img/informes/seguimiento-whatsapp-560.webp 560w, /img/informes/seguimiento-whatsapp.webp 1200w" sizes="(max-width:900px) 92vw, 46vw" alt="Cliente siguiendo su asistencia por WhatsApp en tiempo real" loading="lazy" decoding="async"><span class="nv__live" aria-hidden="true"><i></i>En vivo · llega en 1 h 5 min</span></figure>
     </div>
-    <div class="nv__stage nv__stage--img nv__stage--one rv">
-      <figure class="nv__cel"><img src="/img/informes/seguimiento-whatsapp.webp" srcset="/img/informes/seguimiento-whatsapp-560.webp 560w, /img/informes/seguimiento-whatsapp.webp 1200w" sizes="(max-width:860px) 92vw, 380px" alt="Cliente siguiendo su asistencia por WhatsApp en el celular" loading="lazy" decoding="async"></figure>
+    <div class="lf-copy rv" style="--rd:.08s">
+      <span class="lf-kick">Experiencia app sin app</span>
+      <h2 class="lf-h2">Tu cliente lo ve todo. <span>En tiempo real.</span></h2>
+      <p>Tu cliente sigue su asistencia por WhatsApp como si tuviera una app: ve quién lo atiende, por dónde viene y cuándo llega. Sin descargar nada y con el nombre de tu empresa.</p>
+      <ul class="lf-checks"><li>Técnico, placa y llegada, en vivo</li><li>Comparte su ubicación y fotos con un clic</li><li>Escribe al chat y tu equipo responde en el servicio</li></ul>
+      <p class="nv__fuerte">Menos llamadas a tu central y un cliente que se siente acompañado.</p>
+      <a href="#contacto" class="lf-link">Pide una demo de Wip</a>
     </div>
-    <ul class="lf-feats lf-feats--3 rv">
-      <li><i class="lf-ic lf-p--lav"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></i><div><b>Autorizaciones con registro</b><span>Quién pidió, quién aprobó y a qué hora, dentro del servicio.</span></div></li>
-      <li><i class="lf-ic lf-p--min"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></i><div><b>WhatsApp con tu cliente</b><span>Ubicación, fotos y mensajes desde el número de tu empresa.</span></div></li>
-      <li><i class="lf-ic lf-p--yel"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></i><div><b>Todo en el mismo servicio</b><span>Chats, evidencias y novedades organizados, listos para el visado.</span></div></li>
-    </ul>
   </div>
 </section>
 
