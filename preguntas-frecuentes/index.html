@@ -110,7 +110,7 @@ if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded
   "name": "WIP",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
-  "description": "Wip IA recibe cada caso de asistencia, lo asigna al proveedor según las reglas de cada convenio, avisa al asegurado en vivo, sigue el ANS y alerta antes de incumplir, detecta fugas de costo y deja cada servicio listo para facturar. Incluye Wipi, la IA que ayuda al equipo a crear servicios, configurar convenios y tarifas y sacar informes.",
+  "description": "Wipi recibe cada caso de asistencia, lo asigna al proveedor según las reglas de cada convenio, avisa al asegurado en vivo, sigue el ANS y alerta antes de incumplir, detecta fugas de costo y deja cada servicio listo para facturar. Incluye Wipi, la IA que ayuda al equipo a crear servicios, configurar convenios y tarifas y sacar informes.",
   "applicationSubCategory": "Software para empresas de asistencia",
   "featureList": ["Recepción de casos por plataforma, API o WhatsApp", "Asignación por reglas de convenio", "Seguimiento de ANS con alertas antes de incumplir", "Detección de fugas de costo", "Cierre con fotos, firma y horas", "Liquidación con la tarifa del convenio", "Wipi, asistente de IA dentro de la plataforma"],
   "url": "https://www.wiptool.com/",
@@ -344,7 +344,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* Proveedores: las reglas de cada empresa */
 
-/* Proveedores: Wip IA opera por ti */
+/* Proveedores: Wipi opera por ti */
 .checks{list-style:none;display:flex;flex-direction:column;gap:10px}
 .checks li{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-weight:700;font-size:15.5px;transition:border-color .4s,background .4s}
 .checks li small{display:block;font-weight:500;color:var(--muted);font-size:13px}
@@ -519,7 +519,7 @@ body[data-page="corp"] .nav.is-menu .nav__burger span{background:transparent}
 
 /* Hero de la home: el orbe y "¿De qué lado de las asistencias estás?" van justo antes de las dos puertas */
 
-/* Espacio para el video de Wip IA en "¿Qué es WIP?" (16:9) */
+/* Espacio para el video de Wipi en "¿Qué es WIP?" (16:9) */
 
 /* Aseguradoras: el video va en el hero y la solución se cuenta paso a paso */
 
@@ -589,7 +589,7 @@ body[data-page="corp"] .nav.is-menu .nav__burger span{background:transparent}
 .wwin__steps li.ok i{background:var(--lime);border-color:var(--lime)}
 .wwin__steps li.ok i::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:var(--navy);font-weight:900;font-size:11px;font-style:normal}
 
-/* Wip IA en acción: franja de color con el video (inspirado en la franja de video de Dapta) */
+/* Wipi en acción: franja de color con el video (inspirado en la franja de video de Dapta) */
 
 /* Recorrido animado: cada pestaña es una escena con Wipi, una tarjeta que cambia sola y un anillo final (inspirado en Dapta) */
 .asg{position:absolute;inset:30px 0 0;color:#fff}
@@ -1262,7 +1262,7 @@ body[data-page="corp"] .nav.is-menu .nav__burger span{background:transparent}
 
 /* Pantallazo */
 
-/* Wip IA: lista que se va marcando */
+/* Wipi: lista que se va marcando */
 
 /* Fotos de servicios */
 
@@ -1798,7 +1798,7 @@ body[data-page="home"] .nav__in{background:rgba(11,16,32,.82);border-color:rgba(
 
 /* Integraciones */
 
-/* Wip IA: franja lila como la nota del fundador de Loaf */
+/* Wipi: franja lila como la nota del fundador de Loaf */
 
 /* Rejilla de funciones (como "What matters when you actually use it") */
 
@@ -1899,12 +1899,15 @@ window.addEventListener('message',function(e){
   <div class="wrap">
     <div class="head rv"><h2 class="h2">General</h2></div>
     <div class="faq rv">
-      <details name="general" open><summary>¿Qué es Wip?</summary><p>Wip es la plataforma para operar asistencias. Conecta a aseguradoras, empresas de asistencia y sus redes de proveedores para recibir, asignar, seguir y facturar cada servicio, con Wip IA haciendo el trabajo repetitivo. Sirve para asistencia vial, hogar, médica, jurídica, veterinaria y cualquier otra vertical.</p></details>
+      <details name="general" open><summary>¿Qué es Wip?</summary><p>Wip es la plataforma para operar asistencias. Conecta a aseguradoras, empresas de asistencia y sus redes de proveedores para recibir, asignar, seguir y facturar cada servicio, con Wipi, la IA de Wip, haciendo el trabajo repetitivo. Sirve para asistencia vial, hogar, médica, jurídica, veterinaria y cualquier otra vertical.</p></details>
       <details name="general"><summary>¿Qué es un software para empresas de asistencia?</summary><p>Es la herramienta con la que una aseguradora o empresa de asistencia recibe los casos de sus asegurados, los asigna a su red de proveedores, sigue el ANS de cada servicio y controla lo que paga. Wip es un software para empresas de asistencia con IA.</p></details>
       <details name="general"><summary>¿En qué se diferencia de un software de servicios en campo?</summary><p>Un software de servicios en campo organiza a los técnicos de una sola empresa. Uno para asistencias maneja tres actores, la aseguradora, la empresa de asistencia y la red de proveedores, cada uno con sus convenios, tarifas y ANS. Wip está hecho para ese modelo.</p></details>
       <details name="general"><summary>¿Qué es Wipi, la IA de Wip?</summary><p>Wipi es la IA que vive dentro de la plataforma Wip. Opera los servicios con las reglas de cada convenio: recibe el caso, lo asigna, le avisa al cliente en vivo, sigue el ANS, alerta antes de incumplir y atiende novedades, 24/7. Y ayuda a todo el equipo a crear servicios, configurar convenios y tarifas y sacar informes, pidiéndolo en sus propias palabras.</p></details>
       <details name="general"><summary>¿Qué tipos de asistencia opera Wip?</summary><p>Todas las verticales: vial, hogar, médica, jurídica, veterinaria y cualquier otra asistencia que se venda con un seguro. Tenemos experiencia operando cada una: por Wip se han registrado más de 4 millones de servicios y hay más de 354 tipos de asistencia configurados.</p></details>
       <details name="general"><summary>¿En qué países opera Wip?</summary><p>En Colombia, Honduras, Guatemala, República Dominicana y México. Con Wip se han gestionado más de 4 millones de asistencias en Latinoamérica.</p></details>
+      <details name="general"><summary>¿Cómo es el soporte?</summary><p>Te acompaña un equipo de Wip, personas reales que conocen la plataforma y la operación de asistencias. Nos escribes por WhatsApp o correo y te ayudamos a resolver lo que necesites.</p></details>
+      <details name="general"><summary>¿De quién son los datos?</summary><p>La información de tu operación es de tu empresa. Wip la usa solo para prestarte el servicio y no la comparte con terceros sin tu autorización.</p></details>
+      <details name="general"><summary>¿Qué tan segura está la información?</summary><p>Cada persona entra con su propio usuario y ve solo lo que su rol le permite. La información viaja cifrada y cada acción queda registrada con usuario y hora. Tratamos los datos conforme a nuestra Política de privacidad.</p></details>
     </div>
   </div>
 </section>
@@ -1915,7 +1918,7 @@ window.addEventListener('message',function(e){
     <div class="faq rv">
       <details name="aseguradoras" open><summary>¿Cómo llegan los casos de mis asegurados a Wip?</summary><p>Desde la plataforma de la aseguradora por integración API, por WhatsApp o creados por tu equipo en Wip. Todos quedan en el mismo lugar, con el convenio, la tarifa y el ANS que les corresponden.</p></details>
       <details name="aseguradoras"><summary>¿Cómo se mide el ANS de una red de proveedores?</summary><p>Se compara, servicio por servicio, el tiempo real de cada etapa (asignación, llegada y cierre) contra el tiempo pactado en el convenio. Wip lo mide solo, lo muestra por proveedor, ciudad y tipo de servicio, y alerta antes de que un servicio incumpla.</p></details>
-      <details name="aseguradoras"><summary>¿Cuántas asistencias no terminan bien?</summary><p>En el mercado de asistencias, una parte de los servicios se cancela, falla o la rechaza el proveedor, sobre todo cuando la operación depende de llamadas y hojas de cálculo. Con Wip, la asignación es más rápida, el asegurado está informado y Wip IA sigue cada servicio y avisa antes de que se caiga.</p></details>
+      <details name="aseguradoras"><summary>¿Cuántas asistencias no terminan bien?</summary><p>En el mercado de asistencias, una parte de los servicios se cancela, falla o la rechaza el proveedor, sobre todo cuando la operación depende de llamadas y hojas de cálculo. Con Wip, la asignación es más rápida, el cliente está informado y Wipi sigue cada servicio y avisa antes de que se caiga.</p></details>
       <details name="aseguradoras"><summary>¿Qué pasa si un proveedor no acepta el servicio?</summary><p>Wip lo pasa al siguiente proveedor según las reglas del convenio, sin que tu equipo tenga que llamar uno por uno. Desde la central de monitoreo ves en todo momento quién lo tiene y en qué estado va.</p></details>
       <details name="aseguradoras"><summary>¿Puedo operar con proveedores externos y con técnicos propios?</summary><p>Sí. Wip integra en una sola plataforma a tus proveedores tercerizados y a tus colaboradores de nómina, cada uno con el perfil adecuado según su rol, y asigna cada servicio al mejor según tus reglas.</p></details>
       <details name="aseguradoras"><summary>¿Cómo se entera el asegurado del estado de su asistencia?</summary><p>Por WhatsApp. Wip le avisa cada cambio de estado, le puede pedir la ubicación de origen y destino, y el asegurado escribe o envía fotos que quedan en el servicio. Si conectas el número de tu empresa, los mensajes le llegan con tu nombre.</p></details>
@@ -1936,8 +1939,9 @@ window.addEventListener('message',function(e){
       <details name="proveedores" open><summary>¿Sirve para proveedores que trabajan con varias aseguradoras y empresas de asistencia?</summary><p>Sí, es justo para eso. Los servicios de todas tus aseguradoras y asistencias llegan a un solo lugar, cada uno con las reglas y la tarifa de su convenio, y tus técnicos trabajan en una sola app.</p></details>
       <details name="proveedores"><summary>¿Y si mi aseguradora no está integrada con Wip?</summary><p>Pegas el pantallazo del servicio y Wip lo crea con todos sus datos. Si hay integración, los servicios entran solos y Wip puede pedir las autorizaciones a la empresa.</p></details>
       <details name="proveedores"><summary>¿Sirve para mis servicios particulares?</summary><p>Sí. Los particulares que llegan por llamada o WhatsApp entran al mismo lugar que los servicios de tus aseguradoras y empresas de asistencia, con tu propia tarifa.</p></details>
-      <details name="proveedores"><summary>¿Qué hace Wip IA con las novedades y autorizaciones?</summary><p>Atiende las novedades del servicio, como un cliente que no está o un cambio de destino, y te ayuda con las autorizaciones: las pide a la empresa si hay integración o las deja listas para tu equipo.</p></details>
+      <details name="proveedores"><summary>¿Qué hace Wipi con las novedades y autorizaciones?</summary><p>Atiende las novedades del servicio, como un cliente que no está o un cambio de destino, y te ayuda con las autorizaciones: las pide a la empresa si hay integración o las deja listas para tu equipo.</p></details>
       <details name="proveedores"><summary>¿Cuánto cuesta Wip para un proveedor?</summary><p>Hay planes mensuales según tu volumen de servicios, desde $195.000 COP al mes. En una demo te mostramos el plan que se ajusta a tu operación.</p></details>
+      <details name="proveedores"><summary>¿Cuánto tarda la implementación?</summary><p>Depende de cuántos clientes, tarifas y técnicos tengas. En la demo armamos contigo el plan: configuramos tus convenios y tarifas, capacitamos a tu equipo y a tus técnicos, y arrancas con acompañamiento del equipo Wip.</p></details>
     </div>
   </div>
 </section>
@@ -2028,7 +2032,7 @@ window.addEventListener('message',function(e){
       "name": "¿Qué es Wip?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Wip es la plataforma para operar asistencias. Conecta a aseguradoras, empresas de asistencia y sus redes de proveedores para recibir, asignar, seguir y facturar cada servicio, con Wip IA haciendo el trabajo repetitivo. Sirve para asistencia vial, hogar, médica, jurídica, veterinaria y cualquier otra vertical."
+        "text": "Wip es la plataforma para operar asistencias. Conecta a aseguradoras, empresas de asistencia y sus redes de proveedores para recibir, asignar, seguir y facturar cada servicio, con Wipi, la IA de Wip, haciendo el trabajo repetitivo. Sirve para asistencia vial, hogar, médica, jurídica, veterinaria y cualquier otra vertical."
       }
     },
     {
@@ -2092,7 +2096,7 @@ window.addEventListener('message',function(e){
       "name": "¿Cuántas asistencias no terminan bien?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "En el mercado de asistencias, una parte de los servicios se cancela, falla o la rechaza el proveedor, sobre todo cuando la operación depende de llamadas y hojas de cálculo. Con Wip, la asignación es más rápida, el asegurado está informado y Wip IA sigue cada servicio y avisa antes de que se caiga."
+        "text": "En el mercado de asistencias, una parte de los servicios se cancela, falla o la rechaza el proveedor, sobre todo cuando la operación depende de llamadas y hojas de cálculo. Con Wip, la asignación es más rápida, el cliente está informado y Wipi sigue cada servicio y avisa antes de que se caiga."
       }
     },
     {
@@ -2193,7 +2197,7 @@ window.addEventListener('message',function(e){
     },
     {
       "@type": "Question",
-      "name": "¿Qué hace Wip IA con las novedades y autorizaciones?",
+      "name": "¿Qué hace Wipi con las novedades y autorizaciones?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Atiende las novedades del servicio, como un cliente que no está o un cambio de destino, y te ayuda con las autorizaciones: las pide a la empresa si hay integración o las deja listas para tu equipo."
@@ -2205,6 +2209,30 @@ window.addEventListener('message',function(e){
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Hay planes mensuales según tu volumen de servicios, desde $195.000 COP al mes. En una demo te mostramos el plan que se ajusta a tu operación."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo es el soporte?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Te acompaña un equipo de Wip, personas reales que conocen la plataforma y la operación de asistencias. Nos escribes por WhatsApp o correo y te ayudamos a resolver lo que necesites."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿De quién son los datos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La información de tu operación es de tu empresa. Wip la usa solo para prestarte el servicio y no la comparte con terceros sin tu autorización."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué tan segura está la información?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cada persona entra con su propio usuario y ve solo lo que su rol le permite. La información viaja cifrada y cada acción queda registrada con usuario y hora. Tratamos los datos conforme a nuestra Política de privacidad."
       }
     }
   ]
@@ -2608,7 +2636,7 @@ window.addEventListener('message',function(e){
     },{threshold:.4});
   }
 
-  /* Wip IA opera por ti: cada tarea pasa de girar a chulo */
+  /* Wipi opera por ti: cada tarea pasa de girar a chulo */
   var checks=document.getElementById('checks');
   whenVisible(checks,function(){
     [].forEach.call(checks.querySelectorAll('li'),function(li,k){setTimeout(function(){li.classList.add('ok');},reduce?0:700+k*800);});

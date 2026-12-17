@@ -110,7 +110,7 @@ if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded
   "name": "WIP",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
-  "description": "Wip IA recibe cada caso de asistencia, lo asigna al proveedor según las reglas de cada convenio, avisa al asegurado en vivo, sigue el ANS y alerta antes de incumplir, detecta fugas de costo y deja cada servicio listo para facturar. Incluye Wipi, la IA que ayuda al equipo a crear servicios, configurar convenios y tarifas y sacar informes.",
+  "description": "Wipi recibe cada caso de asistencia, lo asigna al proveedor según las reglas de cada convenio, avisa al asegurado en vivo, sigue el ANS y alerta antes de incumplir, detecta fugas de costo y deja cada servicio listo para facturar. Incluye Wipi, la IA que ayuda al equipo a crear servicios, configurar convenios y tarifas y sacar informes.",
   "applicationSubCategory": "Software para empresas de asistencia",
   "featureList": ["Recepción de casos por plataforma, API o WhatsApp", "Asignación por reglas de convenio", "Seguimiento de ANS con alertas antes de incumplir", "Detección de fugas de costo", "Cierre con fotos, firma y horas", "Liquidación con la tarifa del convenio", "Wipi, asistente de IA dentro de la plataforma"],
   "url": "https://www.wiptool.com/",
@@ -342,7 +342,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* Proveedores: las reglas de cada empresa */
 
-/* Proveedores: Wip IA opera por ti */
+/* Proveedores: Wipi opera por ti */
 .checks{list-style:none;display:flex;flex-direction:column;gap:10px}
 .checks li{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-weight:700;font-size:15.5px;transition:border-color .4s,background .4s}
 .checks li small{display:block;font-weight:500;color:var(--muted);font-size:13px}
@@ -522,7 +522,7 @@ body[data-page="corp"] .nav.is-menu .nav__burger span{background:transparent}
 
 /* Hero de la home: el orbe y "¿De qué lado de las asistencias estás?" van justo antes de las dos puertas */
 
-/* Espacio para el video de Wip IA en "¿Qué es WIP?" (16:9) */
+/* Espacio para el video de Wipi en "¿Qué es WIP?" (16:9) */
 .vid{position:relative;max-width:980px;margin:48px auto 0;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#0f1629;border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.4),0 0 0 1px rgba(219,255,87,.06)}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 
@@ -600,7 +600,7 @@ body[data-page="corp"] .nav.is-menu .nav__burger span{background:transparent}
 .wwin__steps li.ok i{background:var(--lime);border-color:var(--lime)}
 .wwin__steps li.ok i::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:var(--navy);font-weight:900;font-size:11px;font-style:normal}
 
-/* Wip IA en acción: franja de color con el video (inspirado en la franja de video de Dapta) */
+/* Wipi en acción: franja de color con el video (inspirado en la franja de video de Dapta) */
 
 /* Recorrido animado: cada pestaña es una escena con Wipi, una tarjeta que cambia sola y un anillo final (inspirado en Dapta) */
 .asg{position:absolute;inset:30px 0 0;color:#fff}
@@ -1276,7 +1276,7 @@ body[data-page="prov"] main .btn--lime{border-radius:10px;min-height:52px;displa
 
 /* Pantallazo */
 
-/* Wip IA: lista que se va marcando */
+/* Wipi: lista que se va marcando */
 
 /* Fotos de servicios */
 
@@ -2044,7 +2044,7 @@ body[data-page="prov"] main #contacto .iti__selected-dial-code{color:var(--navy)
 .rv.in .lf-int__r{animation:lfIn .6s var(--ease-out) both}
 .rv.in .lf-int__r:nth-child(3){animation-delay:.1s}.rv.in .lf-int__r:nth-child(4){animation-delay:.2s}.rv.in .lf-int__r:nth-child(5){animation-delay:.3s}.rv.in .lf-int__r:nth-child(6){animation-delay:.4s}
 
-/* Wip IA: franja lila como la nota del fundador de Loaf */
+/* Wipi: franja lila como la nota del fundador de Loaf */
 .lf-ia{padding:clamp(80px,10vw,130px) 0;background:linear-gradient(180deg,var(--lf-lav),#f7f4fd 70%,var(--lf-bg))}
 .lf-ia__head{display:grid;justify-items:center;text-align:center}
 .lf-ia__head p{margin:16px 0 0;font-size:17px;color:var(--lf-mut)}
@@ -2210,12 +2210,32 @@ window.addEventListener('message',function(e){
 </style>
 
 <style id="lf-pc">
-.lf-pc{position:relative;z-index:1;margin:0 auto;width:100%;max-width:720px}
+.lf-pc{position:relative;z-index:1;margin:0 auto;width:112%;max-width:780px}
+.lf-pc__cut{overflow:hidden;border-radius:6px;background:#fff}.lf-pc__cut img{width:150%!important;max-width:none}
+@media (max-width:900px){.lf-pc{width:100%}}
 .lf-pc__scr{background:#0b1020;border-radius:18px 18px 6px 6px;padding:12px 12px 14px;box-shadow:0 30px 60px rgba(15,23,42,.18)}
 .lf-pc__scr img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
 .lf-pc__base{display:block;height:14px;margin:0 -6%;background:linear-gradient(#e7e9ee,#c9ccd4);border-radius:0 0 16px 16px;box-shadow:0 10px 24px rgba(15,23,42,.12)}
 .lf-pc__base::after{content:"";display:block;width:16%;height:5px;margin:0 auto;background:#b5b9c3;border-radius:0 0 8px 8px}
 .lf-pc figcaption{margin-top:14px;text-align:right;font-size:12px;color:#8a93a3}
+</style>
+
+<style id="yv">
+.yvs__head{text-align:center;max-width:640px;margin:0 auto}.yvs__head p{margin-top:12px;color:#5b6474}
+.yvs__grid{display:flex;justify-content:center;gap:clamp(20px,4vw,56px);margin-top:clamp(28px,4vw,44px);flex-wrap:wrap}
+.yv{margin:0;width:min(300px,80vw)}
+.yv__btn,.yv iframe{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;padding:0;border-radius:26px;overflow:hidden;background:#0b1020;cursor:pointer;box-shadow:0 24px 50px rgba(15,23,42,.16);outline:8px solid #fff}
+.yv__btn img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.yv__btn:hover img{transform:scale(1.04)}
+.yv__play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:#dbff57;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .25s ease}
+.yv__btn:hover .yv__play{transform:scale(1.08)}
+.yv__play svg{width:28px;height:28px;fill:#0b1020;margin-left:3px}
+.yv figcaption{margin-top:20px;text-align:center}.yv figcaption b{display:block;font-size:17px;color:#0b1020}.yv figcaption span{display:block;margin-top:4px;font-size:14px;color:#5b6474}
+</style>
+<style>.lf-note-ej{position:relative;z-index:1;margin-top:12px;text-align:right;font-size:12px;color:#8a93a3}</style>
+<style id="pcimg">
+.lf-pcimg{position:relative;z-index:1;margin:0 auto;max-width:640px}.lf-pcimg img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(15,23,42,.14))}
+.nv__stage--one{grid-template-columns:1fr!important;max-width:620px;margin-left:auto!important;margin-right:auto!important}.nv__stage--one .nv__cel{aspect-ratio:3/2}
 </style>
 </head>
 <body data-page="prov">
@@ -2317,7 +2337,7 @@ window.addEventListener('message',function(e){
     </div>
     <div class="lf-stage lf-stage--lime lf-stage--wide rv" style="--rd:.08s">
       <svg class="lf-deco lf-deco--plus lf-deco--big" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
-      <figure class="lf-pc"><div class="lf-pc__scr"><img srcset="/img/plataforma/proveedores/monitoreo-servicios-700.webp 700w, /img/plataforma/proveedores/monitoreo-servicios-1100.webp 1100w, /img/plataforma/proveedores/monitoreo-servicios.webp 1600w" sizes="(max-width: 900px) 92vw, 52vw" src="/img/plataforma/proveedores/monitoreo-servicios-1100.webp" alt="Monitoreo de Wip con los servicios de todos tus clientes, su estado y su responsable" loading="lazy" decoding="async"></div><span class="lf-pc__base" aria-hidden="true"></span><figcaption>Datos de ejemplo</figcaption></figure>
+      <figure class="lf-pcimg"><img src="/img/informes/wip-portatil-app-v2.webp" srcset="/img/informes/wip-portatil-app-v2-800.webp 800w, /img/informes/wip-portatil-app-v2.webp 1600w" sizes="(max-width: 900px) 92vw, 46vw" alt="Central de monitoreo de Wip con los servicios de todos tus clientes, su estado y su responsable" loading="lazy" decoding="async"><figcaption class="lf-note-ej">Datos de ejemplo</figcaption></figure>
     </div>
   </div>
 </section>
@@ -2326,9 +2346,9 @@ window.addEventListener('message',function(e){
   <div class="wrap lf-row lf-row--flip">
     <div class="lf-copy rv">
       <h2 class="lf-h2">Tus técnicos, <span>siempre conectados.</span></h2>
-      <p>Una sola app para los servicios de todas tus aseguradoras, empresas de asistencia y particulares. Cada cierre llega con fotos, firma y horas, y tú lo sigues en tiempo real.</p>
+      <p>Una sola app para todos tus servicios. Cada cierre llega con fotos, firma y horas, y tú lo sigues en tiempo real.</p>
       <ul class="lf-checks"><li>Una app por técnico, no una app por empresa</li><li>Novedades resueltas en el chat del servicio</li><li>Radar: quién está libre, en camino o en servicio</li></ul>
-      <a href="#contacto" class="lf-link">Habla con nuestro equipo</a>
+      <a href="#contacto" class="lf-link">Pide una demo de Wip</a>
     </div>
     <div class="lf-stage lf-stage--lime rv" style="--rd:.08s">
       <span class="lf-pop lf-pop--l" style="--i:0" aria-hidden="true"><i class="lf-av lf-av--a">A</i><span><b>Grúa liviana</b><small>Aseguradora A · nuevo</small></span></span>
@@ -2343,11 +2363,11 @@ window.addEventListener('message',function(e){
   <div class="wrap lf-row">
     <div class="lf-stage lf-stage--lav lf-stage--wide rv">
       <svg class="lf-deco lf-deco--plus lf-deco--big" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
-      <figure class="lf-shot"><div class="as"><img srcset="/img/plataforma/proveedores/radar-tecnicos-700.webp 700w, /img/plataforma/proveedores/radar-tecnicos.webp 1120w" sizes="(max-width: 900px) 92vw, 60vw" src="/img/plataforma/proveedores/radar-tecnicos.webp" alt="Radar de Wip con los técnicos conectados en el mapa y el más cercano al servicio" width="1120" height="550" loading="lazy" decoding="async"><svg class="as__fx" viewBox="0 0 1120 550" aria-hidden="true"><circle class="as__ping" cx="722" cy="290" r="30"/><circle class="as__ping as__ping--2" cx="722" cy="290" r="30"/><circle class="as__svc" cx="722" cy="290" r="34"/><path class="as__route" d="M722 290 Q 760 350 825 385" pathLength="100"/><circle class="as__ring" cx="825" cy="385" r="22"/><g class="as__chip"><rect x="740" y="412" width="170" height="32" rx="16"/><circle cx="758" cy="428" r="5"/><text x="770" y="432.5">Asignado · llega en 6 min</text></g></svg></div></figure>
+      <figure class="lf-shot"><div class="as"><img srcset="/img/plataforma/proveedores/radar-tecnicos-700.webp 700w, /img/plataforma/proveedores/radar-tecnicos.webp 1120w" sizes="(max-width: 900px) 92vw, 60vw" src="/img/plataforma/proveedores/radar-tecnicos.webp" alt="Radar de Wip con los técnicos conectados en el mapa y el más cercano al servicio" width="1120" height="550" loading="lazy" decoding="async"><svg class="as__fx" viewBox="0 0 1120 550" aria-hidden="true"><circle class="as__ping" cx="722" cy="290" r="30"/><circle class="as__ping as__ping--2" cx="722" cy="290" r="30"/><circle class="as__svc" cx="722" cy="290" r="34"/><path class="as__route" d="M722 290 Q 760 350 825 385" pathLength="100"/><circle class="as__ring" cx="825" cy="385" r="22"/><g class="as__chip"><rect x="740" y="412" width="170" height="32" rx="16"/><circle cx="758" cy="428" r="5"/><text x="770" y="432.5">Asignado · llega en 6 min</text></g></svg></div><figcaption class="lf-note-ej">Datos de ejemplo</figcaption></figure>
     </div>
     <div class="lf-copy rv" style="--rd:.08s">
       <h2 class="lf-h2">Asigna al más cercano. <span>Sin llamar a nadie.</span></h2>
-      <p>Tus técnicos conectados en el mapa, con su estado en vivo, para mandar al que está más cerca. Nombres de ejemplo.</p>
+      <p>Tus técnicos conectados en el mapa, con su estado en vivo, para mandar al que está más cerca.</p>
     </div>
   </div>
 </section>
@@ -2357,7 +2377,7 @@ window.addEventListener('message',function(e){
     <div class="lf-copy rv">
       <h2 class="lf-h2">Evidencias al instante. <span>Listas para el visado.</span></h2>
       <p>Cada servicio cierra con lo que tu cliente te va a pedir, sin papeles y sin perseguir a nadie.</p>
-      <ol class="lf-steps"><li>Fotos con fecha, hora y ubicación</li><li>Firma del usuario en la app</li><li>Horas de llegada y cierre en el servicio</li></ol>
+      <ol class="lf-steps"><li>Fotos con fecha, hora y ubicación</li><li>Firma del cliente en la app</li><li>Horas de llegada y cierre en el servicio</li></ol>
     </div>
     <div class="lf-card lf-ev rv" style="--rd:.08s">
       <div class="lf-ev__grid">
@@ -2366,7 +2386,7 @@ window.addEventListener('message',function(e){
         <figure><img src="/img/plataforma/proveedores/evidencia-detalle.webp" alt="Foto de evidencia del detalle del daño" width="340" height="210" loading="lazy" decoding="async"><figcaption>Detalle</figcaption></figure>
       </div>
       <div class="lf-sign" aria-hidden="true"><svg viewBox="0 0 220 70"><path d="M10 50c18-30 30-38 36-30s-10 34 2 30 18-36 30-32-6 30 6 28 20-24 34-22 4 20 18 18 30-12 74-14"/></svg><span>Firma del cliente</span></div>
-      <small class="lf-ev__note">Capturas reales, datos difuminados</small>
+      <small class="lf-ev__note">Datos de ejemplo</small>
     </div>
   </div>
 </section>
@@ -2377,8 +2397,7 @@ window.addEventListener('message',function(e){
       <h2 class="lf-h2">Resuelve novedades. <span>Rápido.</span></h2>
       <p>Técnicos, aseguradoras, empresas de asistencia y clientes hablan en el chat de cada servicio. Las autorizaciones se piden y se aprueban ahí, el cliente responde por WhatsApp y todo queda organizado en el mismo servicio.</p>
     </div>
-    <div class="nv__stage nv__stage--img rv">
-      <figure class="nv__pc"><img src="/img/informes/wip-portatil-app-v2.webp" srcset="/img/informes/wip-portatil-app-v2-800.webp 800w, /img/informes/wip-portatil-app-v2.webp 1600w" sizes="(max-width:860px) 92vw, 760px" alt="Central de monitoreo de Wip en un portátil y la app de Wip en el celular" loading="lazy" decoding="async"></figure>
+    <div class="nv__stage nv__stage--img nv__stage--one rv">
       <figure class="nv__cel"><img src="/img/informes/seguimiento-whatsapp.webp" srcset="/img/informes/seguimiento-whatsapp-560.webp 560w, /img/informes/seguimiento-whatsapp.webp 1200w" sizes="(max-width:860px) 92vw, 380px" alt="Cliente siguiendo su asistencia por WhatsApp en el celular" loading="lazy" decoding="async"></figure>
     </div>
     <ul class="lf-feats lf-feats--3 rv">
@@ -2410,7 +2429,7 @@ window.addEventListener('message',function(e){
       <h2 class="lf-h2">Del servicio <span>al cobro.</span></h2>
       <p>Wip tiene todo lo que necesitas para facturar tus servicios: informes por cliente, tarifas con sus variables de costo, revisión de evidencias e integración con tu software contable.</p>
       <ol class="lf-steps"><li>Informes por cliente, con la tarifa ya aplicada</li><li>Cambias una tarifa y se aplica sola</li><li>Todo completo antes del visado</li><li>Tus servicios pasan a tu software contable sin digitarlos otra vez</li></ol>
-      <a href="#contacto" class="lf-link">Habla con nuestro equipo</a>
+      <a href="#contacto" class="lf-link">Pide una demo de Wip</a>
     </div>
   </div>
 </section>
@@ -2419,15 +2438,15 @@ window.addEventListener('message',function(e){
   <div class="wrap lf-row lf-row--flip">
     <div class="lf-copy rv">
       <h2 class="lf-h2">Tus clientes, conectados. <span>En una sola plataforma.</span></h2>
-      <p>Wip se integra con las aseguradoras, empresas de asistencia y otros corporativos del mercado. Los servicios de todos tus clientes llegan a Wip, sin saltar de una plataforma a otra.</p>
-      <ul class="lf-checks"><li>Los servicios entran solos a Wip</li><li>Autorizaciones pedidas a la empresa desde Wip</li><li>Todos tus clientes centralizados en un solo lugar</li></ul>
+      <p>Wip se integra con las aseguradoras, empresas de asistencia y otros corporativos del mercado. Sin saltar de una plataforma a otra.</p>
+      <ul class="lf-checks"><li>Los servicios entran solos a Wip</li><li>Autorizaciones pedidas a la empresa desde Wip</li><li>Sin digitar el mismo servicio dos veces</li></ul>
     </div>
     <div class="lf-card lf-int rv" style="--rd:.08s" aria-hidden="true">
-      <div class="lf-int__h"><img src="/img/wip-logo-lima-554349d3.png" alt="" width="54" height="30" loading="lazy"><span>Una sola plataforma · en tiempo real</span></div>
-      <div class="lf-int__r lf-p--lav"><i class="lf-av lf-av--a">A</i><b>Aseguradora A</b><span class="lf-chip lf-chip--ok">Integrada</span></div>
-      <div class="lf-int__r lf-p--yel"><i class="lf-av lf-av--b">B</i><b>Empresa de asistencia B</b><span class="lf-chip lf-chip--ok">Integrada</span></div>
-      <div class="lf-int__r lf-p--pea"><i class="lf-av lf-av--c">C</i><b>Concesionario C</b><span class="lf-chip lf-chip--ok">Integrado</span></div>
-      <div class="lf-int__r lf-p--sky"><i class="lf-av lf-av--d">D</i><b>Empresa de flotas D</b><span class="lf-chip lf-chip--ok">Integrada</span></div>
+      <div class="lf-int__h"><img src="/img/wip-logo-lima-554349d3.png" alt="" width="54" height="30" loading="lazy"><span>Integraciones activas · en tiempo real</span></div>
+      <div class="lf-int__r lf-p--lav"><i class="lf-av lf-av--a">A</i><b>Aseguradora multinacional</b><span class="lf-chip lf-chip--ok">Integrada</span></div>
+      <div class="lf-int__r lf-p--yel"><i class="lf-av lf-av--b">E</i><b>Empresa de asistencia regional</b><span class="lf-chip lf-chip--ok">Integrada</span></div>
+      <div class="lf-int__r lf-p--pea"><i class="lf-av lf-av--c">C</i><b>Red de concesionarios</b><span class="lf-chip lf-chip--ok">Integrado</span></div>
+      <div class="lf-int__r lf-p--sky"><i class="lf-av lf-av--d">F</i><b>Empresa de flotas corporativas</b><span class="lf-chip lf-chip--ok">Integrada</span></div>
       <div class="lf-int__r lf-p--min"><i class="lf-av lf-av--p">P</i><b>Particulares</b><span class="lf-chip">Llamada o WhatsApp</span></div>
     </div>
   </div>
@@ -2439,7 +2458,7 @@ window.addEventListener('message',function(e){
       <div class="orb orb--px lf-ia__orb" aria-hidden="true"><svg class="wpx" viewBox="-1 -1 24 21" shape-rendering="crispEdges" aria-hidden="true"><g class="wpx-b"><rect x="7" y="0" width="1.02" height="1.02" fill="var(--wc)"/><rect x="8" y="0" width="1.02" height="1.02" fill="var(--wc)"/><rect x="9" y="0" width="1.02" height="1.02" fill="var(--wc)"/><rect x="10" y="0" width="1.02" height="1.02" fill="var(--wc)"/><rect x="11" y="0" width="1.02" height="1.02" fill="var(--wc)"/><rect x="12" y="0" width="1.02" height="1.02" fill="var(--wc)"/><rect x="13" y="0" width="1.02" height="1.02" fill="var(--wc)"/><rect x="14" y="0" width="1.02" height="1.02" fill="var(--wc)"/><rect x="5" y="1" width="1.02" height="1.02" fill="var(--wc)"/><rect x="6" y="1" width="1.02" height="1.02" fill="var(--wc)"/><rect x="15" y="1" width="1.02" height="1.02" fill="var(--wc)"/><rect x="16" y="1" width="1.02" height="1.02" fill="var(--wc)"/><rect x="4" y="2" width="1.02" height="1.02" fill="var(--wc)"/><rect x="17" y="2" width="1.02" height="1.02" fill="var(--wc)"/><rect x="3" y="3" width="1.02" height="1.02" fill="var(--wc)"/><rect x="4" y="3" width="1.02" height="1.02" fill="#141c3a"/><rect x="5" y="3" width="1.02" height="1.02" fill="#141c3a"/><rect x="6" y="3" width="1.02" height="1.02" fill="#141c3a"/><rect x="7" y="3" width="1.02" height="1.02" fill="#141c3a"/><rect x="8" y="3" width="1.02" height="1.02" fill="#141c3a"/><rect x="9" y="3" width="1.02" height="1.02" fill="#141c3a"/><rect x="10" y="3" width="1.02" height="1.02" fill="#141c3a"/><rect x="11" y="3" width="1.02" height="1.02" fill="#141c3a"/><rect x="12" y="3" width="1.02" height="1.02" fill="#141c3a"/><rect x="13" y="3" width="1.02" height="1.02" fill="#141c3a"/><rect x="14" y="3" width="1.02" height="1.02" fill="#141c3a"/><rect x="15" y="3" width="1.02" height="1.02" fill="#141c3a"/><rect x="16" y="3" width="1.02" height="1.02" fill="#141c3a"/><rect x="17" y="3" width="1.02" height="1.02" fill="#141c3a"/><rect x="18" y="3" width="1.02" height="1.02" fill="var(--wc)"/><rect x="3" y="4" width="1.02" height="1.02" fill="var(--wc)"/><rect x="4" y="4" width="1.02" height="1.02" fill="#141c3a"/><rect x="5" y="4" width="1.02" height="1.02" fill="#141c3a"/><rect x="6" y="4" width="1.02" height="1.02" fill="#141c3a"/><rect x="7" y="4" width="1.02" height="1.02" fill="#141c3a"/><rect x="8" y="4" width="1.02" height="1.02" fill="#141c3a"/><rect x="9" y="4" width="1.02" height="1.02" fill="#141c3a"/><rect x="10" y="4" width="1.02" height="1.02" fill="#141c3a"/><rect x="11" y="4" width="1.02" height="1.02" fill="#141c3a"/><rect x="12" y="4" width="1.02" height="1.02" fill="#141c3a"/><rect x="13" y="4" width="1.02" height="1.02" fill="#141c3a"/><rect x="14" y="4" width="1.02" height="1.02" fill="#141c3a"/><rect x="15" y="4" width="1.02" height="1.02" fill="#141c3a"/><rect x="16" y="4" width="1.02" height="1.02" fill="#141c3a"/><rect x="17" y="4" width="1.02" height="1.02" fill="#141c3a"/><rect x="18" y="4" width="1.02" height="1.02" fill="var(--wc)"/><rect x="2" y="5" width="1.02" height="1.02" fill="var(--wc)"/><rect x="3" y="5" width="1.02" height="1.02" fill="var(--wc)"/><rect x="4" y="5" width="1.02" height="1.02" fill="#141c3a"/><rect x="5" y="5" width="1.02" height="1.02" fill="#141c3a"/><rect x="10" y="5" width="1.02" height="1.02" fill="#141c3a"/><rect x="11" y="5" width="1.02" height="1.02" fill="#141c3a"/><rect x="16" y="5" width="1.02" height="1.02" fill="#141c3a"/><rect x="17" y="5" width="1.02" height="1.02" fill="#141c3a"/><rect x="18" y="5" width="1.02" height="1.02" fill="var(--wc)"/><rect x="19" y="5" width="1.02" height="1.02" fill="var(--wc)"/><rect x="1" y="6" width="1.02" height="1.02" fill="var(--wc)"/><rect x="2" y="6" width="1.02" height="1.02" fill="var(--wc)"/><rect x="3" y="6" width="1.02" height="1.02" fill="var(--wc)"/><rect x="4" y="6" width="1.02" height="1.02" fill="#141c3a"/><rect x="5" y="6" width="1.02" height="1.02" fill="#141c3a"/><rect x="10" y="6" width="1.02" height="1.02" fill="#141c3a"/><rect x="11" y="6" width="1.02" height="1.02" fill="#141c3a"/><rect x="16" y="6" width="1.02" height="1.02" fill="#141c3a"/><rect x="17" y="6" width="1.02" height="1.02" fill="#141c3a"/><rect x="18" y="6" width="1.02" height="1.02" fill="var(--wc)"/><rect x="19" y="6" width="1.02" height="1.02" fill="var(--wc)"/><rect x="20" y="6" width="1.02" height="1.02" fill="var(--wc)"/><rect x="1" y="7" width="1.02" height="1.02" fill="var(--wc)"/><rect x="2" y="7" width="1.02" height="1.02" fill="var(--wc)"/><rect x="3" y="7" width="1.02" height="1.02" fill="var(--wc)"/><rect x="4" y="7" width="1.02" height="1.02" fill="#141c3a"/><rect x="5" y="7" width="1.02" height="1.02" fill="#141c3a"/><rect x="10" y="7" width="1.02" height="1.02" fill="#141c3a"/><rect x="11" y="7" width="1.02" height="1.02" fill="#141c3a"/><rect x="16" y="7" width="1.02" height="1.02" fill="#141c3a"/><rect x="17" y="7" width="1.02" height="1.02" fill="#141c3a"/><rect x="18" y="7" width="1.02" height="1.02" fill="var(--wc)"/><rect x="19" y="7" width="1.02" height="1.02" fill="var(--wc)"/><rect x="20" y="7" width="1.02" height="1.02" fill="var(--wc)"/><rect x="1" y="8" width="1.02" height="1.02" fill="var(--wc)"/><rect x="2" y="8" width="1.02" height="1.02" fill="var(--wc)"/><rect x="3" y="8" width="1.02" height="1.02" fill="var(--wc)"/><rect x="4" y="8" width="1.02" height="1.02" fill="#141c3a"/><rect x="5" y="8" width="1.02" height="1.02" fill="#141c3a"/><rect x="10" y="8" width="1.02" height="1.02" fill="#141c3a"/><rect x="11" y="8" width="1.02" height="1.02" fill="#141c3a"/><rect x="16" y="8" width="1.02" height="1.02" fill="#141c3a"/><rect x="17" y="8" width="1.02" height="1.02" fill="#141c3a"/><rect x="18" y="8" width="1.02" height="1.02" fill="var(--wc)"/><rect x="19" y="8" width="1.02" height="1.02" fill="var(--wc)"/><rect x="20" y="8" width="1.02" height="1.02" fill="var(--wc)"/><rect x="2" y="9" width="1.02" height="1.02" fill="var(--wc)"/><rect x="3" y="9" width="1.02" height="1.02" fill="var(--wc)"/><rect x="4" y="9" width="1.02" height="1.02" fill="#141c3a"/><rect x="5" y="9" width="1.02" height="1.02" fill="#141c3a"/><rect x="10" y="9" width="1.02" height="1.02" fill="#141c3a"/><rect x="11" y="9" width="1.02" height="1.02" fill="#141c3a"/><rect x="16" y="9" width="1.02" height="1.02" fill="#141c3a"/><rect x="17" y="9" width="1.02" height="1.02" fill="#141c3a"/><rect x="18" y="9" width="1.02" height="1.02" fill="var(--wc)"/><rect x="19" y="9" width="1.02" height="1.02" fill="var(--wc)"/><rect x="4" y="10" width="1.02" height="1.02" fill="#141c3a"/><rect x="5" y="10" width="1.02" height="1.02" fill="#141c3a"/><rect x="6" y="10" width="1.02" height="1.02" fill="#141c3a"/><rect x="7" y="10" width="1.02" height="1.02" fill="#141c3a"/><rect x="8" y="10" width="1.02" height="1.02" fill="#141c3a"/><rect x="9" y="10" width="1.02" height="1.02" fill="#141c3a"/><rect x="10" y="10" width="1.02" height="1.02" fill="#141c3a"/><rect x="11" y="10" width="1.02" height="1.02" fill="#141c3a"/><rect x="12" y="10" width="1.02" height="1.02" fill="#141c3a"/><rect x="13" y="10" width="1.02" height="1.02" fill="#141c3a"/><rect x="14" y="10" width="1.02" height="1.02" fill="#141c3a"/><rect x="15" y="10" width="1.02" height="1.02" fill="#141c3a"/><rect x="16" y="10" width="1.02" height="1.02" fill="#141c3a"/><rect x="17" y="10" width="1.02" height="1.02" fill="#141c3a"/><rect x="4" y="11" width="1.02" height="1.02" fill="#141c3a"/><rect x="5" y="11" width="1.02" height="1.02" fill="#141c3a"/><rect x="6" y="11" width="1.02" height="1.02" fill="#141c3a"/><rect x="7" y="11" width="1.02" height="1.02" fill="#141c3a"/><rect x="8" y="11" width="1.02" height="1.02" fill="#141c3a"/><rect x="9" y="11" width="1.02" height="1.02" fill="#141c3a"/><rect x="10" y="11" width="1.02" height="1.02" fill="#141c3a"/><rect x="11" y="11" width="1.02" height="1.02" fill="#141c3a"/><rect x="12" y="11" width="1.02" height="1.02" fill="#141c3a"/><rect x="13" y="11" width="1.02" height="1.02" fill="#141c3a"/><rect x="14" y="11" width="1.02" height="1.02" fill="#141c3a"/><rect x="15" y="11" width="1.02" height="1.02" fill="#141c3a"/><rect x="16" y="11" width="1.02" height="1.02" fill="#141c3a"/><rect x="17" y="11" width="1.02" height="1.02" fill="#141c3a"/><rect x="2" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="3" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="4" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="5" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="6" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="7" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="8" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="9" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="10" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="11" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="12" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="13" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="14" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="15" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="16" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="17" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="18" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="19" y="12" width="1.02" height="1.02" fill="#141c3a"/><rect x="1" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="2" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="4" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="5" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="6" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="7" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="8" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="9" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="10" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="11" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="12" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="13" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="14" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="15" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="16" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="17" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="19" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="20" y="13" width="1.02" height="1.02" fill="#141c3a"/><rect x="4" y="14" width="1.02" height="1.02" fill="#141c3a"/><rect x="5" y="14" width="1.02" height="1.02" fill="#141c3a"/><rect x="6" y="14" width="1.02" height="1.02" fill="#141c3a"/><rect x="7" y="14" width="1.02" height="1.02" fill="#141c3a"/><rect x="8" y="14" width="1.02" height="1.02" fill="#141c3a"/><rect x="9" y="14" width="1.02" height="1.02" fill="#141c3a"/><rect x="10" y="14" width="1.02" height="1.02" fill="#141c3a"/><rect x="11" y="14" width="1.02" height="1.02" fill="#141c3a"/><rect x="12" y="14" width="1.02" height="1.02" fill="#141c3a"/><rect x="13" y="14" width="1.02" height="1.02" fill="#141c3a"/><rect x="14" y="14" width="1.02" height="1.02" fill="#141c3a"/><rect x="15" y="14" width="1.02" height="1.02" fill="#141c3a"/><rect x="16" y="14" width="1.02" height="1.02" fill="#141c3a"/><rect x="17" y="14" width="1.02" height="1.02" fill="#141c3a"/><rect x="4" y="15" width="1.02" height="1.02" fill="#141c3a"/><rect x="5" y="15" width="1.02" height="1.02" fill="#141c3a"/><rect x="6" y="15" width="1.02" height="1.02" fill="#141c3a"/><rect x="7" y="15" width="1.02" height="1.02" fill="#141c3a"/><rect x="8" y="15" width="1.02" height="1.02" fill="#141c3a"/><rect x="9" y="15" width="1.02" height="1.02" fill="#141c3a"/><rect x="10" y="15" width="1.02" height="1.02" fill="#141c3a"/><rect x="11" y="15" width="1.02" height="1.02" fill="#141c3a"/><rect x="12" y="15" width="1.02" height="1.02" fill="#141c3a"/><rect x="13" y="15" width="1.02" height="1.02" fill="#141c3a"/><rect x="14" y="15" width="1.02" height="1.02" fill="#141c3a"/><rect x="15" y="15" width="1.02" height="1.02" fill="#141c3a"/><rect x="16" y="15" width="1.02" height="1.02" fill="#141c3a"/><rect x="17" y="15" width="1.02" height="1.02" fill="#141c3a"/><rect x="4" y="16" width="1.02" height="1.02" fill="#141c3a"/><rect x="5" y="16" width="1.02" height="1.02" fill="#141c3a"/><rect x="6" y="16" width="1.02" height="1.02" fill="#141c3a"/><rect x="7" y="16" width="1.02" height="1.02" fill="#141c3a"/><rect x="8" y="16" width="1.02" height="1.02" fill="#141c3a"/><rect x="9" y="16" width="1.02" height="1.02" fill="#141c3a"/><rect x="10" y="16" width="1.02" height="1.02" fill="#141c3a"/><rect x="11" y="16" width="1.02" height="1.02" fill="#141c3a"/><rect x="12" y="16" width="1.02" height="1.02" fill="#141c3a"/><rect x="13" y="16" width="1.02" height="1.02" fill="#141c3a"/><rect x="14" y="16" width="1.02" height="1.02" fill="#141c3a"/><rect x="15" y="16" width="1.02" height="1.02" fill="#141c3a"/><rect x="16" y="16" width="1.02" height="1.02" fill="#141c3a"/><rect x="17" y="16" width="1.02" height="1.02" fill="#141c3a"/><rect x="5" y="17" width="1.02" height="1.02" fill="#141c3a"/><rect x="6" y="17" width="1.02" height="1.02" fill="#141c3a"/><rect x="7" y="17" width="1.02" height="1.02" fill="#141c3a"/><rect x="8" y="17" width="1.02" height="1.02" fill="#141c3a"/><rect x="13" y="17" width="1.02" height="1.02" fill="#141c3a"/><rect x="14" y="17" width="1.02" height="1.02" fill="#141c3a"/><rect x="15" y="17" width="1.02" height="1.02" fill="#141c3a"/><rect x="16" y="17" width="1.02" height="1.02" fill="#141c3a"/><g class="wpx-e"><rect x="6" y="5" width="1.02" height="1.02" fill="#ffffff"/><rect x="7" y="5" width="1.02" height="1.02" fill="#ffffff"/><rect x="8" y="5" width="1.02" height="1.02" fill="#ffffff"/><rect x="9" y="5" width="1.02" height="1.02" fill="#ffffff"/><rect x="12" y="5" width="1.02" height="1.02" fill="#ffffff"/><rect x="13" y="5" width="1.02" height="1.02" fill="#ffffff"/><rect x="14" y="5" width="1.02" height="1.02" fill="#ffffff"/><rect x="15" y="5" width="1.02" height="1.02" fill="#ffffff"/><rect x="6" y="6" width="1.02" height="1.02" fill="#ffffff"/><rect x="7" y="6" width="1.02" height="1.02" fill="#ffffff"/><rect x="8" y="6" width="1.02" height="1.02" fill="#ffffff"/><rect x="9" y="6" width="1.02" height="1.02" fill="#ffffff"/><rect x="12" y="6" width="1.02" height="1.02" fill="#ffffff"/><rect x="13" y="6" width="1.02" height="1.02" fill="#ffffff"/><rect x="14" y="6" width="1.02" height="1.02" fill="#ffffff"/><rect x="15" y="6" width="1.02" height="1.02" fill="#ffffff"/><rect x="6" y="7" width="1.02" height="1.02" fill="#ffffff"/><rect x="7" y="7" width="1.02" height="1.02" fill="#ffffff"/><rect x="8" y="7" width="1.02" height="1.02" fill="#ffffff"/><rect x="9" y="7" width="1.02" height="1.02" fill="#ffffff"/><rect x="12" y="7" width="1.02" height="1.02" fill="#ffffff"/><rect x="13" y="7" width="1.02" height="1.02" fill="#ffffff"/><rect x="14" y="7" width="1.02" height="1.02" fill="#ffffff"/><rect x="15" y="7" width="1.02" height="1.02" fill="#ffffff"/><rect x="6" y="8" width="1.02" height="1.02" fill="#ffffff"/><rect x="7" y="8" width="1.02" height="1.02" fill="#0b1020"/><rect x="8" y="8" width="1.02" height="1.02" fill="#0b1020"/><rect x="9" y="8" width="1.02" height="1.02" fill="#ffffff"/><rect x="12" y="8" width="1.02" height="1.02" fill="#ffffff"/><rect x="13" y="8" width="1.02" height="1.02" fill="#0b1020"/><rect x="14" y="8" width="1.02" height="1.02" fill="#0b1020"/><rect x="15" y="8" width="1.02" height="1.02" fill="#ffffff"/><rect x="6" y="9" width="1.02" height="1.02" fill="#ffffff"/><rect x="7" y="9" width="1.02" height="1.02" fill="#0b1020"/><rect x="8" y="9" width="1.02" height="1.02" fill="#0b1020"/><rect x="9" y="9" width="1.02" height="1.02" fill="#ffffff"/><rect x="12" y="9" width="1.02" height="1.02" fill="#ffffff"/><rect x="13" y="9" width="1.02" height="1.02" fill="#0b1020"/><rect x="14" y="9" width="1.02" height="1.02" fill="#0b1020"/><rect x="15" y="9" width="1.02" height="1.02" fill="#ffffff"/></g><text x="11" y="15.6" text-anchor="middle" font-family="'Courier New',monospace" font-weight="900" font-size="3.4" fill="#dbff57">wipi</text></g><g class="wpx-fl"><rect x="4" y="18" width="1.02" height="1.02" fill="#3b5bdb"/><rect x="5" y="18" width="1.02" height="1.02" fill="#3b5bdb"/><rect x="6" y="18" width="1.02" height="1.02" fill="#3b5bdb"/><rect x="7" y="18" width="1.02" height="1.02" fill="#3b5bdb"/><rect x="8" y="18" width="1.02" height="1.02" fill="#3b5bdb"/></g><g class="wpx-fr"><rect x="13" y="18" width="1.02" height="1.02" fill="#3b5bdb"/><rect x="14" y="18" width="1.02" height="1.02" fill="#3b5bdb"/><rect x="15" y="18" width="1.02" height="1.02" fill="#3b5bdb"/><rect x="16" y="18" width="1.02" height="1.02" fill="#3b5bdb"/><rect x="17" y="18" width="1.02" height="1.02" fill="#3b5bdb"/></g></svg></div>
       <h2 class="lf-h2 lf-h2--c">Tu call, <span>acompañado 24/7.</span></h2>
       <svg class="lf-squig" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 8c20-8 38 6 58-1s38-7 58 1"/></svg>
-      <p>Wip IA trabaja con las reglas de tu operación, también de madrugada.</p>
+      <p>Wipi trabaja con las reglas de tu operación, también de madrugada.</p>
     </div>
     <div class="lf-card lf-ia__card rv" style="--rd:.08s">
       <div class="lf-ia__r"><i class="lf-ic lf-p--lav"><svg viewBox="0 0 24 24"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></i><div><b>Atiende la novedad</b><span>El cliente no está, cambia el destino o pide un servicio adicional.</span></div></div>
@@ -2452,15 +2471,25 @@ window.addEventListener('message',function(e){
 
 <section class="lf-sec" id="dia-a-dia">
   <div class="wrap">
-    <h2 class="lf-h2 lf-h2--one rv">Hecho para el día a día de un proveedor</h2>
+    <h2 class="lf-h2 lf-h2--one rv">Te acompañamos. <span>Desde el primer día.</span></h2>
     <ul class="lf-feats rv">
-      <li><i class="lf-ic lf-p--lav"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></i><div><b>Particulares también</b><span>Los servicios que te llegan por llamada o WhatsApp, en el mismo lugar.</span></div></li>
-      <li><i class="lf-ic lf-p--yel"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></i><div><b>Una app por técnico</b><span>No una app por empresa.</span></div></li>
-      <li><i class="lf-ic lf-p--pea"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i><div><b>Tarifado por cliente</b><span>Las reglas de cada convenio, aplicadas solas.</span></div></li>
-      <li><i class="lf-ic lf-p--min"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><div><b>Radar</b><span>Tus técnicos en el mapa, en tiempo real.</span></div></li>
-      <li><i class="lf-ic lf-p--sky"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></i><div><b>Chat del servicio</b><span>Con tu técnico y con la empresa, en el servicio.</span></div></li>
-      <li><i class="lf-ic lf-p--lime"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></i><div><b>Wip IA</b><span>Novedades y autorizaciones, a cualquier hora.</span></div></li>
+      <li><i class="lf-ic lf-p--lav"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></i><div><b>Implementación acompañada</b><span>Configuramos contigo tus clientes, tarifas y técnicos.</span></div></li>
+      <li><i class="lf-ic lf-p--yel"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></i><div><b>Soporte por WhatsApp</b><span>Personas reales que conocen la operación de asistencias.</span></div></li>
+      <li><i class="lf-ic lf-p--pea"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i><div><b>Sin instalar nada</b><span>Plataforma web para tu equipo y app para tus técnicos.</span></div></li>
+      <li><i class="lf-ic lf-p--min"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg></i><div><b>Accesos por rol</b><span>Cada persona ve y hace solo lo que le corresponde.</span></div></li>
+      <li><i class="lf-ic lf-p--sky"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></i><div><b>Todo queda registrado</b><span>Quién hizo qué y a qué hora, en cada servicio.</span></div></li>
+      <li><i class="lf-ic lf-p--lime"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></i><div><b>Tu información, protegida</b><span>Tus datos y los de tus clientes, solo para tu empresa.</span></div></li>
     </ul>
+  </div>
+</section>
+
+<section class="lf-sec yvs" id="videos">
+  <div class="wrap">
+    <div class="yvs__head rv"><h2 class="lf-h2">Mira Wip <span>en acción.</span></h2><p>Así se ve el día a día de un proveedor que opera con Wip.</p></div>
+    <div class="yvs__grid rv">
+      <figure class="yv"><button type="button" class="yv__btn" data-yt="wIwyzI-Ek3k" aria-label="Ver video: Control y gestión de tus servicios"><img src="https://i.ytimg.com/vi/wIwyzI-Ek3k/oar2.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/wIwyzI-Ek3k/hqdefault.jpg'"><span class="yv__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><figcaption><b>Control y gestión de tus servicios</b><span>Todos tus clientes y tus técnicos en un solo lugar.</span></figcaption></figure>
+      <figure class="yv"><button type="button" class="yv__btn" data-yt="OOyHaUdMVVo" aria-label="Ver video: Gestiona tus servicios en tiempo real"><img src="https://i.ytimg.com/vi/OOyHaUdMVVo/oar2.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/OOyHaUdMVVo/hqdefault.jpg'"><span class="yv__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button><figcaption><b>Gestiona tus servicios en tiempo real</b><span>Cada servicio, su estado y su técnico, en vivo.</span></figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -2483,8 +2512,12 @@ window.addEventListener('message',function(e){
       <details name="faq" open><summary>¿Sirve para proveedores que trabajan con varias aseguradoras y empresas de asistencia?</summary><p>Sí, es justo para eso. Los servicios de todas tus aseguradoras y asistencias llegan a un solo lugar, cada uno con las reglas y la tarifa de su convenio, y tus técnicos trabajan en una sola app.</p></details>
       <details name="faq"><summary>¿Y si mi aseguradora no está integrada con Wip?</summary><p>Pegas el pantallazo del servicio y Wip lo crea con todos sus datos. Si hay integración, los servicios entran solos y Wip puede pedir las autorizaciones a la empresa.</p></details>
       <details name="faq"><summary>¿Sirve para mis servicios particulares?</summary><p>Sí. Los particulares que llegan por llamada o WhatsApp entran al mismo lugar que los servicios de tus aseguradoras y empresas de asistencia, con tu propia tarifa.</p></details>
-      <details name="faq"><summary>¿Qué hace Wip IA con las novedades y autorizaciones?</summary><p>Atiende las novedades del servicio, como un cliente que no está o un cambio de destino, y te ayuda con las autorizaciones: las pide a la empresa si hay integración o las deja listas para tu equipo.</p></details>
+      <details name="faq"><summary>¿Qué hace Wipi con las novedades y autorizaciones?</summary><p>Atiende las novedades del servicio, como un cliente que no está o un cambio de destino, y te ayuda con las autorizaciones: las pide a la empresa si hay integración o las deja listas para tu equipo.</p></details>
       <details name="faq"><summary>¿Cuánto cuesta Wip para un proveedor?</summary><p>Hay planes mensuales según tu volumen de servicios, desde $195.000 COP al mes. En una demo te mostramos el plan que se ajusta a tu operación.</p></details>
+      <details name="faq"><summary>¿Cuánto tarda la implementación?</summary><p>Depende de cuántos clientes, tarifas y técnicos tengas. En la demo armamos contigo el plan: configuramos tus convenios y tarifas, capacitamos a tu equipo y a tus técnicos, y arrancas con acompañamiento del equipo Wip.</p></details>
+      <details name="faq"><summary>¿Cómo es el soporte?</summary><p>Te acompaña un equipo de Wip, personas reales que conocen la plataforma y la operación de asistencias. Nos escribes por WhatsApp o correo y te ayudamos a resolver lo que necesites.</p></details>
+      <details name="faq"><summary>¿De quién son los datos?</summary><p>La información de tu operación es de tu empresa. Wip la usa solo para prestarte el servicio y no la comparte con terceros sin tu autorización.</p></details>
+      <details name="faq"><summary>¿Qué tan segura está la información?</summary><p>Cada persona entra con su propio usuario y ve solo lo que su rol le permite. La información viaja cifrada y cada acción queda registrada con usuario y hora. Tratamos los datos conforme a nuestra Política de privacidad.</p></details>
     </div>
   </div>
 </section>
@@ -2505,7 +2538,7 @@ window.addEventListener('message',function(e){
     <div class="contact__copy rv">
       <span class="eyebrow">Hablemos</span>
       <h2 class="h2">Regístrate y <span class="lime">te contactamos</span></h2>
-      <p class="lead">Déjanos tus datos y un asesor de Wip te contacta para mostrarte cómo operar todos tus servicios en un solo lugar.</p>
+      <p class="lead">Déjanos tus datos y un asesor de Wip te contacta para mostrarte cómo funcionaría Wip con tus clientes y tus técnicos.</p>
       <div class="contact-calendly"><a href="https://calendly.com/comercial-wiptool/acercamiento-wip" class="btn btn--lime" target="_blank" rel="noopener" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/comercial-wiptool/acercamiento-wip'});return false;}">Pide una demo de Wip</a></div>
       <div class="trust"><i></i>Te contactamos en menos de 24 horas hábiles.</div>
     </div>
@@ -2526,12 +2559,12 @@ window.addEventListener('message',function(e){
             <option value="201-500">201 - 500</option>
             <option value="501-5000">501 - 5.000</option>
             <option value="5001-50000">5.001 - 50.000</option>
-            <option value="+51000">+51.000</option>
+            <option value="+51000">Más de 50.000</option>
           </select>
         </div>
         <div class="field field--full"><label for="c-necesidad">¿Qué necesitas resolver?</label><textarea id="c-necesidad" name="necesidad" placeholder="Cuántos técnicos tienes, con qué aseguradoras o empresas de asistencia trabajas y qué te gustaría mejorar."></textarea></div>
         <label class="contact-consent"><input type="checkbox" name="consentimiento" required><span>Autorizo el tratamiento de mis datos personales conforme a la <a href="/politica-privacidad" target="_blank" rel="noopener">Política de privacidad</a> y acepto ser contactado por WIP.</span></label>
-        <button class="btn btn--lime" type="submit">Quiero que me contacten</button>
+        <button class="btn btn--lime" type="submit">Pide tu demo</button>
       </form>
       <div class="contact-ok" id="contactOk" hidden><b>¡Gracias! Recibimos tu solicitud.</b><span>Tus datos ya fueron enviados a nuestro equipo comercial. Uno de nuestros asesores se comunicará contigo muy pronto.</span></div>
     </div>
@@ -2638,7 +2671,7 @@ window.addEventListener('message',function(e){
     },
     {
       "@type": "Question",
-      "name": "¿Qué hace Wip IA con las novedades y autorizaciones?",
+      "name": "¿Qué hace Wipi con las novedades y autorizaciones?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Atiende las novedades del servicio, como un cliente que no está o un cambio de destino, y te ayuda con las autorizaciones: las pide a la empresa si hay integración o las deja listas para tu equipo."
@@ -2650,6 +2683,38 @@ window.addEventListener('message',function(e){
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Hay planes mensuales según tu volumen de servicios, desde $195.000 COP al mes. En una demo te mostramos el plan que se ajusta a tu operación."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto tarda la implementación?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende de cuántos clientes, tarifas y técnicos tengas. En la demo armamos contigo el plan: configuramos tus convenios y tarifas, capacitamos a tu equipo y a tus técnicos, y arrancas con acompañamiento del equipo Wip."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo es el soporte?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Te acompaña un equipo de Wip, personas reales que conocen la plataforma y la operación de asistencias. Nos escribes por WhatsApp o correo y te ayudamos a resolver lo que necesites."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿De quién son los datos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La información de tu operación es de tu empresa. Wip la usa solo para prestarte el servicio y no la comparte con terceros sin tu autorización."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué tan segura está la información?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cada persona entra con su propio usuario y ve solo lo que su rol le permite. La información viaja cifrada y cada acción queda registrada con usuario y hora. Tratamos los datos conforme a nuestra Política de privacidad."
       }
     }
   ]
@@ -3007,8 +3072,7 @@ window.addEventListener('message',function(e){
   [].forEach.call(document.querySelectorAll('.dd .cs-m'),function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});
   var b=document.querySelector('[data-cb]');if(!b||!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var fin=+b.getAttribute('data-cb'),fmt=function(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');};
-  b.textContent=fmt(0);
-  var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();var t0=performance.now();
+  var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();b.textContent=fmt(0);var t0=performance.now();
     var paso=function(t){var p=Math.min(1,(t-t0)/1600),k=1-Math.pow(1-p,3);b.textContent=fmt(fin*k);if(p<1)requestAnimationFrame(paso);};requestAnimationFrame(paso);},{threshold:.5});
   io.observe(b);
 })();
@@ -3053,7 +3117,7 @@ window.addEventListener('message',function(e){
     },{threshold:.4});
   }
 
-  /* Wip IA opera por ti: cada tarea pasa de girar a chulo */
+  /* Wipi opera por ti: cada tarea pasa de girar a chulo */
   var checks=document.getElementById('checks');
   whenVisible(checks,function(){
     [].forEach.call(checks.querySelectorAll('li'),function(li,k){setTimeout(function(){li.classList.add('ok');},reduce?0:700+k*800);});
@@ -3229,5 +3293,7 @@ window.addEventListener('message',function(e){
 })();
 </script>
 <script src="/js/consentimiento.js" defer></script>
+
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".yv__btn");if(!b)return;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0&playsinline=1";f.title=b.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;b.replaceWith(f);if(window.gtag)gtag("event","video_proveedores",{video:b.dataset.yt});});</script>
 </body>
 </html>
