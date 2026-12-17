@@ -2208,6 +2208,15 @@ window.addEventListener('message',function(e){
 <style id="hero-prov">
 @media (min-width:861px){.lf .lf-hero__grid{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;gap:clamp(36px,4.5vw,64px)!important}.lf .lf-hero .lf-h1{font-size:clamp(40px,3.7vw,56px)!important;line-height:1.02}.lf .lf-hero .lf-sub{max-width:440px}}
 </style>
+
+<style id="lf-pc">
+.lf-pc{position:relative;z-index:1;margin:0 auto;width:100%;max-width:720px}
+.lf-pc__scr{background:#0b1020;border-radius:18px 18px 6px 6px;padding:12px 12px 14px;box-shadow:0 30px 60px rgba(15,23,42,.18)}
+.lf-pc__scr img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+.lf-pc__base{display:block;height:14px;margin:0 -6%;background:linear-gradient(#e7e9ee,#c9ccd4);border-radius:0 0 16px 16px;box-shadow:0 10px 24px rgba(15,23,42,.12)}
+.lf-pc__base::after{content:"";display:block;width:16%;height:5px;margin:0 auto;background:#b5b9c3;border-radius:0 0 8px 8px}
+.lf-pc figcaption{margin-top:14px;text-align:right;font-size:12px;color:#8a93a3}
+</style>
 </head>
 <body data-page="prov">
 
@@ -2306,13 +2315,9 @@ window.addEventListener('message',function(e){
       <p>Los servicios de todas tus aseguradoras, empresas de asistencia, otros corporativos y particulares llegan a Wip, con las reglas y la tarifa de cada convenio ya aplicadas.</p>
       <ul class="lf-checks"><li>El estado de cada servicio, en vivo</li><li>Quién es el responsable en cada momento</li><li>Semáforo para cumplir el ANS de cada cliente</li></ul>
     </div>
-    <div class="lf-card lf-today rv" style="--rd:.08s" aria-hidden="true">
-      <div class="lf-today__h"><b>Hoy</b><div class="lf-today__who"><span><i class="lf-av lf-av--a">A</i>Aseg. A</span><span><i class="lf-av lf-av--b">B</i>Asist. B</span><span><i class="lf-av lf-av--c">C</i>Corp. C</span><span><i class="lf-av lf-av--p">P</i>Particular</span></div></div>
-      <div class="lf-today__r lf-p--lav"><em>7:12 am</em><div><b>Grúa liviana</b><small>Aseguradora A · KTR418</small></div><span class="lf-chip">En servicio</span></div>
-      <div class="lf-today__r lf-p--yel"><em>8:40 am</em><div><b>Cerrajería</b><small>Particular · por WhatsApp</small></div><span class="lf-chip">Asignado</span></div>
-      <div class="lf-today__r lf-p--pea"><em>9:21 am</em><div><b>Cambio de llanta</b><small>Empresa de asistencia B</small></div><span class="lf-chip lf-chip--warn">ANS en 10 min</span></div>
-      <div class="lf-today__r lf-p--min"><em>10:05 am</em><div><b>Médico a domicilio</b><small>Corporativo C</small></div><span class="lf-chip lf-chip--ok">Cerrado</span></div>
-      <small class="lf-today__ft">Datos de ejemplo</small>
+    <div class="lf-stage lf-stage--lime lf-stage--wide rv" style="--rd:.08s">
+      <svg class="lf-deco lf-deco--plus lf-deco--big" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+      <figure class="lf-pc"><div class="lf-pc__scr"><img srcset="/img/plataforma/proveedores/monitoreo-servicios-700.webp 700w, /img/plataforma/proveedores/monitoreo-servicios-1100.webp 1100w, /img/plataforma/proveedores/monitoreo-servicios.webp 1600w" sizes="(max-width: 900px) 92vw, 52vw" src="/img/plataforma/proveedores/monitoreo-servicios-1100.webp" alt="Monitoreo de Wip con los servicios de todos tus clientes, su estado y su responsable" loading="lazy" decoding="async"></div><span class="lf-pc__base" aria-hidden="true"></span><figcaption>Datos de ejemplo</figcaption></figure>
     </div>
   </div>
 </section>
