@@ -39,7 +39,7 @@ const quitarBoton = cambiarRe(/\n?\s*<a class="go" href="https:\/\/(www\.wiptool
 if (quitarBoton !== 4) throw new Error('Botones de venta quitados: ' + quitarBoton);
 
 cambiar('<p>Wip no mueve las grúas, pero hace visible tu red y te ayuda a potenciarla: asigna por cercanía, cobertura y tarifa, avisa antes de incumplir el ANS y mide a cada proveedor para que tu propia red sea cada vez mejor.</p>',
-  '<p>La asignación por cercanía, cobertura y tarifa y el aviso antes de incumplir el ANS ya están en tu plataforma. En las operaciones viales en Wip el técnico ya acepta el servicio en <b>menos de 2 minutos</b>, cuando en sus primeros meses en Wip tardaba más de 20.</p>');
+  '<p>La asignación por cercanía, cobertura y tarifa y el aviso antes de incumplir el ANS ya están en tu plataforma. En las operaciones viales en Wip el técnico ya acepta el servicio en <b>menos de 2 minutos</b>, frente a más de 20 en una operación sin tecnología.</p>');
 cambiar('<h3 class="sol-t">Gestión de toda tu red de proveedores en tiempo real con Wip</h3><p>Toda tu red conectada y en tiempo real en Wip: ves quién está disponible, en camino o en servicio; cada proveedor recibe los servicios por WhatsApp o desde su acceso y cierra con fotos, firma y tarifa automática. Tú los mides con los mismos indicadores, asignas por desempeño y concilias sus pagos sin cruces manuales.</p>',
   '<h3 class="sol-t">Toda tu red de proveedores, en tiempo real</h3><p>En tu Wip ves quién está disponible, en camino o en servicio, mides a cada proveedor con los mismos indicadores y concilias sus pagos sin cruces manuales.</p>');
 cambiar('<p>Wip asigna cada servicio de forma automática, 24/7, al proveedor correcto: con tus reglas, en el momento en que entra y también a las 3&nbsp;a.&nbsp;m.</p>',
