@@ -3038,3 +3038,6 @@ body[data-page="corp"] main #wipi .spx-panel__copy p{color:#4a5468}
 body[data-page="corp"] main #wipi .spx-btn{border-color:var(--navy);color:var(--navy)}
 body[data-page="corp"] main #wipi .spx-btn:hover{background:var(--navy);color:#fff}
 body[data-page="corp"] main #wipi .spx-panel__vis .sx-panel__vis{box-shadow:0 30px 60px -28px rgba(11,16,32,.45);border-color:transparent}
+
+/* Wipi: tarjeta clara */
+body[data-page="corp"] main #wipi .spx-panel__vis .sx-panel__vis{background:radial-gradient(ellipse at 50% 100%,rgba(219,255,87,.35),transparent 60%),linear-gradient(180deg,#f6f7f9,#eef0f3);box-shadow:none;border:1px solid #e6e8ec}
