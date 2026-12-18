@@ -3006,3 +3006,14 @@ body:not(.vivo) .cx-pill i,body:not(.vivo) .cx-side .orb__eyes,body:not(.vivo) .
 @keyframes nvPulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 .nv__fuerte{font-weight:800;color:#0b1020;margin-top:18px}
 @media (min-width:901px){#novedades .lf-row{align-items:center;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important}#novedades .nv__cel--row{width:112%;margin-left:-6%}}
+
+/* Paneles en blanco: asignacion, mapa y central de monitoreo */
+body[data-page="corp"] main #asignacion,body[data-page="corp"] main #red-conectada,body[data-page="corp"] main #monitoreo{background:#fff;color:var(--navy);border-top:1px solid #eceef2}
+body[data-page="corp"] main #asignacion .spx-h2,body[data-page="corp"] main #red-conectada .spx-h2,body[data-page="corp"] main #monitoreo .spx-h2{color:var(--navy)}
+body[data-page="corp"] main #asignacion .spx-k,body[data-page="corp"] main #red-conectada .spx-k,body[data-page="corp"] main #monitoreo .spx-k{color:#4c6b00}
+body[data-page="corp"] main #asignacion .spx-panel__copy p,body[data-page="corp"] main #red-conectada .spx-panel__copy p,body[data-page="corp"] main #monitoreo .spx-panel__copy p{color:#4a5468}
+body[data-page="corp"] main #asignacion .spx-btn,body[data-page="corp"] main #red-conectada .spx-btn,body[data-page="corp"] main #monitoreo .spx-btn{border-color:var(--navy);color:var(--navy)}
+body[data-page="corp"] main #asignacion .spx-btn:hover,body[data-page="corp"] main #red-conectada .spx-btn:hover,body[data-page="corp"] main #monitoreo .spx-btn:hover{background:var(--navy);color:#fff}
+body[data-page="corp"] main #asignacion .spx-panel__vis .sx-panel__vis,body[data-page="corp"] main #red-conectada .spx-panel__vis .sx-panel__vis,body[data-page="corp"] main #monitoreo .spx-panel__vis .sx-panel__vis{box-shadow:0 30px 60px -28px rgba(11,16,32,.45);border-color:transparent}
+body[data-page="corp"] main #monitoreo .spx-panel__vis .sx-panel__vis{background:radial-gradient(ellipse at 50% 100%,rgba(219,255,87,.35),transparent 60%),linear-gradient(180deg,#f6f7f9,#eef0f3);box-shadow:none;border:1px solid #e6e8ec}
+body[data-page="corp"] main #monitoreo .mon-pc__f img{filter:drop-shadow(0 24px 30px rgba(11,16,32,.22))}
