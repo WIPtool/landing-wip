@@ -17,6 +17,21 @@ const PERSONALES = new Set([
   'protonmail.com', 'proton.me', 'gmx.com', 'gmx.es', 'mail.com', 'zoho.com', 'yandex.com', 'tutanota.com', 'hey.com',
 ]);
 
+// Correos y datos de relleno: dominios de prueba o desechables, y nombres o empresas como "Test" o "Anonimo".
+const FALSOS = new Set([
+  'mailinator.com', 'yopmail.com', 'guerrillamail.com', 'sharklasers.com', '10minutemail.com', 'tempmail.com', 'temp-mail.org',
+  'trashmail.com', 'getnada.com', 'dispostable.com', 'maildrop.cc', 'fakeinbox.com', 'throwawaymail.com', 'emailondeck.com',
+  'mohmal.com', 'tempail.com', 'mintemail.com', 'spamgourmet.com', 'moakt.com', 'tmpmail.org',
+]);
+const DOMINIO_RELLENO = /^(test|testing|example|ejemplo|prueba|pruebas|demo|correo|email|mail|empresa|dominio|domain|abc|asd|asdf|aaa|xxx|none|no)\.[a-z.]+$/;
+const TEXTO_RELLENO = /^(test|testing|tester|prueba|pruebas|anonimo|anonima|anonymous|anon|demo|asd|asdf|qwerty|abc|xxx|aaa|n\/?a|ninguno|ninguna|nadie|none|no|x+|\.+|-+)\d*$/;
+const sinTildes = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+
+export function esDeRelleno({ email, nombre, empresa }) {
+  const dom = (String(email || '').trim().toLowerCase().split('@')[1] || '');
+  return FALSOS.has(dom) || DOMINIO_RELLENO.test(dom) || TEXTO_RELLENO.test(sinTildes(nombre)) || TEXTO_RELLENO.test(sinTildes(empresa));
+}
+
 export function esCorporativo(email) {
   const m = /^[^\s@]+@([^\s@]+\.[^\s@]+)$/.exec(String(email || '').trim().toLowerCase());
   return !!m && !PERSONALES.has(m[1]);
@@ -44,6 +59,7 @@ export default async function handler(req, res) {
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Correo no válido' });
   if (!esCorporativo(email)) return res.status(400).json({ error: 'corporativo' });
+  if (esDeRelleno({ email, nombre, empresa })) return res.status(400).json({ error: 'corporativo' });
 
   // Bots: se les responde como si todo hubiera ido bien, sin avisar ni reportar a Meta.
   const revision = revisarEnvio(req, { ...data, necesidad: tipo });
