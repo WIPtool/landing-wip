@@ -351,6 +351,16 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 .picto.noche .pi .ic,.picto.red .pi .ic{width:1em}
 .picto.noche .pi span{color:#f2c94c}.picto.noche.in .pi span.on{color:var(--ink)}
 .picto p{font-size:19px;color:var(--gray);max-width:420px}.picto p b{color:var(--ink);font-family:var(--display);font-weight:900;font-size:24px;display:block}
+.conc{margin-top:26px;padding:22px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.conc-t{font-family:var(--display);font-weight:900;font-size:24px;margin-bottom:16px}
+.conc-f{display:grid;grid-template-columns:86px minmax(120px,1fr) minmax(0,1.1fr);gap:16px;align-items:center;margin-top:10px}
+.conc-n{font-family:var(--display);font-weight:900;font-size:28px;color:var(--ink)}
+.conc-b{height:16px;background:#e6e9ef;border-radius:99px;overflow:hidden}
+.conc-b i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.conc-f+.conc-f .conc-b i{background:var(--lime-2)}
+.conc-l{font-size:17px;color:var(--gray)}
+.conc p{margin-top:18px}
+@media(max-width:640px){.conc-f{grid-template-columns:64px 1fr}.conc-l{grid-column:2}.conc-n{font-size:22px}}
 .picto.red p{max-width:none}
 .tend-l{display:block;margin-top:14px;color:var(--ink);font-weight:600;font-size:18px}
 .tend-tag{display:inline-block;margin-right:10px;background:var(--lime-2);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:4px 10px;border-radius:99px;vertical-align:2px}
@@ -878,7 +888,7 @@ html .cap .calc{max-width:860px;margin-left:auto;margin-right:auto;padding:28px 
   <h2>La experiencia de tu cliente la entrega tu red</h2>
   <p class="sub">Cerca de la mitad de las asistencias la presta una empresa proveedora externa, y el proveedor que eliges pesa más que el modelo.</p>
   <figure class="ban rv mapa"><img srcset="/img/informes/ban-red-mapa-800.webp 800w, /img/informes/ban-red-mapa.webp 1400w" sizes="(max-width:860px) 100vw, 1032px" src="/img/informes/ban-red-mapa.webp" alt="Mapa de Wip con los técnicos de la red de proveedores: en camino, en servicio y disponibles" width="1400" height="520" loading="lazy" decoding="async" style="object-position:center"><figcaption><b>~1 de 2</b><span>asistencias la presta un proveedor externo</span></figcaption></figure>
-  <div class="picto rv red"><div class="pi"><span class="on" style="--d:0ms"><svg class="ic " aria-hidden="true"><use href="#i-prov"/></svg></span><span class="" style="--d:70ms"><svg class="ic " aria-hidden="true"><use href="#i-prov"/></svg></span><span class="" style="--d:140ms"><svg class="ic " aria-hidden="true"><use href="#i-prov"/></svg></span><span class="" style="--d:210ms"><svg class="ic " aria-hidden="true"><use href="#i-prov"/></svg></span><span class="" style="--d:280ms"><svg class="ic " aria-hidden="true"><use href="#i-prov"/></svg></span><span class="" style="--d:350ms"><svg class="ic " aria-hidden="true"><use href="#i-prov"/></svg></span><span class="" style="--d:420ms"><svg class="ic " aria-hidden="true"><use href="#i-prov"/></svg></span><span class="" style="--d:490ms"><svg class="ic " aria-hidden="true"><use href="#i-prov"/></svg></span><span class="" style="--d:560ms"><svg class="ic " aria-hidden="true"><use href="#i-prov"/></svg></span><span class="" style="--d:630ms"><svg class="ic " aria-hidden="true"><use href="#i-prov"/></svg></span></div><p><b>10 %</b> de los proveedores atiende la mayoría de los servicios (75 %).<span class="tend-l"><span class="tend-tag">Tendencia</span>Aunque la red crece, el trabajo se concentra en pocos proveedores. Por eso medirlos a todos con los mismos indicadores deja de ser opcional.</span></p></div>
+  <div class="conc rv"><h3 class="conc-t">Pocos proveedores hacen casi todo el trabajo</h3><div class="conc-f"><span class="conc-n">10 %</span><span class="conc-b"><i style="width:10%"></i></span><span class="conc-l">de los proveedores</span></div><div class="conc-f"><span class="conc-n">75 %</span><span class="conc-b"><i style="width:75%"></i></span><span class="conc-l">de los servicios externos queda en manos de ese 10 %</span></div><p><span class="tend-l"><span class="tend-tag">Tendencia</span>Aunque la red crece, el trabajo se concentra en pocos proveedores. Por eso medirlos a todos con los mismos indicadores deja de ser opcional.</span></p></div>
   <div class="grid2 rv">
     <div class="card">
       <h3 style="font-family:var(--display);font-weight:900;font-size:20px">Proveedor externo frente a equipo propio</h3>
@@ -903,7 +913,7 @@ html .cap .calc{max-width:860px;margin-left:auto;margin-right:auto;padding:28px 
     <div class="ger"><span class="t">La brecha entre proveedores</span><p>El cuarto más rápido llega en una mediana de unos 40 minutos y el más lento pasa de 2 horas. En el mejor cuarto, 7 de cada 10 servicios llegan en una hora; en el peor, menos de 2 de cada 10.</p></div>
     <div class="ger"><span class="t">Lectura de Wip</span><ul>
       <li>Tercerizar no es perder control, si se mide: en vial, los proveedores externos llegan en unos 70 minutos y fallan cerca de 2 %, aunque entre ellos hay brechas de hasta 3 veces. Lo que define la calidad es a quién se le asigna cada servicio.</li>
-      <li>La red real es pequeña: unos pocos proveedores cargan casi toda la operación. 10 % de los proveedores atiende la mayoría de los servicios, y casi la mitad hace menos de uno al mes. En vial, 5 % de los técnicos cierra casi la mitad de los servicios.</li>
+      <li>La red real es pequeña: unos pocos proveedores cargan casi toda la operación. 10 % de los proveedores hace el 75 % de los servicios, y casi la mitad hace menos de uno al mes. En vial, 5 % de los técnicos cierra casi la mitad de los servicios.</li>
       <li>Llegar rápido es lo que más valora el cliente: recibir ayuda en menos de dos horas sube el NPS 55 puntos (Bain, citado por Agero). Recomendamos una meta de 60 minutos o menos y apuntar cada vez más abajo: el cuarto más rápido de proveedores ya llega en unos 40 minutos.</li></ul></div>
   </div>
   <div class="ger rec rv"><span class="t">Recomendación de Wip</span><ul>
