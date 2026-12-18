@@ -27,10 +27,16 @@ const DOMINIO_RELLENO = /^(test|testing|example|ejemplo|prueba|pruebas|demo|corr
 const TEXTO_RELLENO = /^(test|testing|tester|prueba|pruebas|anonimo|anonima|anonymous|anon|demo|asd|asdf|qwerty|abc|xxx|aaa|n\/?a|ninguno|ninguna|nadie|none|no|x+|\.+|-+)\d*$/;
 const sinTildes = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
 
-export function esDeRelleno({ email, nombre, empresa }) {
+// Devuelve el campo con dato de relleno ('email', 'nombre' o 'empresa'), o '' si todo se ve real.
+export function campoDeRelleno({ email, nombre, empresa }) {
   const dom = (String(email || '').trim().toLowerCase().split('@')[1] || '');
-  return FALSOS.has(dom) || DOMINIO_RELLENO.test(dom) || TEXTO_RELLENO.test(sinTildes(nombre)) || TEXTO_RELLENO.test(sinTildes(empresa));
+  if (FALSOS.has(dom) || DOMINIO_RELLENO.test(dom)) return 'email';
+  if (TEXTO_RELLENO.test(sinTildes(nombre))) return 'nombre';
+  if (TEXTO_RELLENO.test(sinTildes(empresa))) return 'empresa';
+  return '';
 }
+
+export function esDeRelleno(datos) { return !!campoDeRelleno(datos); }
 
 export function esCorporativo(email) {
   const m = /^[^\s@]+@([^\s@]+\.[^\s@]+)$/.exec(String(email || '').trim().toLowerCase());
@@ -59,7 +65,8 @@ export default async function handler(req, res) {
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Correo no válido' });
   if (!esCorporativo(email)) return res.status(400).json({ error: 'corporativo' });
-  if (esDeRelleno({ email, nombre, empresa })) return res.status(400).json({ error: 'corporativo' });
+  const relleno = campoDeRelleno({ email, nombre, empresa });
+  if (relleno) return res.status(400).json({ error: 'relleno', campo: relleno });
 
   // Bots: se les responde como si todo hubiera ido bien, sin avisar ni reportar a Meta.
   const revision = revisarEnvio(req, { ...data, necesidad: tipo });

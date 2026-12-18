@@ -225,6 +225,7 @@ footer a{color:#c9cfdc}
       .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
       .then(function(res){
         if(!res.ok && res.j && res.j.error==='corporativo'){ var c=new Error('corp'); c.corp=true; throw c; }
+        if(!res.ok && res.j && res.j.error==='relleno'){ var r=new Error('relleno'); r.campo=res.j.campo; throw r; }
         if(!res.ok||!res.j.digital) throw new Error('http');
         var dg=document.getElementById('informe-digital');
         if(res.j.digital){ dg.href=res.j.digital; dg.style.display=""; setTimeout(function(){ location.href=res.j.digital; },900); }
@@ -235,6 +236,7 @@ footer a{color:#c9cfdc}
       })
       .catch(function(x){
         btn.disabled=false; btn.textContent='Ver el informe';
+        if(x&&x.campo){ var msj={email:'Escribe tu correo real, el de tu empresa, para ver el informe.',nombre:'Escribe tu nombre real para ver el informe.',empresa:'Escribe el nombre real de tu empresa para ver el informe.'}; showError(msj[x.campo]||msj.empresa); if(f[x.campo]&&f[x.campo].focus) f[x.campo].focus(); return; }
         showError(x&&x.corp?'Usa tu correo corporativo (el de tu empresa) para ver el informe.':'No pudimos procesar tu solicitud. Inténtalo de nuevo o escríbenos a <a href="mailto:comercial@wiptool.com">comercial@wiptool.com</a>.');
       });
   });
