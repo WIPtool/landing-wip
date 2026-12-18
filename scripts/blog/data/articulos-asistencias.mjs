@@ -71,7 +71,7 @@ ${tool('Wip Corporativo', 'Recibe, asigna y monitorea las asistencias de tu red 
 <li><strong>Dejar la facturación para después:</strong> las tarifas y evidencias deben quedar en el mismo servicio desde el primer día.</li>
 </ul>
 <h2>Conclusión</h2>
-<p>Un buen software para empresas de asistencia conecta a la aseguradora, al operador y a la red de proveedores en un mismo lugar. Con Wip se han gestionado más de 4 millones de asistencias en Latinoamérica y hay más de 354 tipos de asistencia configurados. Si operas una red, conoce <a href="${CORP}">Wip Corporativo</a>; si prestas los servicios, mira <a href="${PROV}">Wip Proveedores</a>.</p>
+<p>Un buen software para empresas de asistencia conecta a la aseguradora, al operador y a la red de proveedores en un mismo lugar. Con Wip se han gestionado más de 4 millones de asistencias en Latinoamérica y hay más de 350 tipos de asistencia configurados. Si operas una red, conoce <a href="${CORP}">Wip Corporativo</a>; si prestas los servicios, mira <a href="${PROV}">Wip Proveedores</a>.</p>
 `,
   },
 

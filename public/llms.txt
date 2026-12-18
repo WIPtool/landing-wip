@@ -6,7 +6,7 @@ Wip no presta asistencias: es la tecnología con la que se operan. Empresa: Apli
 
 Datos agregados de la plataforma:
 - Más de 4 millones de asistencias gestionadas con Wip en Latinoamérica.
-- 354 tipos de asistencia configurados en más de 13 verticales.
+- 350 tipos de asistencia configurados en más de 13 verticales.
 - 99,9 % de disponibilidad en línea.
 - Las asistencias crecieron 60 % en dos años; la veterinaria se multiplicó por cinco.
 
