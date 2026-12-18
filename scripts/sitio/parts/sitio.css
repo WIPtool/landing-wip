@@ -3074,6 +3074,7 @@ body[data-page="corp"] main #monitoreo .mon-pc__f img{filter:drop-shadow(0 24px 
 .rc-pc>img.rc-ph{position:absolute;left:-3%;bottom:-9%;width:21%;height:auto;filter:drop-shadow(0 16px 22px rgba(11,16,32,.3));animation:rcFl 7s ease-in-out -1s infinite}
 .rc-b3{left:auto;right:-6%;bottom:-6%}
 .rc-b2{right:-14%;top:26%}
+@media(max-width:900px){.rc-b2{right:0;top:40%}.rc-b3{right:0}}
 @media(max-width:760px){.rc-b3{left:auto;right:0;bottom:-8%}}
 @media (prefers-reduced-motion:reduce){.rc-scan,.rc-ph{animation:none}}
 /* Portatiles del mismo tamano */
@@ -3086,7 +3087,28 @@ body[data-page="corp"] main #chat .spx-panel__copy p,body[data-page="corp"] main
 body[data-page="corp"] main #chat .spx-btn,body[data-page="corp"] main #tarifas .spx-btn{border-color:var(--navy);color:var(--navy)}
 body[data-page="corp"] main #chat .spx-btn:hover,body[data-page="corp"] main #tarifas .spx-btn:hover{background:var(--navy);color:#fff}
 body[data-page="corp"] main #chat .spx-panel__vis .sx-panel__vis,body[data-page="corp"] main #tarifas .spx-panel__vis .sx-panel__vis{box-shadow:0 30px 60px -28px rgba(11,16,32,.45);border-color:transparent}
-body[data-page="corp"] main #tarifas .spx-panel__vis .sx-panel__vis{background:linear-gradient(180deg,rgba(5,7,13,0) 40%,rgba(5,7,13,.7)),url(/img/informes/portada-grua.webp) 52% 100%/auto 130% no-repeat;overflow:hidden;align-content:end;padding-bottom:24px}
+body[data-page="corp"] main #tarifas .spx-panel__vis .sx-panel__vis{background:linear-gradient(180deg,rgba(5,7,13,0) 55%,rgba(5,7,13,.45)),url(/img/informes/portada-grua.webp) 50% 100%/auto 125% no-repeat;overflow:hidden;display:block;position:relative;animation:tfBg 9s ease-in-out infinite alternate}
+@keyframes tfBg{from{background-position:46% 100%,46% 100%}to{background-position:56% 100%,56% 100%}}
+.tf-b{position:absolute;left:18px;bottom:18px;width:min(270px,calc(100% - 36px));padding:14px 18px 14px;background:#fff;border-radius:18px;box-shadow:0 18px 40px -12px rgba(11,16,32,.45);color:#0b1020;animation:rcFl 6s ease-in-out infinite}
+.tf-b small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#6b7385}
+.tf-st,.tf-pr,.tf-es{position:relative}
+.tf-st{height:22px;margin-top:8px;font-size:14.5px;color:#4a5468}
+.tf-pr{height:38px;font-size:30px;font-weight:800;letter-spacing:-.01em}
+.tf-es{height:20px;margin-top:4px;font-size:12.5px;font-weight:700}
+.tf-st span,.tf-pr b{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;animation:tfS 10s infinite}
+.tf-st span:nth-child(2),.tf-pr b:nth-child(2){animation-delay:2.5s}
+.tf-st span:nth-child(3),.tf-pr b:nth-child(3){animation-delay:5s}
+.tf-st span:nth-child(4),.tf-pr b:nth-child(4){animation-delay:7.5s}
+.tf-st span:nth-child(4){font-weight:700;color:#0b1020}
+@keyframes tfS{0%{opacity:0;transform:translateY(10px)}4%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-10px)}}
+.tf-es i{position:absolute;left:0;top:0;font-style:normal;display:inline-flex;align-items:center}
+.tf-c{color:#6b7385;animation:tfC 10s infinite}
+.tf-ok{color:#3d6b00;background:#e9ffa3;border-radius:99px;padding:2px 10px;opacity:0;animation:tfOk 10s infinite}
+.tf-c u{display:inline-block;width:18px;height:4px;margin-left:6px;border-radius:2px;background:radial-gradient(circle,#6b7385 2px,transparent 2.5px) 0 0/6px 4px;animation:tfD 1s steps(3) infinite;text-decoration:none}
+@keyframes tfD{from{width:6px}to{width:24px}}
+@keyframes tfC{0%,74%{opacity:1}76%,100%{opacity:0}}
+@keyframes tfOk{0%,75%{opacity:0;transform:scale(.9)}78%,97%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){body[data-page="corp"] main #tarifas .spx-panel__vis .sx-panel__vis,.tf-b,.tf-c,.tf-c u{animation:none}.tf-st span,.tf-pr b,.tf-ok,.tf-c{animation:none}.tf-st span:nth-child(4),.tf-pr b:nth-child(4),.tf-ok{opacity:1}.tf-c{opacity:0}}
 /* Wipi en blanco */
 body[data-page="corp"] main #wipi{background:#fff;color:var(--navy);border-top:1px solid #eceef2}
 body[data-page="corp"] main #wipi .spx-h2{color:var(--navy)}
