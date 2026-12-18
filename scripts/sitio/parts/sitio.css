@@ -3122,6 +3122,8 @@ body[data-page="corp"] main #tarifas .spx-panel__vis .sx-panel__vis{background:l
 @keyframes chIn{0%{opacity:0;scale:.9}4%,80%{opacity:1;scale:1}86%,100%{opacity:0;scale:.9}}
 @media(max-width:760px){.ch-ph>img{width:50%}.ch-ph .rc-b{max-width:150px}}
 @media (prefers-reduced-motion:reduce){.ch-ph .rc-b{animation:none!important;opacity:1}}
+/* Mapa: aire entre visual y texto */
+@media(min-width:901px){body[data-page="corp"] main #red-conectada .rc-pc{left:-56px}body[data-page="corp"] main #red-conectada .rc-b2{right:-7%}body[data-page="corp"] main #red-conectada .rc-b3{right:-2%}}
 /* Wipi en blanco */
 body[data-page="corp"] main #wipi{background:#fff;color:var(--navy);border-top:1px solid #eceef2}
 body[data-page="corp"] main #wipi .spx-h2{color:var(--navy)}
