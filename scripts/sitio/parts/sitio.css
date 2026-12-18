@@ -3026,8 +3026,13 @@ body[data-page="corp"] main #monitoreo .mon-pc__f img{filter:drop-shadow(0 24px 
 /* Asignacion: foto grande del coordinador con Wip */
 body[data-page="corp"] main #asignacion .spx-panel__in{max-width:1360px;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr)}
 .asig-pc{position:relative;animation:asigF 7s ease-in-out infinite}
-.asig-pc>img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 34px rgba(11,16,32,.18))}
-.asig-pc__s{position:absolute;left:15.82%;top:5.67%;width:68.36%;height:82.43%;overflow:hidden;background:#f6f7f9}
+.asig-pc>img{display:block;width:100%;height:auto}
+.asig-pc__s{position:absolute;left:12.14%;top:6.24%;width:75.71%;height:76.47%;overflow:hidden;background:#f6f7f9}
+.asig-pc{margin:40px 0}
+.as-b1{left:-3%;top:-6%}
+.as-b2{right:-4%;top:34%;animation-delay:-2s}
+.as-b3{left:2%;bottom:4%;animation-delay:-4s}
+@media(max-width:760px){.as-b1{left:0;top:-8%}.as-b2{right:0;top:36%}.as-b3{left:2%;bottom:-2%}}
 .asig-pc__s svg{display:block;width:100%;height:100%}
 .asig-pc .rd-line{animation:rdLine 6s ease-in-out infinite}
 .asig-pc .rd-tag{animation:rdTag 6s ease-in-out infinite;transform-box:fill-box}
@@ -3036,6 +3041,37 @@ body[data-page="corp"] main #asignacion .spx-panel__in{max-width:1360px;grid-tem
 @keyframes asigF{50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.asig-pc,.asig-pc .rd-line,.asig-pc .rd-tag{animation:none}}
 @media(max-width:900px){body[data-page="corp"] main #asignacion .spx-panel__in{grid-template-columns:1fr}}
+
+/* Mapa: portatil con la central de monitoreo y burbujas */
+body[data-page="corp"] main #red-conectada .spx-panel__in{max-width:1360px;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr)}
+@media(max-width:900px){body[data-page="corp"] main #red-conectada .spx-panel__in{grid-template-columns:1fr}}
+.rc-pc{position:relative;margin:40px 0}
+.rc-pc>img{display:block;width:100%;height:auto}
+.rc-s{position:absolute;left:12.14%;top:6.24%;width:75.71%;height:76.47%;overflow:hidden;background:#f3efe6}
+.rc-s>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rc-s .rc-pins{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.rc-pins .pin{position:absolute;width:5.9%;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px rgba(11,16,32,.3))}
+.rc-pins .pin svg{display:block;width:100%;height:auto}
+.rc-pins .pin.g{animation:rcBob 2.6s ease-in-out infinite}
+.rc-pins .pin.p:before{content:"";position:absolute;left:50%;bottom:-6%;width:120%;aspect-ratio:1;border-radius:50%;border:2px solid #4b2ca8;transform:translate(-50%,50%) scale(.3);opacity:0;animation:rcPing 2.4s ease-out infinite}
+.rc-pins .p0{animation:rcMv0 9s ease-in-out infinite}
+.rc-pins .p1{animation:rcMv1 8s ease-in-out infinite;animation-delay:-1.7s}
+.rc-pins .p2{animation:rcMv2 7s ease-in-out infinite;animation-delay:-3.4s}
+@keyframes rcBob{50%{transform:translate(-50%,-112%)}}
+@keyframes rcPing{0%{opacity:.7;transform:translate(-50%,50%) scale(.3)}100%{opacity:0;transform:translate(-50%,50%) scale(1.3)}}
+@keyframes rcMv0{0%,100%{left:57.28%;top:31.14%}15%,85%{left:57.99%;top:35.71%}30%,70%{left:59.24%;top:40.71%}45%,55%{left:59.96%;top:42.86%}}
+@keyframes rcMv1{0%,100%{left:40.13%;top:65.43%}15%,85%{left:42.1%;top:63.57%}30%,70%{left:44.78%;top:61.43%}45%,55%{left:47.28%;top:59.71%}}
+@keyframes rcMv2{0%,100%{left:47.9%;top:91.43%}15%,85%{left:48.53%;top:89.29%}30%,70%{left:49.24%;top:87.14%}45%,55%{left:49.78%;top:85.43%}}
+.rc-b{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;background:#fff;border-radius:16px;box-shadow:0 18px 40px -12px rgba(11,16,32,.28),0 0 0 1px rgba(11,16,32,.05);font-size:14px;line-height:1.3;color:#4a5468;white-space:nowrap;animation:rcFl 6s ease-in-out infinite}
+.rc-b i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;color:#0b1020;flex:none}
+.rc-b b{display:block;color:#0b1020;font-size:15px}
+.rc-b.y i{background:#fdfd66}.rc-b.g i{background:#bfe89a}.rc-b.p i{background:#4b2ca8;color:#fff}
+.rc-b1{left:-4%;top:-5%}
+.rc-b2{right:-3%;top:38%;animation-delay:-2s}
+.rc-b3{left:4%;bottom:6%;animation-delay:-4s}
+@keyframes rcFl{50%{transform:translateY(-10px)}}
+@media(max-width:760px){.rc-pc{margin:24px 0}.rc-b{padding:8px 12px 8px 8px;gap:8px;font-size:11px;border-radius:12px}.rc-b i{width:28px;height:28px;font-size:11px}.rc-b b{font-size:12px}.rc-b1{left:0;top:-6%}.rc-b2{right:0;top:40%}.rc-b3{left:2%;bottom:-4%}}
+@media (prefers-reduced-motion:reduce){.rc-pins .pin,.rc-pins .pin:before,.rc-b{animation:none!important}}
 /* Wipi en blanco */
 body[data-page="corp"] main #wipi{background:#fff;color:var(--navy);border-top:1px solid #eceef2}
 body[data-page="corp"] main #wipi .spx-h2{color:var(--navy)}
