@@ -3022,6 +3022,14 @@ body[data-page="corp"] main #asignacion .spx-panel__vis .sx-panel__vis,body[data
 body[data-page="corp"] main #monitoreo .spx-panel__vis .sx-panel__vis{background:radial-gradient(ellipse at 50% 100%,rgba(219,255,87,.35),transparent 60%),linear-gradient(180deg,#f6f7f9,#eef0f3);box-shadow:none;border:1px solid #e6e8ec}
 body[data-page="corp"] main #monitoreo .mon-pc__f img{filter:drop-shadow(0 24px 30px rgba(11,16,32,.22))}
 
+
+/* Asignacion: foto grande del coordinador con Wip */
+body[data-page="corp"] main #asignacion .spx-panel__in{max-width:1360px;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr)}
+.asig-foto{border-radius:20px;overflow:hidden;box-shadow:0 34px 70px -30px rgba(11,16,32,.5)}
+.asig-foto img{display:block;width:100%;height:auto;transform:scale(1.02);animation:asigZ 18s ease-in-out infinite alternate}
+@keyframes asigZ{to{transform:scale(1.08) translate(-1.5%,-1%)}}
+@media (prefers-reduced-motion:reduce){.asig-foto img{animation:none}}
+@media(max-width:900px){body[data-page="corp"] main #asignacion .spx-panel__in{grid-template-columns:1fr}}
 /* Wipi en blanco */
 body[data-page="corp"] main #wipi{background:#fff;color:var(--navy);border-top:1px solid #eceef2}
 body[data-page="corp"] main #wipi .spx-h2{color:var(--navy)}
