@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Panorama de las asistencias en LATAM 2026-2027 | Informe Wip</title>
-<meta name="description" content="Informe con datos reales de la operación de asistencias en LATAM: horas pico, tiempos de llegada, cancelaciones y temporada de diciembre. Recíbelo en tu correo corporativo.">
+<meta name="description" content="Informe con datos reales de la operación de asistencias en LATAM: horas pico, tiempos de llegada, cancelaciones y temporada de diciembre. Descárgalo con tu correo corporativo.">
 <link rel="canonical" href="https://www.wiptool.com/informe-asistencias-latam">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.wiptool.com/informe-asistencias-latam">
@@ -130,7 +130,7 @@ footer a{color:#c9cfdc}
       <span class="eyebrow">Edición especial · Informe Wip · Diciembre 2026</span>
       <h1>Panorama de las <span class="hl">asistencias</span> <span style="white-space:nowrap">en LATAM 2026-2027</span></h1>
       <p class="lead">Para gerentes de aseguradoras, empresas de asistencias y redes de proveedores. Los datos reales de la operación de asistencias en la región muestran dónde se cumple y dónde no la promesa al cliente, cuándo se rompe la operación, qué exige la temporada y lo que viene para 2027.</p>
-      <a class="btn solo-movil" href="#informe-form" style="margin-top:20px">Recibir el informe</a>
+      <a class="btn solo-movil" href="#informe-form" style="margin-top:20px">Ver el informe</a>
       <div class="stats">
         <div class="stat"><b>x2</b><span>la espera de una grúa de madrugada frente a la tarde</span></div>
         <div class="stat"><b>Casi 4 de 10</b><span>grúas inmediatas llegan en una hora o menos</span></div>
@@ -150,7 +150,7 @@ footer a{color:#c9cfdc}
     </div>
     <div>
       <form class="lead-form" id="informe-form" novalidate>
-        <h2>Recibe el informe en tu correo</h2>
+        <h2>Accede al informe</h2>
         <div class="hp-field" aria-hidden="true"><label>No llenar este campo <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></div>
         <div class="field">
           <label for="i-nombre">Nombre completo <span class="star">*</span></label>
@@ -159,7 +159,6 @@ footer a{color:#c9cfdc}
         <div class="field">
           <label for="i-email">Correo corporativo <span class="star">*</span></label>
           <input id="i-email" name="email" type="email" autocomplete="email" placeholder="nombre@empresa.com" required>
-          <p class="hint">Ahí te enviamos el enlace al informe.</p>
           <p class="hint hint-personal" id="i-email-hint" role="alert" hidden>Usa tu correo corporativo. No aceptamos Gmail, Hotmail, Outlook ni Yahoo.</p>
         </div>
         <div class="field">
@@ -184,12 +183,12 @@ footer a{color:#c9cfdc}
         <label class="consent"><input type="checkbox" name="acepto" required><span>Acepto la <a href="/politica-privacidad" target="_blank" rel="noopener">Política de privacidad y tratamiento de datos</a>.</span></label>
         <label class="consent"><input type="checkbox" name="novedades"><span>Quiero recibir información y novedades sobre el sector de asistencias.</span></label>
         <div class="form-error" id="informe-error" role="alert" hidden></div>
-        <button class="btn" type="submit">Enviarme el informe</button>
+        <button class="btn" type="submit">Ver el informe</button>
       </form>
       <div class="form-ok" id="informe-ok" role="status" hidden>
-        <h2>¡Listo! Revisa tu correo</h2>
-        <p>Te enviamos el enlace al informe a <b id="informe-ok-correo"></b>. Llega en un par de minutos.</p>
-        <p>Si no lo ves, revisa la carpeta de correo no deseado o de promociones.</p>
+        <h2>¡Listo! Tu informe está disponible</h2>
+        <p>Gracias por tu interés. Te llevamos al informe interactivo.</p>
+        <a class="btn" id="informe-digital" href="#" style="display:none">Abrir el informe</a>
         <a class="demo" href="/contacto?utm_source=informe&amp;utm_medium=web&amp;utm_campaign=panorama-2026">¿Quieres este análisis con los datos de tu operación? Agenda una demo</a>
       </div>
     </div>
@@ -214,7 +213,7 @@ footer a{color:#c9cfdc}
     err.hidden=true;
     if(revisarCorreo(true)){ f.email.focus(); return; }
     if(!f.checkValidity()){ f.reportValidity(); return; }
-    if(personales.test(f.email.value)){ showError('Usa tu correo corporativo (el de tu empresa) para recibir el informe.'); f.email.focus(); return; }
+    if(personales.test(f.email.value)){ showError('Usa tu correo corporativo (el de tu empresa) para ver el informe.'); f.email.focus(); return; }
     var btn=f.querySelector('button[type=submit]');
     var data={}; new FormData(f).forEach(function(v,k){data[k]=v;});
     data.event_id='ev-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10); data.page=location.href; data.cookies=(window.wipConsent||{}).estado||'granted';
@@ -226,16 +225,17 @@ footer a{color:#c9cfdc}
       .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
       .then(function(res){
         if(!res.ok && res.j && res.j.error==='corporativo'){ var c=new Error('corp'); c.corp=true; throw c; }
-        if(!res.ok||!res.j.ok) throw new Error('http');
-        document.getElementById('informe-ok-correo').textContent=f.email.value.trim();
+        if(!res.ok||!res.j.digital) throw new Error('http');
+        var dg=document.getElementById('informe-digital');
+        if(res.j.digital){ dg.href=res.j.digital; dg.style.display=""; setTimeout(function(){ location.href=res.j.digital; },900); }
         f.hidden=true; ok.hidden=false;
         ok.scrollIntoView({behavior:'smooth',block:'center'});
         if(window.gtag){ gtag('event','informe_descarga',{informe:'panorama-2026'}); gtag('event','generate_lead',{lead_source:'informe'}); }
         if(window.fbq) fbq('track','Lead',{content_name:'informe',content_category:'panorama-asistencias-latam-2026'},{eventID:data.event_id});
       })
       .catch(function(x){
-        btn.disabled=false; btn.textContent='Enviarme el informe';
-        showError(x&&x.corp?'Usa tu correo corporativo (el de tu empresa) para recibir el informe.':'No pudimos procesar tu solicitud. Inténtalo de nuevo o escríbenos a <a href="mailto:comercial@wiptool.com">comercial@wiptool.com</a>.');
+        btn.disabled=false; btn.textContent='Ver el informe';
+        showError(x&&x.corp?'Usa tu correo corporativo (el de tu empresa) para ver el informe.':'No pudimos procesar tu solicitud. Inténtalo de nuevo o escríbenos a <a href="mailto:comercial@wiptool.com">comercial@wiptool.com</a>.');
       });
   });
 })();
