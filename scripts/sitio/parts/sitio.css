@@ -3024,7 +3024,6 @@ body[data-page="corp"] main #monitoreo .mon-pc__f img{filter:drop-shadow(0 24px 
 
 
 /* Asignacion: foto grande del coordinador con Wip */
-body[data-page="corp"] main #asignacion .spx-panel__in{max-width:1360px;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr)}
 .asig-pc{position:relative;animation:asigF 7s ease-in-out infinite}
 .asig-pc>img{display:block;width:100%;height:auto}
 .asig-pc__s{position:absolute;left:12.14%;top:6.24%;width:75.71%;height:76.47%;overflow:hidden;background:#f6f7f9}
@@ -3040,11 +3039,8 @@ body[data-page="corp"] main #asignacion .spx-panel__in{max-width:1360px;grid-tem
 @keyframes rdTag{0%,30%{opacity:0;transform:translateY(10px)}40%,85%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes asigF{50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.asig-pc,.asig-pc .rd-line,.asig-pc .rd-tag{animation:none}}
-@media(max-width:900px){body[data-page="corp"] main #asignacion .spx-panel__in{grid-template-columns:1fr}}
 
 /* Mapa: portatil con la central de monitoreo y burbujas */
-body[data-page="corp"] main #red-conectada .spx-panel__in{max-width:1360px;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr)}
-@media(max-width:900px){body[data-page="corp"] main #red-conectada .spx-panel__in{grid-template-columns:1fr}}
 .rc-pc{position:relative;margin:40px 0}
 .rc-pc>img{display:block;width:100%;height:auto}
 .rc-s{position:absolute;left:12.14%;top:6.24%;width:75.71%;height:76.47%;overflow:hidden;background:#f3efe6}
@@ -3072,6 +3068,16 @@ body[data-page="corp"] main #red-conectada .spx-panel__in{max-width:1360px;grid-
 @keyframes rcFl{50%{transform:translateY(-10px)}}
 @media(max-width:760px){.rc-pc{margin:24px 0}.rc-b{padding:8px 12px 8px 8px;gap:8px;font-size:11px;border-radius:12px}.rc-b i{width:28px;height:28px;font-size:11px}.rc-b b{font-size:12px}.rc-b1{left:0;top:-6%}.rc-b2{right:0;top:40%}.rc-b3{left:2%;bottom:-4%}}
 @media (prefers-reduced-motion:reduce){.rc-pins .pin,.rc-pins .pin:before,.rc-b{animation:none!important}}
+.rc-s>img{object-position:0 0}
+.rc-scan{position:absolute;left:0;width:100%;height:6.6%;top:43.14%;background:rgba(219,255,87,.4);mix-blend-mode:multiply;animation:rcScan 11s ease-in-out infinite}
+@keyframes rcScan{0%,8.75%{top:43.14%}12.5%,21.25%{top:50%}25%,33.75%{top:56.86%}37.5%,46.25%{top:64%}50%,58.75%{top:71%}62.5%,71.25%{top:78%}75%,83.75%{top:85%}87.5%,96.25%{top:92%}100%{top:43.14%}}
+.rc-pc>img.rc-ph{position:absolute;left:-3%;bottom:-9%;width:21%;height:auto;filter:drop-shadow(0 16px 22px rgba(11,16,32,.3));animation:rcFl 7s ease-in-out -1s infinite}
+.rc-b3{left:auto;right:-6%;bottom:-6%}
+.rc-b2{right:-14%;top:26%}
+@media(max-width:760px){.rc-b3{left:auto;right:0;bottom:-8%}}
+@media (prefers-reduced-motion:reduce){.rc-scan,.rc-ph{animation:none}}
+/* Portatiles del mismo tamano */
+body[data-page="corp"] main #monitoreo .spx-panel__vis .sx-panel__vis.mon-pc{padding:0;background:none;border:0;min-height:0;display:block}
 /* Wipi en blanco */
 body[data-page="corp"] main #wipi{background:#fff;color:var(--navy);border-top:1px solid #eceef2}
 body[data-page="corp"] main #wipi .spx-h2{color:var(--navy)}
