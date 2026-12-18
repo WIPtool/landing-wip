@@ -3025,10 +3025,16 @@ body[data-page="corp"] main #monitoreo .mon-pc__f img{filter:drop-shadow(0 24px 
 
 /* Asignacion: foto grande del coordinador con Wip */
 body[data-page="corp"] main #asignacion .spx-panel__in{max-width:1360px;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr)}
-.asig-foto{border-radius:20px;overflow:hidden;box-shadow:0 34px 70px -30px rgba(11,16,32,.5)}
-.asig-foto img{display:block;width:100%;height:auto;transform:scale(1.02);animation:asigZ 18s ease-in-out infinite alternate}
-@keyframes asigZ{to{transform:scale(1.08) translate(-1.5%,-1%)}}
-@media (prefers-reduced-motion:reduce){.asig-foto img{animation:none}}
+.asig-pc{position:relative;animation:asigF 7s ease-in-out infinite}
+.asig-pc>img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 34px rgba(11,16,32,.18))}
+.asig-pc__s{position:absolute;left:15.82%;top:5.67%;width:68.36%;height:82.43%;overflow:hidden;background:#f6f7f9}
+.asig-pc__s svg{display:block;width:100%;height:100%}
+.asig-pc .rd-line{animation:rdLine 6s ease-in-out infinite}
+.asig-pc .rd-tag{animation:rdTag 6s ease-in-out infinite;transform-box:fill-box}
+@keyframes rdLine{0%,15%{stroke-dashoffset:300;opacity:0}30%,85%{stroke-dashoffset:0;opacity:1}100%{opacity:0}}
+@keyframes rdTag{0%,30%{opacity:0;transform:translateY(10px)}40%,85%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes asigF{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.asig-pc,.asig-pc .rd-line,.asig-pc .rd-tag{animation:none}}
 @media(max-width:900px){body[data-page="corp"] main #asignacion .spx-panel__in{grid-template-columns:1fr}}
 /* Wipi en blanco */
 body[data-page="corp"] main #wipi{background:#fff;color:var(--navy);border-top:1px solid #eceef2}
