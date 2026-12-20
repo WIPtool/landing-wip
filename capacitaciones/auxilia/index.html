@@ -176,7 +176,7 @@ footer{padding:48px 0 64px;color:var(--navy-faint);font-size:14px}
       <div class="step__dot">2</div>
       <div class="step__body">
         <h3>Le llega un WhatsApp para confirmar su número</h3>
-        <p class="step__lead">Sale desde el número de WIP. Si escribiste un correo, también le llega un correo con los mismos pasos. En tu lista lo ves como <b>«Invitado · Sin respuesta»</b>, con la marca de Enviada, Entregada o Leída.</p>
+        <p class="step__lead">Sale desde el número de WIP. Si escribiste un correo, también le llega un correo con los mismos pasos. En tu lista lo ves como <b>«Invitado · Sin respuesta»</b>, con la marca de Enviada, Entregada o Leída. Si sale <b>«No entregada»</b>, el número no tiene WhatsApp o está mal: corrígelo con «Cambiar número».</p>
         <div class="row">
           <div class="phone"><div class="phone__screen">
             <div class="wa-head"><div class="wa-avatar">WIP</div><div><div class="wa-name">WIP</div><div class="wa-sub">Cuenta de empresa</div></div></div>
@@ -199,13 +199,13 @@ footer{padding:48px 0 64px;color:var(--navy-faint);font-size:14px}
           <div class="branch branch--main">
             <span class="branch__if">Si toca «Confirmar»</span>
             <h4>Queda activo por WhatsApp</h4>
-            <p>Desde ese momento recibe por WhatsApp tus servicios inmediatos, y le llega el enlace para crear su perfil.</p>
+            <p>Desde ese momento recibe por WhatsApp tus servicios inmediatos, y le pedimos que entre a la WIP app con su número para terminar su empresa (paso 4).</p>
             <div class="phone phone--sm"><div class="phone__screen" style="min-height:0">
               <div class="wa-chat">
                 <div class="wa-msg wa-msg--out">Confirmar<small>9:42 ✓✓</small></div>
                 <div class="wa-msg">Listo, Carlos, quedaste conectado con Auxilia. ✅
 
-Si quieres ver tus servicios, tu historial y administrar tu equipo para que a todos les lleguen notificaciones, crea tu perfil aquí: platform.wiptool.com/unirse/…<small>9:42</small></div>
+Para ver tus servicios y administrar tu equipo, entra a la WIP app con este número: platform.wiptool.com/app/c<small>9:42</small></div>
               </div>
             </div></div>
             <span class="state state--ok">Activo por WhatsApp</span>
@@ -213,7 +213,7 @@ Si quieres ver tus servicios, tu historial y administrar tu equipo para que a to
           <div class="branch">
             <span class="branch__if">Si no hace nada</span>
             <h4>Sigue invitado y no recibe servicios</h4>
-            <p>La asignación automática lo salta mientras no confirme. No hay recordatorios automáticos: puedes reenviar la invitación hasta 3 veces, con 48 horas entre envíos.</p>
+            <p>La asignación automática lo salta mientras no confirme. No hay recordatorios automáticos: puedes reenviarle la invitación, con 48 horas entre envíos y hasta 3 envíos en total.</p>
             <span class="state state--warn">Invitado · Sin respuesta</span>
           </div>
           <div class="branch">
@@ -229,6 +229,7 @@ Si quieres ver tus servicios, tu historial y administrar tu equipo para que a to
             <span class="state state--off">Invitado · No quiso</span>
           </div>
         </div>
+        <div class="callout"><strong>¿Confirmó alguien que no es de la empresa?</strong> En las filas «Activo por WhatsApp» también tienes «Cambiar número». Quien confirmó con el número anterior deja de recibir servicios, al número nuevo le llega la invitación y la fila vuelve a «Invitado» hasta que confirme.</div>
         <div class="callout"><strong>Atajo:</strong> si el proveedor entra a la WIP app o a la web con «Entrar con WhatsApp» usando el número que invitaste, su empresa queda a su nombre aunque nunca haya tocado «Confirmar».</div>
       </div>
     </div>
@@ -236,43 +237,58 @@ Si quieres ver tus servicios, tu historial y administrar tu equipo para que a to
     <div class="step">
       <div class="step__dot">4</div>
       <div class="step__body">
-        <h3>Crea su perfil con el enlace</h3>
-        <p class="step__lead">El enlace vale 7 días. Ve lo que registraste (servicios y ciudades) y solo le faltan tres datos.</p>
+        <h3>Termina su empresa en la WIP app</h3>
+        <p class="step__lead">Entra a la WIP app con «Entrar con WhatsApp» y el número que invitaste: no necesita correo ni contraseña. La app lo guía en tres pasos; la sede y el equipo se pueden dejar para después con «Ahora no».</p>
         <div class="row">
           <div class="shot"><div class="mock">
-            <h5>Hola, Carlos</h5>
-            <div class="sub">Termina de crear el perfil de Grúas del Norte en WIP. Solo faltan tres datos.</div>
-            <div class="box">Grúas del Norte · WhatsApp verificado ✓<br>Grúa · Santo Domingo</div>
-            <div class="lbl">Tu correo</div><div class="field">carlos@gruasdelnorte.com</div>
-            <div class="lbl">Crea una contraseña</div><div class="field">••••••••</div>
-            <div class="lbl">Número tributario (NIT, RNC o cédula)</div><div class="field">1-31-00000-0</div>
-            <div class="btn">Crear mi perfil</div>
+            <h5>Auxilia te invitó como proveedor</h5>
+            <div class="sub">Confirma los datos de tu empresa.</div>
+            <div class="lbl">Empresa</div><div class="box">Grúas del Norte</div>
+            <div class="lbl">Identificación tributaria (NIT, RNC…)</div><div class="field">1-31-00000-0</div>
+            <div class="btn">Sí, es mi empresa</div>
+            <div class="sub" style="text-align:center">No soy el dueño ni el encargado</div>
           </div></div>
-          <div class="notes">
-            <ul>
-              <li>Ve lo que registraste: tipos de servicio y ciudades. Si algo no está bien, te pide que lo ajustes.</li>
-              <li>Escribe su correo, una contraseña y el NIT o RNC de su empresa.</li>
-              <li>Le llega un código de 6 dígitos al correo para confirmarlo; vence en 10 minutos.</li>
-              <li>Al terminar ve «¡Listo! Tu perfil está creado» y entra a WIP con su correo.</li>
-            </ul>
-          </div>
+          <div class="shot"><div class="mock">
+            <h5>¿Dónde queda tu sede?</h5>
+            <div class="sub">Desde ahí se calcula si un servicio es local o foráneo.</div>
+            <div class="btn" style="margin-top:6px">Usar mi ubicación actual</div>
+            <div class="field" style="text-align:center;color:var(--navy)">Escribir la dirección</div>
+            <div class="field" style="text-align:center;color:var(--navy)">Ubicar en el mapa</div>
+            <div class="sub" style="text-align:center;margin-top:auto">Ahora no</div>
+          </div></div>
+          <div class="shot"><div class="mock">
+            <h5>¿Quién atiende los servicios?</h5>
+            <div class="box" style="display:flex;justify-content:space-between;gap:8px"><span><b style="color:var(--navy)">Yo también atiendo servicios</b><br>Recibirás servicios como Dual: gestionas y también atiendes.</span><span style="font-size:18px">●</span></div>
+            <div class="lbl">Tu equipo</div>
+            <div class="sub">Aún no has agregado a nadie.</div>
+            <div class="field" style="text-align:center;color:var(--navy)">Agregar a alguien</div>
+            <div class="btn">Ir a mis ofertas</div>
+          </div></div>
+        </div>
+        <div class="notes" style="margin-top:14px">
+          <ul>
+            <li><b>Confirmar empresa:</b> la identificación tributaria es obligatoria. Si la escribiste al invitarlo, ya viene puesta.</li>
+            <li><b>Sede:</b> con su ubicación actual, escribiendo la dirección o moviendo el pin en el mapa.</li>
+            <li><b>Equipo:</b> dice si él también atiende servicios y agrega a sus colaboradores desde sus contactos o escribiendo el número.</li>
+            <li>Lo que deje pendiente aparece en su inicio como «Te falta para recibir servicios», con «Tu sede» y «Quién atiende».</li>
+          </ul>
         </div>
         <div class="branches" style="margin-top:18px">
           <div class="branch branch--main">
             <span class="branch__if">Al terminar</span>
             <h4>Su empresa queda en WIP y conectada contigo</h4>
-            <p>Él queda como administrador de su empresa y puede atender servicios él mismo. Desde aquí recibe tus servicios en la WIP app y en la web, y puede invitar a sus colaboradores (guía 3).</p>
+            <p>Queda como administrador de su empresa y puede atender servicios él mismo. Recibe tus servicios en la WIP app y puede invitar a su equipo (guía 3).</p>
             <span class="state state--ok">Con cuenta</span>
           </div>
           <div class="branch">
             <span class="branch__if">Si su NIT ya existe en WIP</span>
             <h4>No se crea otra empresa</h4>
-            <p>Le mostramos «Tu empresa ya está en WIP» y quien la administra recibe tu solicitud de conexión en Mi red.</p>
+            <p>La app le avisa que esa identificación ya está registrada a nombre de otra empresa y le pide revisarla.</p>
           </div>
           <div class="branch">
-            <span class="branch__if">Si el enlace venció</span>
-            <h4>Pide uno nuevo</h4>
-            <p>Le llega un enlace nuevo, válido otros 7 días, cada vez que acepta un servicio por WhatsApp. También puede entrar con «Entrar con WhatsApp».</p>
+            <span class="branch__if">Si no es el dueño</span>
+            <h4>«No soy el dueño ni el encargado»</h4>
+            <p>Puede decirlo desde la primera pantalla. Si quien confirmó no era de la empresa, corrige el número con «Cambiar número».</p>
           </div>
         </div>
       </div>
@@ -299,12 +315,13 @@ Si quieres ver tus servicios, tu historial y administrar tu equipo para que a to
         <h3>Creas el servicio y eliges «Asignación automática»</h3>
         <p class="step__lead">En el campo Proveedor eliges «Asignación automática». Mientras busca, el servicio queda en «Asignando».</p>
         <div class="row">
-          <div><img class="web-shot" src="/capacitaciones/auxilia/img/g2-traza.webp" alt="Traza de la asignación automática de un servicio" loading="lazy"><div class="caption">En cada servicio, el botón «Asignación automática» te muestra a quién se le ofreció, qué respondió cada uno y quiénes quedaron por fuera.</div></div>
+          <div><img class="web-shot" src="/capacitaciones/auxilia/img/g2-traza.webp" alt="Pestaña Asignación automática de un servicio" loading="lazy"><div class="caption">En cada servicio, la pestaña «Asignación automática» muestra a quién se le ofreció, cuándo le llegó y qué respondió cada uno, quiénes quedaron por fuera y por qué, y los intentos anteriores. En este ejemplo no había a quién ofrecerlo y aparece «Volver a buscar».</div></div>
           <div class="notes">
             <ul>
               <li><b>A quién se le ofrece:</b> a los proveedores de tu unidad que ofrecen ese tipo de servicio y cubren la ciudad.</li>
               <li><b>En qué orden:</b> primero los que están a 30 km o menos del origen, por prioridad y luego por cercanía. Después el resto, del más cercano al más lejano. Nunca a más de 200 km.</li>
-              <li><b>Servicio inmediato:</b> se suma un proveedor nuevo cada minuto y los anteriores siguen pudiendo aceptar. Si en 5 minutos nadie lo toma, vuelve a ti. Tu unidad puede cambiar estos tiempos.</li>
+              <li><b>Servicio inmediato:</b> se suman 2 proveedores cada 30 segundos y los anteriores siguen pudiendo aceptar. Si en 10 minutos nadie lo toma, vuelve a ti. Tu unidad puede cambiar estos tiempos y elegir el orden «WIP Ya» (primero el que llega antes).</li>
+              <li><b>Quién recibe la oferta:</b> quien está libre y tuvo señal del celular en la última hora. A quien cerró sesión en la app no se le ofrece.</li>
               <li><b>Servicio programado:</b> se ofrece por niveles de prioridad, solo en la WIP app y en la web, no por WhatsApp.</li>
             </ul>
           </div>
@@ -327,7 +344,7 @@ Si quieres ver tus servicios, tu historial y administrar tu equipo para que a to
           <div class="branch">
             <span class="branch__if">Si tiene cuenta pero nadie está conectado</span>
             <h4>Le llega por WhatsApp de inmediato</h4>
-            <p>Desde tu número de WhatsApp si lo tienes conectado a WIP; si no, desde el de WIP.</p>
+            <p>Desde tu número de WhatsApp si lo tienes conectado a WIP; si no, desde el de WIP. Si Meta bloquea tu número por un problema de pago, todo sale por el de WIP y tus administradores ven un aviso rojo hasta que pulsen «Ya lo solucioné».</p>
             <div class="phone phone--sm"><div class="phone__screen" style="min-height:0">
               <div class="wa-head"><div class="wa-avatar">AUX</div><div><div class="wa-name">Auxilia</div><div class="wa-sub">Cuenta de empresa</div></div></div>
               <div class="wa-chat">
@@ -342,17 +359,17 @@ Si lo aceptan, queda en Aceptados sin colaborador para asignar a su colaborador 
           <div class="branch">
             <span class="branch__if">Si no tiene cuenta y confirmó tu invitación</span>
             <h4>Le llega el mismo WhatsApp</h4>
-            <p>Solo servicios inmediatos. Al aceptar, WIP le escribe para que complete su registro y pueda atenderlo.</p>
+            <p>Solo servicios inmediatos. Al aceptar, WIP le escribe para que entre a la WIP app con su número y lo atienda.</p>
             <div class="phone phone--sm"><div class="phone__screen" style="min-height:0">
               <div class="wa-chat">
                 <div class="wa-msg wa-msg--out">Aceptar servicio<small>3:22 ✓✓</small></div>
                 <div class="wa-msg">Hola Carlos, aceptaste el servicio N.º 48213 de Auxilia.
 
-Completa tu registro en WIP para atenderlo: desde tu perfil puedes hacer seguimiento del servicio y crear a tus colaboradores.<small>3:22</small></div>
-                <div class="wa-btns"><div class="wa-btn wa-btn--link">Completar registro</div></div>
+Entra a la WIP app con este número de WhatsApp para atenderlo: ahí puedes hacer seguimiento del servicio y agregar a tus colaboradores.<small>3:22</small></div>
+                <div class="wa-btns"><div class="wa-btn wa-btn--link">Abrir WIP app</div></div>
               </div>
             </div></div>
-            <p>Si en 5 minutos no ha completado el registro, te avisamos: «El proveedor no tiene perfil en WIP».</p>
+            <p>Si en 5 minutos no ha entrado, te avisamos: «El proveedor no tiene perfil en WIP».</p>
           </div>
         </div>
         <div class="callout"><strong>Para servicios inmediatos,</strong> los colaboradores de tus proveedores que estén conectados y cerca también pueden recibir la oferta directamente en su celular (paso 5).</div>
@@ -388,7 +405,7 @@ Completa tu registro en WIP para atenderlo: desde tu perfil puedes hacer seguimi
           <div class="branch">
             <span class="branch__if">Si toca «Ofrecer a todos los libres»</span>
             <h4>WIP busca entre su equipo</h4>
-            <p>Se lo ofrece a sus colaboradores libres, uno por minuto. Si en 5 minutos nadie lo toma, le avisamos para que lo asigne a mano o lo devuelva.</p>
+            <p>Se lo ofrece a sus colaboradores libres con la misma regla de tu unidad: por defecto 2 cada 30 segundos. Si en 10 minutos nadie lo toma, le avisamos para que lo asigne a mano o lo devuelva.</p>
           </div>
           <div class="branch">
             <span class="branch__if">Si lo devuelve</span>
@@ -403,7 +420,7 @@ Completa tu registro en WIP para atenderlo: desde tu perfil puedes hacer seguimi
       <div class="step__dot">4</div>
       <div class="step__body">
         <h3>Si acepta pero no asigna colaborador</h3>
-        <p class="step__lead">WIP se lo recuerda y te mantiene informado. Esto aplica a servicios inmediatos.</p>
+        <p class="step__lead">WIP se lo recuerda y te mantiene informado. Esto aplica a servicios inmediatos. Tu unidad puede cambiar los minutos de cada recordatorio o apagarlos.</p>
         <div class="branches">
           <div class="branch">
             <span class="branch__if">A los 5 minutos</span>
@@ -477,6 +494,7 @@ Responde con los botones de este mensaje. Si lo aceptas, continúa el servicio e
           <div class="branch"><span class="branch__if">No había a quién ofrecerlo</span><p>«Tu servicio volvió sin asignar: no encontramos a quién ofrecérselo».</p></div>
           <div class="branch"><span class="branch__if">Todos rechazaron</span><p>«Tu servicio volvió sin asignar: todos rechazaron».</p></div>
           <div class="branch"><span class="branch__if">Se acabó el tiempo</span><p>«Tu servicio volvió sin asignar: nadie lo tomó a tiempo».</p></div>
+          <div class="branch"><span class="branch__if">Ya se le ofreció a todos</span><p>«Seguimos buscando quién lo tome»: se le ofrecerá a quien se libere.</p></div>
         </div>
       </div>
     </div>
@@ -491,16 +509,17 @@ Responde con los botones de este mensaje. Si lo aceptas, continúa el servicio e
   <div class="guide__head">
     <span class="guide__num">Guía 3</span>
     <h2>El proveedor suma a sus colaboradores</h2>
-    <p>Cuando tu proveedor ya tiene su perfil, invita a sus colaboradores desde <b>Equipo → Invitar colaborador</b> en la WIP app, o desde la web.</p>
+    <p>Cuando tu proveedor ya tiene su empresa, invita a su gente desde <b>Equipo → Invitar a tu equipo</b> en la WIP app, o desde la web.</p>
   </div>
 
   <div class="tree">
     <div class="step">
       <div class="step__dot">1</div>
       <div class="step__body">
-        <h3>Lo invita con nombre, apellido y WhatsApp</h3>
+        <h3>Elige qué hará, su nombre y su WhatsApp</h3>
+        <p class="step__lead">Elige si será Colaborador (atiende servicios), Operador (gestiona y asigna, no atiende) o Dual (las dos cosas), y en qué unidades. Puede escribir el número o elegirlo de sus contactos.</p>
         <div class="row">
-          <div class="shot"><img src="/capacitaciones/auxilia/img/g3-invitar-colaborador.webp" alt="Formulario Invitar colaborador en la WIP app" loading="lazy"></div>
+          <div class="shot"><img src="/capacitaciones/auxilia/img/g3-invitar-equipo.webp" style="object-fit:contain;background:#f3f4f8" alt="Invitar a tu equipo en la WIP app" loading="lazy"></div>
           <div class="phone"><div class="phone__screen" style="min-height:0">
             <div class="wa-head"><div class="wa-avatar">WIP</div><div><div class="wa-name">WIP</div><div class="wa-sub">Cuenta de empresa</div></div></div>
             <div class="wa-chat">
@@ -535,7 +554,7 @@ Al entrar quedarás vinculado a Grúas del Norte automáticamente.<small>10:05</
           <div class="branch">
             <span class="branch__if">Si no hace nada</span>
             <h4>Aparece en «Invitados sin entrar»</h4>
-            <p>La invitación vale 30 días. Se puede reenviar hasta 3 veces, con 48 horas entre envíos.</p>
+            <p>La invitación vale 30 días. Se puede reenviar con 48 horas entre envíos, hasta 3 envíos en total.</p>
             <span class="state state--warn">Invitado</span>
           </div>
         </div>
