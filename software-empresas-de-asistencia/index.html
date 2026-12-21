@@ -2206,7 +2206,10 @@ body[data-page="corp"] main #wipi #wv-chips span.is-on{background:var(--lime);co
 .auto h3,.step b,.mode b{font-weight:600;letter-spacing:-.015em}
 
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .logos__track{animation-duration:38s!important;animation-iteration-count:infinite!important}
+  .brd.play .brd__board{animation-duration:16s!important;animation-iteration-count:infinite!important}
+  .brd--vert.play .brd__board{animation-duration:21s!important}
   .rv{opacity:1;transform:none;filter:none}
 }
 </style>
