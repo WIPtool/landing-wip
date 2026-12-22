@@ -44,6 +44,8 @@ function cleanUrlsDev() {
           req.url = '/cotizaciones/asisya01/';
         } else if (req.url === '/cotizaciones/asisya01/tarifas') {
           req.url = '/cotizaciones/asisya01/tarifas/';
+        } else if (req.url === '/cotizaciones/segurosmundial') {
+          req.url = '/cotizaciones/segurosmundial/';
         } else if (req.url === '/cotizaciones/porsalud01') {
           req.url = '/cotizaciones/porsalud01/';
         } else if (req.url === '/cotizaciones/auxilia01') {
@@ -107,6 +109,7 @@ export default defineConfig({
         cotizacionesAsisya01: resolve(__dirname, 'cotizaciones/asisya01/index.html'),
         cotizacionesAsisya01Tarifas: resolve(__dirname, 'cotizaciones/asisya01/tarifas/index.html'),
         cotizacionesPorsalud01: resolve(__dirname, 'cotizaciones/porsalud01/index.html'),
+        cotizacionesSegurosMundial: resolve(__dirname, 'cotizaciones/segurosmundial/index.html'),
         cotizacionesAuxilia01: resolve(__dirname, 'cotizaciones/auxilia01/index.html'),
         cotizacionesProveedoresAuxilia: resolve(__dirname, 'cotizaciones/proveedoresauxilia/index.html'),
         cotizacionesInstructivoAuxilia: resolve(__dirname, 'cotizaciones/instructivoauxilia/index.html'),
